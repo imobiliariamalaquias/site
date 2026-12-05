@@ -1,0 +1,117 @@
+media:
+  input: uploads
+  output: /uploads
+  extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: imoveis
+    label: Imóveis
+    type: file
+    path: dados/imoveis.json
+    list: true
+    fields:
+      - name: codigo
+        label: Código do imóvel
+        type: string
+        required: true
+        description: "Ex.: MGS-002. É o código que aparece no site e na mensagem de WhatsApp."
+      - name: mostrar
+        label: Mostrar no site
+        type: boolean
+        default: true
+        description: Desmarque quando o imóvel for alugado ou vendido. Ele some do site, mas fica guardado aqui.
+      - name: destaque
+        label: Destaque na página inicial
+        type: boolean
+        default: false
+      - name: finalidade
+        label: Finalidade
+        type: select
+        required: true
+        default: Aluguel
+        options:
+          values: [Aluguel, Venda]
+      - name: tipo
+        label: Tipo
+        type: select
+        required: true
+        options:
+          values: [Apartamento, Casa, Sobrado, Sobrado em condomínio, Kitnet, Terreno, Área, Chácara, Barracão/Galpão, Sala comercial, Loja]
+      - name: titulo
+        label: Título do anúncio
+        type: string
+        required: true
+      - name: bairro
+        label: Bairro
+        type: string
+      - name: cidade
+        label: Cidade
+        type: string
+        default: Curitiba/PR
+      - name: preco
+        label: Preço (R$)
+        type: number
+        description: "Aluguel: valor por mês. Venda: valor total. Só números, sem pontos (ex.: 1850 ou 450000). Deixe 0 para mostrar 'Consulte'."
+      - name: condominio
+        label: Condomínio por mês (R$)
+        type: number
+        default: 0
+      - name: iptu
+        label: IPTU (R$)
+        type: number
+        default: 0
+        description: No aluguel, valor por mês. Na venda, valor por ano.
+      - name: quartos
+        label: Quartos
+        type: number
+        default: 0
+      - name: suites
+        label: Suítes
+        type: number
+        default: 0
+      - name: banheiros
+        label: Banheiros
+        type: number
+        default: 0
+      - name: vagas
+        label: Vagas de garagem
+        type: number
+        default: 0
+      - name: area_util
+        label: Área útil / construída (m²)
+        type: number
+        default: 0
+      - name: area_terreno
+        label: Área do terreno (m²)
+        type: number
+        default: 0
+      - name: descricao
+        label: Descrição
+        type: text
+      - name: fotos
+        label: Fotos
+        type: image
+        description: A primeira foto é a capa do anúncio.
+        options:
+          multiple: { max: 30 }
+          unique: true
+
+  - name: config
+    label: Dados da imobiliária
+    type: file
+    path: dados/config.json
+    fields:
+      - { name: nome, label: Nome da imobiliária, type: string }
+      - { name: creci, label: CRECI, type: string }
+      - { name: slogan, label: Frase curta (rodapé e página da empresa), type: string }
+      - { name: chamada, label: Frase da página inicial, type: text }
+      - { name: logo, label: Logotipo, type: image, description: "Opcional. Sem logo, o site mostra o nome escrito." }
+      - { name: telefone, label: Telefone, type: string }
+      - { name: whatsapp, label: Número do WhatsApp, type: string, description: "Só números, com 55 e DDD. Ex.: 554133676064" }
+      - { name: plantao, label: Telefone do plantão, type: string }
+      - { name: email, label: E-mail, type: string }
+      - { name: endereco, label: Endereço, type: string }
+      - { name: horario, label: Horário de atendimento, type: string }
+      - { name: instagram, label: Link do Instagram, type: string }
+      - { name: facebook, label: Link do Facebook, type: string }
+      - { name: sobre, label: Texto "A Imobiliária", type: text }
