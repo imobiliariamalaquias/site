@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imóveis | Imobiliária Malaquias</title>
+<meta name="description" content="Imóveis para alugar e comprar em Curitiba e região com a Imobiliária Malaquias.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body data-pagina="imoveis">
+<header class="topo" id="topo"></header>
+
+<main>
+  <section class="pagina-cab">
+    <div class="container">
+      <h1 id="titulo">Imóveis</h1>
+      <p id="subtitulo">Encontre o imóvel certo para você.</p>
+    </div>
+  </section>
+
+  <div class="container lista">
+    <form class="filtros" id="filtros" aria-label="Filtros">
+      <h2>Filtrar</h2>
+      <div class="abas" role="radiogroup" aria-label="Finalidade">
+        <label><input type="radio" name="finalidade" value=""><span>Todos</span></label>
+        <label><input type="radio" name="finalidade" value="aluguel"><span>Alugar</span></label>
+        <label><input type="radio" name="finalidade" value="venda"><span>Comprar</span></label>
+      </div>
+      <div class="campo">
+        <label for="f-tipo">Tipo</label>
+        <select id="f-tipo" name="tipo"><option value="">Todos os tipos</option></select>
+      </div>
+      <div class="campo">
+        <label for="f-local">Bairro ou cidade</label>
+        <select id="f-local" name="local"><option value="">Todos os locais</option></select>
+      </div>
+      <div class="campo">
+        <label for="f-max">Preço até (R$)</label>
+        <input id="f-max" name="max" type="number" min="0" step="100" inputmode="numeric" placeholder="Sem limite">
+      </div>
+      <div class="campo">
+        <label for="f-quartos">Quartos</label>
+        <select id="f-quartos" name="quartos">
+          <option value="">Qualquer</option><option value="1">1 ou mais</option><option value="2">2 ou mais</option><option value="3">3 ou mais</option><option value="4">4 ou mais</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="f-cod">Código do imóvel</label>
+        <input id="f-cod" name="cod" type="search" placeholder="Ex.: MGS-002">
+      </div>
+      <button class="btn btn-contorno" type="reset">Limpar filtros</button>
+    </form>
+
+    <section>
+      <div class="resultado-cab">
+        <strong id="contagem" aria-live="polite">Carregando…</strong>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button class="btn btn-contorno filtros-botao" type="button" id="abrir-filtros">Filtros</button>
+          <div class="campo">
+            <label for="ordem">Ordenar</label>
+            <select id="ordem">
+              <option value="">Destaques primeiro</option>
+              <option value="menor">Menor preço</option>
+              <option value="maior">Maior preço</option>
+              <option value="area">Maior área</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="grade" id="resultados"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="rodape" id="rodape"></footer>
+
+<script src="assets/app.js"></script>
+<script>
+(async () => {
+  const form = document.getElementById("filtros");
+  const ordem = document.getElementById("ordem");
+  const res = document.getElementById("resultados");
+  const contagem = document.getElementById("contagem");
+  const params = new URLSearchParams(location.search);
+  let lista = [];
+
+  document.getElementById("abrir-filtros").addEventListener("click", () => form.classList.toggle("aberto"));
+
+  try {
+    const cfg = await App.montarTopoERodape();
+    lista = await App.imoveis();
+
+    const unicos = (arr) => [...new Set(arr.filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+    const opc = (sel, valores) => sel.insertAdjacentHTML("beforeend", valores.map((v) => `<option value="${App.esc(v)}">${App.esc(v)}</option>`).join(""));
+    opc(form.tipo, unicos(lista.map((i) => i.tipo)));
+    opc(form.local, unicos(lista.flatMap((i) => [i.bairro, i.cidade])));
+
+    // Preenche filtros a partir do endereço (vindo da busca da página inicial)
+    const fin = params.get("finalidade") || "";
+    form.querySelector(`input[name="finalidade"][value="${fin === "aluguel" || fin === "venda" ? fin : ""}"]`).checked = true;
+    for (const k of ["tipo", "local", "max", "quartos", "cod"]) if (params.get(k)) form[k].value = params.get(k);
+    if (params.get("ordem")) ordem.value = params.get("ordem");
+
+    form.addEventListener("input", atualizar);
+    form.addEventListener("reset", () => setTimeout(atualizar));
+    ordem.addEventListener("change", atualizar);
+    atualizar();
+
+    function atualizar() {
+      const f = Object.fromEntries(new FormData(form));
+      const tituloFin = f.finalidade === "aluguel" ? "Imóveis para alugar" : f.finalidade === "venda" ? "Imóveis à venda" : "Todos os imóveis";
+      document.getElementById("titulo").textContent = tituloFin;
+      document.getElementById("subtitulo").textContent = f.finalidade === "aluguel" ? "Casas, sobrados e espaços comerciais para locação." : f.finalidade === "venda" ? "Casas, sobrados, terrenos e áreas para comprar." : "Encontre o imóvel certo para você.";
+      document.title = tituloFin + " | " + cfg.nome;
+
+      const cod = App.slug(f.cod);
+      let r = lista.filter((i) =>
+        (!f.finalidade || App.slug(i.finalidade) === f.finalidade) &&
+        (!f.tipo || i.tipo === f.tipo) &&
+        (!f.local || i.bairro === f.local || i.cidade === f.local) &&
+        (!f.max || !App.n(i.preco) || App.n(i.preco) <= App.n(f.max)) &&
+        (!f.quartos || App.n(i.quartos) >= App.n(f.quartos)) &&
+        (!cod || App.slug(i.codigo).includes(cod))
+      );
+      const preco = (i) => App.n(i.preco) || Infinity;
+      if (ordem.value === "menor") r.sort((a, b) => preco(a) - preco(b));
+      else if (ordem.value === "maior") r.sort((a, b) => App.n(b.preco) - App.n(a.preco));
+      else if (ordem.value === "area") r.sort((a, b) => (App.n(b.area_util) || App.n(b.area_terreno)) - (App.n(a.area_util) || App.n(a.area_terreno)));
+      else r.sort((a, b) => (b.destaque ? 1 : 0) - (a.destaque ? 1 : 0));
+
+      contagem.textContent = r.length === 1 ? "1 imóvel encontrado" : `${r.length} imóveis encontrados`;
+      res.innerHTML = r.length ? r.map(App.cartao).join("") : `<div class="vazio" style="grid-column:1/-1">
+          <h3>Nenhum imóvel com esses filtros</h3>
+          <p>Tente tirar algum filtro, ou fale com a gente: muitas vezes temos opções que ainda não estão no site.</p>
+          <a class="btn btn-zap" target="_blank" rel="noopener" href="${App.esc(App.linkZap(cfg, "Olá! Estou procurando um imóvel e não encontrei no site."))}">${App.icones.zap}Falar no WhatsApp</a>
+        </div>`;
+
+      // Mantém o endereço atualizado para poder compartilhar a busca
+      const q = new URLSearchParams();
+      for (const [k, v] of Object.entries(f)) if (v) q.set(k, v);
+      if (ordem.value) q.set("ordem", ordem.value);
+      history.replaceState(null, "", "imoveis.html" + (q.toString() ? "?" + q : ""));
+    }
+  } catch (e) {
+    console.error(e);
+    contagem.textContent = "";
+    res.innerHTML = '<p class="carregando">Não foi possível carregar os imóveis agora. Tente novamente em instantes.</p>';
+  }
+})();
+</script>
+</body>
+</html>

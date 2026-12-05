@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contato | Imobiliária Malaquias</title>
+<meta name="description" content="Fale com a Imobiliária Malaquias por WhatsApp, telefone ou e-mail. Bairro Alto, Curitiba.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body data-pagina="contato">
+<header class="topo" id="topo"></header>
+
+<main>
+  <section class="pagina-cab">
+    <div class="container">
+      <h1>Fale com a gente</h1>
+      <p>Resposta rápida pelo WhatsApp, ou venha tomar um café no escritório.</p>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container duas-col" style="align-items:start">
+      <form class="cartao-contato form-contato" id="form">
+        <h2 style="font-size:24px;margin:0">Envie sua mensagem</h2>
+        <div class="duas">
+          <div class="campo"><label for="c-nome">Seu nome</label><input id="c-nome" name="nome" required autocomplete="name"></div>
+          <div class="campo"><label for="c-fone">Telefone</label><input id="c-fone" name="fone" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="campo">
+          <label for="c-assunto">Assunto</label>
+          <select id="c-assunto" name="assunto">
+            <option>Quero alugar um imóvel</option>
+            <option>Quero comprar um imóvel</option>
+            <option>Quero anunciar meu imóvel</option>
+            <option>Sou inquilino ou proprietário da carteira</option>
+            <option>Outro assunto</option>
+          </select>
+        </div>
+        <div class="campo"><label for="c-msg">Mensagem</label><textarea id="c-msg" name="msg" rows="5" required></textarea></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-zap" type="submit" name="via" value="zap" id="enviar-zap"></button>
+          <button class="btn btn-contorno" type="submit" name="via" value="email">Enviar por e-mail</button>
+        </div>
+      </form>
+
+      <div class="cartao-contato" id="dados"></div>
+    </div>
+    <div class="container"><iframe class="mapa" id="mapa" title="Mapa do escritório" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </section>
+</main>
+
+<footer class="rodape" id="rodape"></footer>
+
+<script src="assets/app.js"></script>
+<script>
+(async () => {
+  try {
+    const cfg = await App.montarTopoERodape();
+    const { esc, icones, digitos } = App;
+    document.getElementById("enviar-zap").innerHTML = icones.zap + "Enviar pelo WhatsApp";
+
+    document.getElementById("dados").innerHTML = `
+      <div class="item-contato">${icones.zap}<div><strong>WhatsApp</strong><a href="${esc(App.linkZap(cfg))}" target="_blank" rel="noopener">${esc(cfg.telefone)}</a></div></div>
+      <div class="item-contato">${icones.fone}<div><strong>Telefone</strong><a href="tel:+55${digitos(cfg.telefone)}">${esc(cfg.telefone)}</a>${cfg.plantao ? `<br>Plantão: <a href="tel:+55${digitos(cfg.plantao)}">${esc(cfg.plantao)}</a>` : ""}</div></div>
+      <div class="item-contato">${icones.email}<div><strong>E-mail</strong><a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a></div></div>
+      <div class="item-contato">${icones.local}<div><strong>Endereço</strong>${esc(cfg.endereco)}</div></div>
+      ${cfg.horario ? `<div class="item-contato">${icones.relogio}<div><strong>Horário</strong>${esc(cfg.horario)}</div></div>` : ""}`;
+
+    document.getElementById("mapa").src = "https://www.google.com/maps?q=" + encodeURIComponent(cfg.endereco) + "&output=embed";
+
+    const form = document.getElementById("form");
+    form.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const f = Object.fromEntries(new FormData(form));
+      const via = ev.submitter ? ev.submitter.value : "zap";
+      const texto = `${f.assunto}\n\nNome: ${f.nome}${f.fone ? "\nTelefone: " + f.fone : ""}\n\n${f.msg}`;
+      if (via === "email") {
+        location.href = `mailto:${cfg.email}?subject=${encodeURIComponent(f.assunto + " – " + f.nome)}&body=${encodeURIComponent(texto)}`;
+      } else {
+        window.open(App.linkZap(cfg, "Olá! " + texto), "_blank", "noopener");
+      }
+    });
+  } catch (e) { console.error(e); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imobiliária Malaquias | Imóveis para alugar e comprar em Curitiba</title>
+<meta name="description" content="Imobiliária Malaquias, desde 1993 no Bairro Alto, Curitiba. Casas, sobrados, terrenos e barracões para alugar e comprar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body data-pagina="inicio">
+<header class="topo" id="topo"></header>
+
+<main>
+  <section class="hero">
+    <svg class="hero-desenho" viewBox="0 0 600 300" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+      <path d="M0 290h600"/>
+      <path d="M30 290V170l70-50 70 50v120M70 290v-60h60v60M60 190h20v20H60zM120 190h20v20h-20z"/>
+      <path d="M200 290V110l90-60 90 60v180M240 140h30v30h-30zM310 140h30v30h-30zM240 200h30v30h-30zM310 200h30v30h-30zM270 290v-40h40v40"/>
+      <path d="M410 290V200h160v90M410 200l80-50 80 50M440 230h30v30h-30zM510 230h30v30h-30z"/>
+    </svg>
+    <div class="container">
+      <span class="selo" id="selo">Desde 1993 em Curitiba</span>
+      <h1>Seu próximo imóvel começa aqui.</h1>
+      <p id="chamada"></p>
+    </div>
+  </section>
+
+  <div class="container busca">
+    <form action="imoveis.html" method="get">
+      <div class="abas" role="radiogroup" aria-label="Finalidade">
+        <label><input type="radio" name="finalidade" value="aluguel" checked><span>Alugar</span></label>
+        <label><input type="radio" name="finalidade" value="venda"><span>Comprar</span></label>
+      </div>
+      <div class="campo">
+        <label for="b-tipo">Tipo de imóvel</label>
+        <select id="b-tipo" name="tipo"><option value="">Todos os tipos</option></select>
+      </div>
+      <div class="campo">
+        <label for="b-local">Bairro ou cidade</label>
+        <select id="b-local" name="local"><option value="">Todos os locais</option></select>
+      </div>
+      <button class="btn btn-ambar" type="submit">Buscar imóveis</button>
+    </form>
+  </div>
+
+  <section class="secao">
+    <div class="container">
+      <div class="secao-cab">
+        <div>
+          <h2>Imóveis em destaque</h2>
+          <p>Seleção da nossa equipe, atualizada sempre que entra um imóvel novo.</p>
+        </div>
+        <a class="link-seta" href="imoveis.html">Ver todos os imóveis →</a>
+      </div>
+      <div class="grade" id="destaques"><p class="carregando">Carregando imóveis…</p></div>
+    </div>
+  </section>
+
+  <section class="secao" style="padding-top:0">
+    <div class="container">
+      <div class="faixa">
+        <div>
+          <h2>Quer alugar ou vender o seu imóvel?</h2>
+          <p>Cuidamos de tudo: avaliação, anúncio, visitas, contrato e, na locação, a administração mês a mês.</p>
+        </div>
+        <a class="btn btn-pinho" id="faixa-zap" href="contato.html">Falar com um corretor</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" style="padding-top:8px">
+    <div class="container duas-col">
+      <div>
+        <h2 style="font-size:clamp(26px,3vw,36px)">Mais de 30 anos cuidando de imóveis no Bairro Alto</h2>
+        <p style="color:var(--cinza);font-size:17px" id="sobre-resumo"></p>
+        <a class="link-seta" href="empresa.html">Conheça a imobiliária →</a>
+      </div>
+      <div class="numeros">
+        <div class="numero"><strong>1993</strong><span>ano de fundação</span></div>
+        <div class="numero"><strong id="n-imoveis">–</strong><span>imóveis disponíveis agora</span></div>
+        <div class="numero"><strong>Locação</strong><span>administração completa do contrato</span></div>
+        <div class="numero"><strong>Venda</strong><span>Curitiba, região e interior do PR</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape" id="rodape"></footer>
+
+<script src="assets/app.js"></script>
+<script>
+(async () => {
+  try {
+    const cfg = await App.montarTopoERodape();
+    document.getElementById("chamada").textContent = cfg.chamada || cfg.slogan || "";
+    document.getElementById("sobre-resumo").textContent = String(cfg.sobre || "").split("\n")[0];
+    document.getElementById("faixa-zap").href = App.linkZap(cfg, "Olá! Tenho um imóvel e gostaria de anunciar com a " + cfg.nome + ".");
+    document.getElementById("faixa-zap").target = "_blank";
+
+    const lista = await App.imoveis();
+    document.getElementById("n-imoveis").textContent = lista.length;
+
+    // Opções da busca
+    const unicos = (arr) => [...new Set(arr.filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+    const opc = (sel, valores) => sel.insertAdjacentHTML("beforeend", valores.map((v) => `<option value="${App.esc(v)}">${App.esc(v)}</option>`).join(""));
+    opc(document.getElementById("b-tipo"), unicos(lista.map((i) => i.tipo)));
+    opc(document.getElementById("b-local"), unicos(lista.flatMap((i) => [i.bairro, i.cidade])));
+
+    // Destaques: os marcados como destaque; se faltar, completa com os mais recentes da lista
+    const dest = lista.filter((i) => i.destaque).concat(lista.filter((i) => !i.destaque)).slice(0, 6);
+    document.getElementById("destaques").innerHTML = dest.slice(0, 6).map(App.cartao).join("") || '<p class="carregando">Nenhum imóvel cadastrado ainda.</p>';
+  } catch (e) {
+    console.error(e);
+    document.getElementById("destaques").innerHTML = '<p class="carregando">Não foi possível carregar os imóveis agora. Tente novamente em instantes.</p>';
+  }
+})();
+</script>
+</body>
+</html>

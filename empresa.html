@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Imobiliária | Imobiliária Malaquias</title>
+<meta name="description" content="Conheça a Imobiliária Malaquias, fundada em 1993 no Bairro Alto, Curitiba.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body data-pagina="empresa">
+<header class="topo" id="topo"></header>
+
+<main>
+  <section class="pagina-cab">
+    <div class="container">
+      <h1>A Imobiliária</h1>
+      <p id="slogan"></p>
+    </div>
+  </section>
+  <section class="secao">
+    <div class="container duas-col" style="align-items:start">
+      <div>
+        <p class="texto-longo" id="sobre"></p>
+        <a class="btn btn-pinho" href="contato.html" style="margin-top:12px">Fale com a gente</a>
+      </div>
+      <div class="numeros">
+        <div class="numero"><strong>1993</strong><span>ano de fundação</span></div>
+        <div class="numero"><strong id="anos">30+</strong><span>anos de mercado</span></div>
+        <div class="numero" style="grid-column:1/-1"><strong id="creci" style="font-size:26px"></strong><span>registro no Conselho Regional de Corretores de Imóveis</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape" id="rodape"></footer>
+
+<script src="assets/app.js"></script>
+<script>
+(async () => {
+  try {
+    const cfg = await App.montarTopoERodape();
+    document.getElementById("slogan").textContent = cfg.slogan || "";
+    document.getElementById("sobre").textContent = cfg.sobre || "";
+    document.getElementById("creci").textContent = cfg.creci || "";
+    document.getElementById("anos").textContent = (new Date().getFullYear() - 1993) + "";
+  } catch (e) { console.error(e); }
+})();
+</script>
+</body>
+</html>
