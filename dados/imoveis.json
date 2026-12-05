@@ -18,7 +18,14 @@
     "area_util": 220,
     "area_terreno": 120.4,
     "descricao": "Sobrado quadriplex novo, de alto padrão, com vista panorâmica de Curitiba e da Serra do Mar.\n\nSão 3 quartos, sendo 1 suíte com closet, banheiro social, dois lavabos e 3 vagas de garagem.",
-    "fotos": []
+    "fotos": [
+      "/uploads/IMG_3990.JPG",
+      "/uploads/IMG_3991.JPG",
+      "/uploads/IMG_3992.JPG",
+      "/uploads/IMG_3993.JPG",
+      "/uploads/IMG_3995.JPG",
+      "/uploads/IMG_4020.JPG"
+    ]
   },
   {
     "codigo": "MGB-1713",
@@ -38,8 +45,7 @@
     "vagas": 8,
     "area_util": 260,
     "area_terreno": 0,
-    "descricao": "Barracão de alvenaria com escritório, banheiro social e estacionamento para 8 veículos.",
-    "fotos": []
+    "descricao": "Barracão de alvenaria com escritório, banheiro social e estacionamento para 8 veículos."
   },
   {
     "codigo": "MSB-01",
@@ -59,8 +65,7 @@
     "vagas": 4,
     "area_util": 240,
     "area_terreno": 0,
-    "descricao": "Sobrado em três pavimentos com 3 suítes e banheiro social.\n\nNo último andar, terraço com cobertura de vidro, hidromassagem e churrasqueira, com vista panorâmica.",
-    "fotos": []
+    "descricao": "Sobrado em três pavimentos com 3 suítes e banheiro social.\n\nNo último andar, terraço com cobertura de vidro, hidromassagem e churrasqueira, com vista panorâmica."
   },
   {
     "codigo": "MRS-005",
@@ -80,8 +85,7 @@
     "vagas": 5,
     "area_util": 170.96,
     "area_terreno": 598.75,
-    "descricao": "Sobrado de dois pavimentos com 3 quartos, sendo 1 suíte, escritório e terraço com vista para a cidade. Terreno amplo e 5 vagas de garagem.",
-    "fotos": []
+    "descricao": "Sobrado de dois pavimentos com 3 quartos, sendo 1 suíte, escritório e terraço com vista para a cidade. Terreno amplo e 5 vagas de garagem."
   },
   {
     "codigo": "TER-004",
@@ -101,8 +105,7 @@
     "vagas": 0,
     "area_util": 0,
     "area_terreno": 1197.5,
-    "descricao": "Terreno de 23,94 x 50 m na Rua Pedro Eloy de Souza, no ponto alto do bairro, com vista panorâmica da Serra do Mar e da cidade. Ideal para residência de alto padrão.",
-    "fotos": []
+    "descricao": "Terreno de 23,94 x 50 m na Rua Pedro Eloy de Souza, no ponto alto do bairro, com vista panorâmica da Serra do Mar e da cidade. Ideal para residência de alto padrão."
   },
   {
     "codigo": "MRT-016",
@@ -122,8 +125,7 @@
     "vagas": 0,
     "area_util": 0,
     "area_terreno": 760,
-    "descricao": "Terreno de esquina, 20 x 38 m, na Rua Alberico Flores Bueno.",
-    "fotos": []
+    "descricao": "Terreno de esquina, 20 x 38 m, na Rua Alberico Flores Bueno."
   },
   {
     "codigo": "MTT-2002",
@@ -143,8 +145,7 @@
     "vagas": 0,
     "area_util": 0,
     "area_terreno": 1000,
-    "descricao": "Terreno de esquina, 20 x 50 m.",
-    "fotos": []
+    "descricao": "Terreno de esquina, 20 x 50 m."
   },
   {
     "codigo": "MRT-022",
@@ -163,9 +164,7 @@
     "banheiros": 0,
     "vagas": 0,
     "area_util": 0,
-    "area_terreno": 0,
-    "descricao": "",
-    "fotos": []
+    "area_terreno": 0
   },
   {
     "codigo": "MTT-085",
@@ -185,8 +184,7 @@
     "vagas": 0,
     "area_util": 0,
     "area_terreno": 612,
-    "descricao": "Terreno plano de 12 x 51 m ao lado do Terminal Santa Cândida. Zoneamento ZR4, permite construção de até quatro pavimentos.",
-    "fotos": []
+    "descricao": "Terreno plano de 12 x 51 m ao lado do Terminal Santa Cândida. Zoneamento ZR4, permite construção de até quatro pavimentos."
   },
   {
     "codigo": "MRCH-002",
@@ -195,7 +193,6 @@
     "finalidade": "Venda",
     "tipo": "Chácara",
     "titulo": "Chácara de 96.800 m² com lagos e campos de futebol",
-    "bairro": "",
     "cidade": "Pinhais/PR",
     "preco": 4500000,
     "condominio": 0,
@@ -206,8 +203,7 @@
     "vagas": 0,
     "area_util": 0,
     "area_terreno": 96800,
-    "descricao": "Área plana com benfeitorias, quatro campos de futebol, dois lagos e três tanques de peixe.\n\nAceita imóveis em Curitiba como parte do pagamento.",
-    "fotos": []
+    "descricao": "Área plana com benfeitorias, quatro campos de futebol, dois lagos e três tanques de peixe.\n\nAceita imóveis em Curitiba como parte do pagamento."
   },
   {
     "codigo": "MRAR-001",
@@ -227,8 +223,7 @@
     "vagas": 0,
     "area_util": 400,
     "area_terreno": 35000,
-    "descricao": "Área de 35.000 m² com cerca de 400 m² construídos, incluindo casas. Zoneamento permite uso industrial e residencial.",
-    "fotos": []
+    "descricao": "Área de 35.000 m² com cerca de 400 m² construídos, incluindo casas. Zoneamento permite uso industrial e residencial."
   },
   {
     "codigo": "TER-U001",
@@ -248,7 +243,6 @@
     "vagas": 0,
     "area_util": 0,
     "area_terreno": 8859.41,
-    "descricao": "Terreno de 8.859,41 m² na Avenida Rio Grande do Sul. Indicado para condomínio, centro comercial, barracões ou indústria.",
-    "fotos": []
+    "descricao": "Terreno de 8.859,41 m² na Avenida Rio Grande do Sul. Indicado para condomínio, centro comercial, barracões ou indústria."
   }
 ]
