@@ -3,7 +3,7 @@
   "creci": "CRECI 3120 J",
   "slogan": "Segurança e ótimo atendimento em Curitiba desde 1993.",
   "chamada": "Locação, venda e administração de imóveis com a segurança de quem está no mercado desde 1993.",
-  "logo": "/uploads/logo.JPG",
+  "logo": "/uploads/logo-malaquias.png",
   "telefone": "(41) 3367-6064",
   "whatsapp": "554133676064",
   "plantao": "(41) 99999-8971",
@@ -12,5 +12,12 @@
   "horario": "Segunda a sexta, das 8h30 às 18h",
   "instagram": "https://www.instagram.com/imobiliariamalaquias/",
   "facebook": "https://www.facebook.com/imobiliariamalaquias.com.br",
-  "sobre": "A Imobiliária Malaquias foi fundada em fevereiro de 1993 e, há mais de 30 anos, atua no mercado imobiliário de Curitiba. Passamos por diferentes momentos da economia sempre com o mesmo compromisso: persistência, dedicação e seriedade com cada cliente.\n\nAdministramos locações com cuidado do começo ao fim do contrato e ajudamos famílias e empresas a comprar e vender imóveis em Curitiba, na região metropolitana e em outras cidades do Paraná. Agradecemos aos nossos clientes, parceiros e colaboradores, que fazem parte dessa história."
+  "sobre": "A Imobiliária Malaquias foi fundada em fevereiro de 1993 e, há mais de 30 anos, atua no mercado imobiliário de Curitiba. Passamos por diferentes momentos da economia sempre com o mesmo compromisso: persistência, dedicação e seriedade com cada cliente.\n\nAdministramos locações com cuidado do começo ao fim do contrato e ajudamos famílias e empresas a comprar e vender imóveis em Curitiba, na região metropolitana e em outras cidades do Paraná. Agradecemos aos nossos clientes, parceiros e colaboradores, que fazem parte dessa história.",
+  "fotos_topo": [
+    "/uploads/curitiba/01.jpg",
+    "/uploads/curitiba/02.jpg",
+    "/uploads/curitiba/03.jpg",
+    "/uploads/curitiba/04.jpg",
+    "/uploads/curitiba/05.jpg"
+  ]
 }

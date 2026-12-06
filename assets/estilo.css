@@ -15,7 +15,7 @@
   --titulo:"Playfair Display",Georgia,"Times New Roman",serif;
   --texto:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --larg:1240px;
-  --topo:84px;
+  --topo:100px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -51,7 +51,7 @@ p{margin:0 0 1em}
 .topo.rolou{box-shadow:0 6px 30px rgba(13,27,46,.08)}
 .topo .container{display:flex;align-items:center;gap:28px;height:var(--topo)}
 .marca{display:flex;align-items:center;text-decoration:none;margin-right:auto}
-.marca img{height:54px;width:auto}
+.marca img{height:74px;width:auto}
 .marca-nome{font:500 22px/1 var(--titulo);color:var(--noite)}
 .marca-nome small{display:block;font:600 10px var(--texto);letter-spacing:.28em;text-transform:uppercase;color:var(--cinza);margin-top:6px}
 .menu{display:flex;gap:4px;align-items:center}
@@ -168,9 +168,10 @@ p{margin:0 0 1em}
 .sobre h2{font-size:clamp(32px,3.4vw,46px)}
 .sobre p{color:var(--cinza);font-size:17px}
 .numeros{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--linha);border-left:1px solid var(--linha)}
+.numeros.tres{grid-template-columns:repeat(3,1fr)}
 .numero{padding:34px 30px;border-right:1px solid var(--linha);border-bottom:1px solid var(--linha)}
 .numero strong{display:block;font:500 46px/1 var(--titulo);color:var(--noite);margin-bottom:10px}
-.numero span{font:600 11px var(--texto);letter-spacing:.16em;text-transform:uppercase;color:var(--cinza)}
+.numero span{display:block;line-height:1.5;font:600 11px/1.5 var(--texto);letter-spacing:.16em;text-transform:uppercase;color:var(--cinza)}
 
 /* Chamada de contato */
 .chamada{text-align:center;padding:110px 0;background:var(--areia)}
@@ -325,7 +326,7 @@ p{margin:0 0 1em}
 }
 @media (max-width:760px){
   :root{--topo:70px}
-  .marca img{height:44px}
+  .marca img{height:52px}
   .menu{display:none;position:absolute;top:var(--topo);left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:12px 24px 24px;border-bottom:1px solid var(--linha);box-shadow:0 20px 30px rgba(13,27,46,.08)}
   .menu.aberto{display:flex}
   .menu a{padding:14px 0;border-bottom:1px solid var(--linha)}
@@ -353,6 +354,7 @@ p{margin:0 0 1em}
   .visor-nav{width:44px;height:44px}
   .chamada{padding:72px 0}
   .caract strong{font-size:22px}
+  .numeros.tres{grid-template-columns:1fr}
   .caract{padding:18px}
 }
 .menu .so-celular{display:none}

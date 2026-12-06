@@ -129,9 +129,8 @@
         <p id="sobre-resumo"></p>
         <a class="link-seta" href="empresa.html">Conheça nossa história →</a>
       </div>
-      <div class="numeros surge">
+      <div class="numeros tres surge">
         <div class="numero"><strong>1993</strong><span>Ano de fundação</span></div>
-        <div class="numero"><strong id="n-imoveis">–</strong><span>Imóveis disponíveis</span></div>
         <div class="numero"><strong id="n-cidades">–</strong><span>Cidades atendidas</span></div>
         <div class="numero"><strong id="n-anos">30+</strong><span>Anos de mercado</span></div>
       </div>
@@ -169,7 +168,6 @@
     cf.href = "tel:+55" + App.digitos(cfg.telefone); cf.textContent = "Ligar " + (cfg.telefone || "");
 
     const lista = await App.imoveis();
-    document.getElementById("n-imoveis").textContent = lista.length;
     document.getElementById("n-cidades").textContent = new Set(lista.map((i) => App.cidadeCurta(i.cidade)).filter(Boolean)).size;
 
     // Opções da busca
@@ -213,11 +211,13 @@
 
     // Carrossel do topo: fotos escolhidas no painel + capas dos destaques
     const slides = [];
+    // Se houver fotos do topo escolhidas no painel (ex.: Curitiba), o carrossel usa só elas;
+    // senão, usa as capas dos imóveis em destaque.
     (cfg.fotos_topo || []).map(img).filter(Boolean).forEach((f) => slides.push({ foto: f }));
-    lista.filter((i) => i.destaque && comFoto(i)).forEach((i) => slides.push({ foto: App.capa(i), imovel: i }));
+    if (!slides.length) lista.filter((i) => i.destaque && comFoto(i)).forEach((i) => slides.push({ foto: App.capa(i), imovel: i }));
     if (!slides.length) destaques.filter(comFoto).forEach((i) => slides.push({ foto: App.capa(i), imovel: i }));
-    const doAnuncie = slides.find((s) => s.imovel) || slides[0];
-    if (doAnuncie) document.getElementById("anuncie-imagem").innerHTML = `<img src="${esc((slides[1] || doAnuncie).foto)}" alt="" loading="lazy">`;
+    const fotoAnuncie = App.capa(destaques.find(comFoto) || {}) || (slides[0] && slides[0].foto);
+    if (fotoAnuncie) document.getElementById("anuncie-imagem").innerHTML = `<img src="${esc(fotoAnuncie)}" alt="" loading="lazy">`;
     iniciarCarrossel(slides.slice(0, 7));
   } catch (e) {
     console.error(e);
