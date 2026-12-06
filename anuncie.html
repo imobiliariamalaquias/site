@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anuncie seu imóvel | Imobiliária Malaquias</title>
+<meta name="description" content="Quer vender ou alugar seu imóvel? A Imobiliária Malaquias cuida de tudo: avaliação, divulgação, visitas, negociação, contrato e administração da locação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body data-pagina="anuncie">
+<header class="topo" id="topo"></header>
+
+<main>
+  <section class="pagina-cab">
+    <div class="container">
+      <span class="olho claro">Para proprietários</span>
+      <h1>Anuncie seu imóvel com quem conhece o mercado</h1>
+      <p>Venda ou alugue com segurança. Há mais de 30 anos cuidamos de cada etapa para você não precisar se preocupar.</p>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container">
+      <div class="secao-cab surge">
+        <div>
+          <span class="olho">Por que a Malaquias</span>
+          <h2>Tudo o que seu imóvel precisa, em um só lugar</h2>
+        </div>
+      </div>
+      <div class="beneficios surge" id="beneficios"></div>
+    </div>
+  </section>
+
+  <section class="secao areia">
+    <div class="container duas-col" style="align-items:start">
+      <div class="surge">
+        <span class="olho">Como funciona</span>
+        <h2 style="font-size:clamp(32px,3.4vw,46px)">Três passos simples</h2>
+        <div class="passos" style="grid-template-columns:1fr;gap:30px;margin-top:36px">
+          <div class="passo"><h3>Conte sobre o seu imóvel</h3><p>Preencha o formulário ao lado ou chame no WhatsApp. Leva menos de 2 minutos.</p></div>
+          <div class="passo"><h3>Receba a nossa visita</h3><p>Um corretor conhece o imóvel, avalia o valor de mercado e combina com você as condições.</p></div>
+          <div class="passo"><h3>Deixe o resto com a gente</h3><p>Divulgamos, acompanhamos as visitas, negociamos e cuidamos do contrato até a entrega das chaves.</p></div>
+        </div>
+      </div>
+
+      <form class="form-anuncie form-contato surge" id="form">
+        <h2>Fale sobre o seu imóvel</h2>
+        <div class="campo">
+          <label>O que você quer fazer?</label>
+          <div class="escolha">
+            <label><input type="radio" name="objetivo" value="Vender" checked><span>Vender</span></label>
+            <label><input type="radio" name="objetivo" value="Alugar"><span>Alugar</span></label>
+            <label><input type="radio" name="objetivo" value="Vender ou alugar"><span>Ainda não sei</span></label>
+          </div>
+        </div>
+        <div class="duas">
+          <div class="campo"><label for="a-nome">Seu nome</label><input id="a-nome" name="nome" required autocomplete="name"></div>
+          <div class="campo"><label for="a-fone">WhatsApp ou telefone</label><input id="a-fone" name="fone" type="tel" required autocomplete="tel"></div>
+        </div>
+        <div class="duas">
+          <div class="campo">
+            <label for="a-tipo">Tipo de imóvel</label>
+            <select id="a-tipo" name="tipo">
+              <option>Casa</option><option>Sobrado</option><option>Apartamento</option><option>Terreno</option>
+              <option>Chácara / Área rural</option><option>Comercial (sala, loja, barracão)</option><option>Outro</option>
+            </select>
+          </div>
+          <div class="campo"><label for="a-email">E-mail (opcional)</label><input id="a-email" name="email" type="email" autocomplete="email"></div>
+        </div>
+        <div class="duas">
+          <div class="campo"><label for="a-cidade">Cidade</label><input id="a-cidade" name="cidade" value="Curitiba"></div>
+          <div class="campo"><label for="a-bairro">Bairro</label><input id="a-bairro" name="bairro"></div>
+        </div>
+        <div class="tres">
+          <div class="campo"><label for="a-quartos">Quartos</label><input id="a-quartos" name="quartos" type="number" min="0" inputmode="numeric"></div>
+          <div class="campo"><label for="a-area">Área (m²)</label><input id="a-area" name="area" type="number" min="0" inputmode="numeric"></div>
+          <div class="campo"><label for="a-valor">Valor pretendido</label><input id="a-valor" name="valor" placeholder="R$"></div>
+        </div>
+        <div class="campo"><label for="a-obs">Conte mais (opcional)</label><textarea id="a-obs" name="obs" rows="3" placeholder="Ex.: imóvel quitado, aceita permuta, está ocupado..."></textarea></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn btn-zap" type="submit" name="via" value="zap" id="enviar-zap"></button>
+          <button class="btn btn-linha" type="submit" name="via" value="email">Enviar por e-mail</button>
+        </div>
+        <p class="aviso-form">Seus dados são usados apenas para entrarmos em contato sobre o seu imóvel.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape" id="rodape"></footer>
+
+<script src="assets/app.js"></script>
+<script>
+(async () => {
+  const { icones } = App;
+  document.getElementById("beneficios").innerHTML = [
+    [icones.grafico, "Avaliação de mercado", "Definimos o preço certo para vender ou alugar mais rápido, sem deixar dinheiro na mesa."],
+    [icones.megafone, "Divulgação ampla", "Seu imóvel no nosso site, nas redes sociais e nos principais portais imobiliários."],
+    [icones.chave, "Visitas e negociação", "Atendemos os interessados, acompanhamos as visitas e conduzimos a negociação."],
+    [icones.escudo, "Segurança no contrato", "Análise do inquilino ou comprador, contrato e, na locação, administração completa."],
+  ].map(([ic, t, d]) => `<div class="beneficio">${ic}<h3>${t}</h3><p>${d}</p></div>`).join("");
+  document.getElementById("enviar-zap").innerHTML = icones.zap + "Enviar pelo WhatsApp";
+
+  try {
+    const cfg = await App.montarTopoERodape();
+    const form = document.getElementById("form");
+    form.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const f = Object.fromEntries(new FormData(form));
+      const dados = [
+        `Nome: ${f.nome}`,
+        `Telefone: ${f.fone}`,
+        f.email && `E-mail: ${f.email}`,
+        `Tipo: ${f.tipo}`,
+        `Local: ${[f.bairro, f.cidade].filter(Boolean).join(", ")}`,
+        f.quartos && `Quartos: ${f.quartos}`,
+        f.area && `Área: ${f.area} m²`,
+        f.valor && `Valor pretendido: ${f.valor}`,
+      ].filter(Boolean);
+      const texto = `Quero ${f.objetivo.toLowerCase()} meu imóvel.\n\n` + dados.join("\n") + (f.obs ? "\n\n" + f.obs : "");
+      const via = ev.submitter ? ev.submitter.value : "zap";
+      if (via === "email") {
+        location.href = `mailto:${cfg.email}?subject=${encodeURIComponent("Anunciar imóvel – " + f.nome)}&body=${encodeURIComponent(texto)}`;
+      } else {
+        window.open(App.linkZap(cfg, "Olá! " + texto), "_blank", "noopener");
+      }
+    });
+  } catch (e) { console.error(e); }
+  App.animar();
+})();
+</script>
+</body>
+</html>

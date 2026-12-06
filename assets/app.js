@@ -19,24 +19,31 @@ const App = (() => {
     return p.replace(/^\/+/, "");
   };
 
+  const svg = (d, extra = "") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${d}</svg>`;
   const icones = {
     zap: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>',
-    cama: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3M7 10.5a1.5 1.5 0 1 1 0 .01"/></svg>',
-    carro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16v2M19 16v2M3 16h18v-4l-2-5H5l-2 5v4ZM3 12h18M7 14h.01M17 14h.01"/></svg>',
-    area: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
-    casa: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M10 30 32 12l22 18M16 26v26h32V26M27 52V38h10v14"/></svg>',
-    terreno: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M6 48h52M10 48l12-18 8 10 8-14 16 22M44 14a4 4 0 1 1 0 .01"/></svg>',
-    galpao: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M8 52V24l24-12 24 12v28M8 52h48M20 52V34h24v18M20 40h24M20 46h24"/></svg>',
-    local: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>',
-    fone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>',
-    email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
-    relogio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-    menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    cama: svg('<path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3M7 10.5a1.5 1.5 0 1 1 0 .01"/>'),
+    carro: svg('<path d="M5 16v2M19 16v2M3 16h18v-4l-2-5H5l-2 5v4ZM3 12h18M7 14h.01M17 14h.01"/>'),
+    area: svg('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
+    banho: svg('<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3ZM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/>'),
+    casa: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10 30 32 12l22 18M16 26v26h32V26M27 52V38h10v14"/></svg>',
+    terreno: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 48h52M10 48l12-18 8 10 8-14 16 22M44 14a4 4 0 1 1 0 .01"/></svg>',
+    galpao: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 52V24l24-12 24 12v28M8 52h48M20 52V34h24v18M20 40h24M20 46h24"/></svg>',
+    local: svg('<path d="M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/>'),
+    fone: svg('<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/>'),
+    email: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
+    relogio: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+    menu: svg('<path d="M4 7h16M4 12h16M4 17h16"/>'),
+    grafico: svg('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+    megafone: svg('<path d="M3 10v4h4l6 4V6L7 10H3ZM17 8a5 5 0 0 1 0 8M20 5a9 9 0 0 1 0 14"/>'),
+    chave: svg('<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/>'),
+    escudo: svg('<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>'),
   };
 
+  const ehTerra = (tipo) => /terreno|area|chacara|sitio|fazenda/.test(slug(tipo));
   const iconeTipo = (tipo) => {
     const t = slug(tipo);
-    if (/terreno|area|chacara|sitio|fazenda/.test(t)) return icones.terreno;
+    if (ehTerra(t)) return icones.terreno;
     if (/barracao|galpao|sala|loja|comercial/.test(t)) return icones.galpao;
     return icones.casa;
   };
@@ -58,8 +65,10 @@ const App = (() => {
   }
 
   const linkZap = (cfg, msg) => `https://wa.me/${digitos(cfg.whatsapp)}?text=${encodeURIComponent(msg || "Olá! Vim pelo site da " + cfg.nome + ".")}`;
-  const local = (i) => [i.bairro, i.cidade].filter(Boolean).join(", ");
+  const cidadeCurta = (c) => String(c || "").split("/")[0];
+  const local = (i) => [i.bairro, cidadeCurta(i.cidade)].filter(Boolean).filter((v, k, a) => a.indexOf(v) === k).join(", ");
   const ehAluguel = (i) => slug(i.finalidade) === "aluguel";
+  const capa = (i) => img((i.fotos || [])[0]);
 
   function precoHTML(i) {
     const p = brl(i.preco);
@@ -71,25 +80,24 @@ const App = (() => {
     const s = [];
     if (n(i.quartos)) s.push(`<span title="Quartos">${icones.cama}${n(i.quartos)} ${n(i.quartos) > 1 ? "quartos" : "quarto"}</span>`);
     if (n(i.vagas)) s.push(`<span title="Vagas">${icones.carro}${n(i.vagas)} ${n(i.vagas) > 1 ? "vagas" : "vaga"}</span>`);
-    const terra = /terreno|area|chacara|sitio|fazenda/.test(slug(i.tipo));
-    const a = terra ? (n(i.area_terreno) || n(i.area_util)) : (n(i.area_util) || n(i.area_terreno));
+    const a = ehTerra(i.tipo) ? (n(i.area_terreno) || n(i.area_util)) : (n(i.area_util) || n(i.area_terreno));
     if (a) s.push(`<span title="Área">${icones.area}${numero(a)} m²</span>`);
     return s.length ? `<div class="specs">${s.join("")}</div>` : "";
   }
 
   function cartao(i) {
-    const foto = img((i.fotos || [])[0]);
-    return `<a class="cartao" href="imovel.html?cod=${encodeURIComponent(i.codigo)}">
+    const foto = capa(i);
+    return `<a class="cartao surge" href="imovel.html?cod=${encodeURIComponent(i.codigo)}">
       <div class="cartao-foto">
         ${foto ? `<img src="${esc(foto)}" alt="${esc(i.titulo)}" loading="lazy">` : semFoto(i.tipo)}
         <span class="etiqueta ${ehAluguel(i) ? "aluguel" : ""}">${ehAluguel(i) ? "Aluguel" : "Venda"}</span>
-        <span class="cod">Cód. ${esc(i.codigo)}</span>
+        <span class="cod">${esc(i.codigo)}</span>
       </div>
       <div class="cartao-corpo">
         <div class="cartao-local">${esc(i.tipo)} · ${esc(local(i))}</div>
         <h3>${esc(i.titulo)}</h3>
-        <div class="preco">${precoHTML(i)}</div>
         ${specsHTML(i)}
+        <div class="preco">${precoHTML(i)}</div>
       </div>
     </a>`;
   }
@@ -99,56 +107,89 @@ const App = (() => {
     if (logo) return `<img src="${esc(logo)}" alt="${esc(cfg.nome)}">`;
     const partes = String(cfg.nome || "").split(" ");
     const ultimo = partes.pop();
-    return `<span class="marca-sinal">${esc((ultimo || "M")[0])}</span>
-      <span class="marca-nome">${esc(ultimo)}<small>${esc(partes.join(" ") || "Imobiliária")}</small></span>`;
+    return `<span class="marca-nome">${esc(ultimo)}<small>${esc(partes.join(" ") || "Imobiliária")}</small></span>`;
+  }
+
+  // Faz os elementos com a classe "surge" aparecerem suavemente ao rolar a página
+  let observador;
+  function animar(raiz = document) {
+    const els = raiz.querySelectorAll(".surge:not(.visivel)");
+    if (!("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("visivel")); return; }
+    observador ??= new IntersectionObserver((entradas) => entradas.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("visivel"); observador.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -8% 0px" });
+    els.forEach((e) => observador.observe(e));
   }
 
   async function montarTopoERodape() {
     const cfg = await config();
+    let lista = [];
+    try { lista = await imoveis(); } catch (e) { /* a página trata o erro */ }
     const pagina = document.body.dataset.pagina;
     const fin = new URLSearchParams(location.search).get("finalidade");
     const ativo = (nome) => (nome === pagina || (pagina === "imoveis" && nome === fin)) ? "ativo" : "";
-    document.getElementById("topo").innerHTML = `
+
+    const topo = document.getElementById("topo");
+    topo.innerHTML = `
       <div class="container">
         <a class="marca" href="index.html">${marcaHTML(cfg)}</a>
         <nav class="menu" id="menu">
-          <a class="${ativo("inicio")}" href="index.html">Início</a>
-          <a class="${ativo("aluguel")}" href="imoveis.html?finalidade=aluguel">Alugar</a>
           <a class="${ativo("venda")}" href="imoveis.html?finalidade=venda">Comprar</a>
+          <a class="${ativo("aluguel")}" href="imoveis.html?finalidade=aluguel">Alugar</a>
+          <a class="${ativo("anuncie")} so-celular" href="anuncie.html">Anuncie seu imóvel</a>
           <a class="${ativo("empresa")}" href="empresa.html">A Imobiliária</a>
           <a class="${ativo("contato")}" href="contato.html">Contato</a>
         </nav>
-        <a class="btn btn-zap" href="${esc(linkZap(cfg))}" target="_blank" rel="noopener">${icones.zap}WhatsApp</a>
+        <div class="topo-acoes">
+          <a class="btn btn-linha" href="anuncie.html">Anuncie seu imóvel</a>
+          <a class="icone-zap" href="${esc(linkZap(cfg))}" target="_blank" rel="noopener" aria-label="WhatsApp">${icones.zap}</a>
+        </div>
         <button class="menu-botao" aria-label="Abrir menu" aria-expanded="false">${icones.menu}</button>
       </div>`;
-    const botao = document.querySelector(".menu-botao");
+    const botao = topo.querySelector(".menu-botao");
     botao.addEventListener("click", () => {
       const aberto = document.getElementById("menu").classList.toggle("aberto");
       botao.setAttribute("aria-expanded", aberto);
     });
+    const marcarRolagem = () => topo.classList.toggle("rolou", scrollY > 10);
+    addEventListener("scroll", marcarRolagem, { passive: true });
+    marcarRolagem();
+
+    // Cidades com imóveis, para o rodapé
+    const contagem = {};
+    lista.forEach((i) => { const c = cidadeCurta(i.cidade); if (c) contagem[c] = (contagem[c] || 0) + 1; });
+    const cidades = Object.entries(contagem).sort((a, b) => b[1] - a[1]).slice(0, 6);
 
     const rede = (url, nome) => /^https:\/\//i.test(url || "") ? `<li><a href="${esc(url)}" target="_blank" rel="noopener">${nome}</a></li>` : "";
+    const anos = new Date().getFullYear() - 1993;
     document.getElementById("rodape").innerHTML = `
       <div class="container">
         <div>
-          <h3>${esc(cfg.nome)}</h3>
+          <div class="nome">${esc(cfg.nome)}</div>
           <p>${esc(cfg.slogan)}</p>
-          <p>${esc(cfg.endereco)}<br>${esc(cfg.creci)}</p>
-        </div>
-        <div>
-          <h3>Fale com a gente</h3>
-          <ul>
-            <li><a href="tel:+55${digitos(cfg.telefone)}">${esc(cfg.telefone)}</a></li>
-            ${cfg.plantao ? `<li>Plantão: <a href="tel:+55${digitos(cfg.plantao)}">${esc(cfg.plantao)}</a></li>` : ""}
-            <li><a href="${esc(linkZap(cfg))}" target="_blank" rel="noopener">WhatsApp</a></li>
-            <li><a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a></li>
-          </ul>
+          <div class="selos"><span>${esc(cfg.creci)}</span><span>${anos} anos de mercado</span></div>
         </div>
         <div>
           <h3>Navegue</h3>
           <ul>
-            <li><a href="imoveis.html?finalidade=aluguel">Imóveis para alugar</a></li>
             <li><a href="imoveis.html?finalidade=venda">Imóveis à venda</a></li>
+            <li><a href="imoveis.html?finalidade=aluguel">Imóveis para alugar</a></li>
+            <li><a href="anuncie.html">Anuncie seu imóvel</a></li>
+            <li><a href="empresa.html">A Imobiliária</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Cidades</h3>
+          <ul>${cidades.map(([c]) => `<li><a href="imoveis.html?local=${encodeURIComponent(c)}">${esc(c)}</a></li>`).join("")}</ul>
+        </div>
+        <div>
+          <h3>Contato</h3>
+          <ul>
+            <li><a href="tel:+55${digitos(cfg.telefone)}">${esc(cfg.telefone)}</a></li>
+            ${cfg.plantao ? `<li>Plantão <a href="tel:+55${digitos(cfg.plantao)}">${esc(cfg.plantao)}</a></li>` : ""}
+            <li><a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a></li>
+            <li>${esc(cfg.endereco)}</li>
             ${rede(cfg.instagram, "Instagram")}
             ${rede(cfg.facebook, "Facebook")}
           </ul>
@@ -170,5 +211,15 @@ const App = (() => {
     return cfg;
   }
 
-  return { esc, n, numero, brl, digitos, slug, img, icones, semFoto, config, imoveis, linkZap, local, ehAluguel, precoHTML, specsHTML, cartao, montarTopoERodape };
+  // Grupos de tipos usados nas categorias da página inicial
+  const GRUPOS = {
+    casas: { nome: "Casas", tipos: ["Casa"] },
+    sobrados: { nome: "Sobrados", tipos: ["Sobrado", "Sobrado em condomínio"] },
+    apartamentos: { nome: "Apartamentos", tipos: ["Apartamento", "Kitnet"] },
+    terrenos: { nome: "Terrenos", tipos: ["Terreno"] },
+    rurais: { nome: "Chácaras e áreas", tipos: ["Chácara", "Área"] },
+    comerciais: { nome: "Comerciais", tipos: ["Barracão/Galpão", "Sala comercial", "Loja"] },
+  };
+
+  return { GRUPOS, esc, n, numero, brl, digitos, slug, img, icones, semFoto, ehTerra, config, imoveis, linkZap, local, cidadeCurta, ehAluguel, capa, precoHTML, specsHTML, cartao, animar, montarTopoERodape };
 })();

@@ -106,6 +106,7 @@ content:
       - { name: slogan, label: Frase curta (rodapé e página da empresa), type: string }
       - { name: chamada, label: Frase da página inicial, type: text }
       - { name: logo, label: Logotipo, type: image, description: "Opcional. Sem logo, o site mostra o nome escrito." }
+      - { name: fotos_topo, label: Fotos do topo da página inicial, type: image, description: "Opcional. Fotos grandes (ex.: Curitiba) que passam no topo do site, antes dos imóveis em destaque. Use fotos na horizontal.", options: { multiple: { max: 6 } } }
       - { name: telefone, label: Telefone, type: string }
       - { name: whatsapp, label: Número do WhatsApp, type: string, description: "Só números, com 55 e DDD. Ex.: 554133676064" }
       - { name: plantao, label: Telefone do plantão, type: string }

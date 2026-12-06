@@ -6,15 +6,24 @@
 <title>Imóvel | Imobiliária Malaquias</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/estilo.css">
 </head>
 <body data-pagina="imovel">
 <header class="topo" id="topo"></header>
 
-<main class="container" id="conteudo">
+<main id="conteudo">
   <p class="carregando">Carregando imóvel…</p>
 </main>
+
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Fotos do imóvel">
+  <div class="visor-topo"><span id="visor-cont"></span><button type="button" id="visor-fechar" aria-label="Fechar">×</button></div>
+  <div class="visor-foto">
+    <button class="visor-nav ant" type="button" id="visor-ant" aria-label="Foto anterior">←</button>
+    <img id="visor-img" alt="">
+    <button class="visor-nav prox" type="button" id="visor-prox" aria-label="Próxima foto">→</button>
+  </div>
+</div>
 
 <footer class="rodape" id="rodape"></footer>
 
@@ -26,18 +35,19 @@
   try {
     const cfg = await App.montarTopoERodape();
     const cod = new URLSearchParams(location.search).get("cod") || "";
-    const i = (await App.imoveis()).find((x) => App.slug(x.codigo) === App.slug(cod));
+    const lista = await App.imoveis();
+    const i = lista.find((x) => App.slug(x.codigo) === App.slug(cod));
 
     if (!i) {
-      el.innerHTML = `<div class="vazio" style="margin:60px 0">
-        <h1 style="font-size:30px">Imóvel não encontrado</h1>
+      el.innerHTML = `<div class="container"><div class="vazio" style="margin:80px 0">
+        <h1 style="font-size:34px">Imóvel não encontrado</h1>
         <p>Ele pode já ter sido alugado ou vendido. Veja os outros imóveis disponíveis ou fale com a gente.</p>
-        <p><a class="btn btn-pinho" href="imoveis.html">Ver imóveis</a></p></div>`;
+        <p><a class="btn btn-escuro" href="imoveis.html">Ver imóveis</a></p></div></div>`;
       return;
     }
 
     const aluguel = App.ehAluguel(i);
-    document.title = `${i.titulo} – Cód. ${i.codigo} | ${cfg.nome}`;
+    document.title = `${i.titulo} – ${i.codigo} | ${cfg.nome}`;
     const meta = document.createElement("meta");
     meta.name = "description";
     meta.content = `${i.tipo} ${aluguel ? "para alugar" : "à venda"} em ${App.local(i)}. ${String(i.descricao || "").slice(0, 140)}`;
@@ -45,54 +55,86 @@
 
     const fotos = (i.fotos || []).map(img).filter(Boolean);
     const caract = [
-      [n(i.quartos), n(i.quartos) > 1 ? "quartos" : "quarto"],
-      [n(i.suites), n(i.suites) > 1 ? "suítes" : "suíte"],
-      [n(i.banheiros), n(i.banheiros) > 1 ? "banheiros" : "banheiro"],
-      [n(i.vagas), n(i.vagas) > 1 ? "vagas de garagem" : "vaga de garagem"],
-      [n(i.area_util) && numero(i.area_util) + " m²", "área útil / construída"],
-      [n(i.area_terreno) && numero(i.area_terreno) + " m²", "área do terreno"],
+      [n(i.quartos), n(i.quartos) > 1 ? "Quartos" : "Quarto"],
+      [n(i.suites), n(i.suites) > 1 ? "Suítes" : "Suíte"],
+      [n(i.banheiros), n(i.banheiros) > 1 ? "Banheiros" : "Banheiro"],
+      [n(i.vagas), n(i.vagas) > 1 ? "Vagas" : "Vaga"],
+      [n(i.area_util) && numero(i.area_util) + " m²", "Área útil"],
+      [n(i.area_terreno) && numero(i.area_terreno) + " m²", "Terreno"],
     ].filter(([v]) => v);
 
     const custos = [];
     if (n(i.condominio)) custos.push(["Condomínio", brl(i.condominio) + "/mês"]);
     if (n(i.iptu)) custos.push(["IPTU", brl(i.iptu) + (aluguel ? "/mês" : "/ano")]);
-
     const msg = `Olá! Tenho interesse no imóvel ${i.codigo} (${i.titulo}). Pode me passar mais informações?`;
 
+    const galeria = !fotos.length
+      ? `<div class="galeria poucas"><button type="button" style="cursor:default">${App.semFoto(i.tipo)}</button></div>`
+      : `<div class="galeria ${fotos.length < 5 ? "poucas" : ""}">
+          ${fotos.slice(0, fotos.length < 5 ? 1 : 5).map((f, k) => `<button type="button" data-k="${k}" aria-label="Ampliar foto ${k + 1}"><img src="${esc(f)}" alt="${k ? "" : esc(i.titulo)}" ${k ? 'loading="lazy"' : ""}></button>`).join("")}
+          ${fotos.length > 1 ? `<span class="ver-todas" data-k="0" role="button" tabindex="0">Ver as ${fotos.length} fotos</span>` : ""}
+        </div>`;
+
+    const semelhantes = lista.filter((x) => x.codigo !== i.codigo && App.ehAluguel(x) === aluguel)
+      .map((x) => ({ x, p: (x.tipo === i.tipo ? 2 : 0) + (App.cidadeCurta(x.cidade) === App.cidadeCurta(i.cidade) ? 1 : 0) + (App.capa(x) ? 1 : 0) }))
+      .sort((a, b) => b.p - a.p).slice(0, 3).map((o) => o.x);
+
     el.innerHTML = `
-      <nav class="trilha"><a href="index.html">Início</a> › <a href="imoveis.html?finalidade=${aluguel ? "aluguel" : "venda"}">${aluguel ? "Alugar" : "Comprar"}</a> › Cód. ${esc(i.codigo)}</nav>
-      <div class="detalhe">
-        <div>
-          <div class="galeria-principal" id="foto-grande">
-            ${fotos.length ? `<img src="${esc(fotos[0])}" alt="${esc(i.titulo)}">` : App.semFoto(i.tipo)}
+      <div class="container">
+        <nav class="trilha"><a href="index.html">Início</a> / <a href="imoveis.html?finalidade=${aluguel ? "aluguel" : "venda"}">${aluguel ? "Alugar" : "Comprar"}</a> / ${esc(i.codigo)}</nav>
+        ${galeria}
+        <div class="detalhe">
+          <div>
+            <div class="detalhe-titulo">
+              <div class="cartao-local">${esc(i.tipo)} ${aluguel ? "para alugar" : "à venda"} · ${esc(App.local(i))}</div>
+              <h1>${esc(i.titulo)}</h1>
+            </div>
+            ${caract.length ? `<div class="caracteristicas">${caract.map(([v, r]) => `<div class="caract"><strong>${esc(v)}</strong><span>${r}</span></div>`).join("")}</div>` : ""}
+            ${i.descricao ? `<h2>Sobre o imóvel</h2><p class="descricao">${esc(i.descricao)}</p>` : ""}
           </div>
-          ${fotos.length > 1 ? `<div class="miniaturas">${fotos.map((f, k) => `<button type="button" class="${k ? "" : "ativa"}" data-k="${k}" aria-label="Foto ${k + 1}"><img src="${esc(f)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
-
-          <div class="detalhe-titulo">
-            <div class="cartao-local">${esc(i.tipo)} ${aluguel ? "para alugar" : "à venda"} · ${esc(App.local(i))}</div>
-            <h1>${esc(i.titulo)}</h1>
-          </div>
-          ${caract.length ? `<div class="caracteristicas">${caract.map(([v, r]) => `<div class="caract"><strong>${esc(v)}</strong><span>${r}</span></div>`).join("")}</div>` : ""}
-          ${i.descricao ? `<h2 style="font-size:22px;margin-top:8px">Sobre o imóvel</h2><p class="descricao">${esc(i.descricao)}</p>` : ""}
+          <aside class="lateral">
+            <span class="rotulo">${aluguel ? "Aluguel" : "Venda"} · Código ${esc(i.codigo)}</span>
+            <div class="preco">${App.precoHTML(i)}</div>
+            ${custos.length ? `<div class="custos">${custos.map(([a, b]) => `<div><span>${a}</span><span>${esc(b)}</span></div>`).join("")}</div>` : ""}
+            <hr>
+            <a class="btn btn-zap" target="_blank" rel="noopener" href="${esc(App.linkZap(cfg, msg))}">${App.icones.zap}Tenho interesse</a>
+            <a class="btn btn-linha" href="tel:+55${App.digitos(cfg.telefone)}">Ligar ${esc(cfg.telefone)}</a>
+            <small>Agende uma visita sem compromisso · ${esc(cfg.creci)}</small>
+          </aside>
         </div>
+      </div>
+      ${semelhantes.length ? `<section class="secao areia"><div class="container">
+        <div class="secao-cab"><div><span class="olho">Veja também</span><h2>Imóveis semelhantes</h2></div></div>
+        <div class="grade">${semelhantes.map(App.cartao).join("")}</div></div></section>` : ""}`;
+    App.animar();
 
-        <aside class="lateral">
-          <span class="etiqueta ${aluguel ? "aluguel" : ""}" style="position:static;justify-self:start">${aluguel ? "Aluguel" : "Venda"} · Cód. ${esc(i.codigo)}</span>
-          <div class="preco">${App.precoHTML(i)}</div>
-          ${custos.length ? `<div class="custos">${custos.map(([a, b]) => `<div><span>${a}</span><span>${esc(b)}</span></div>`).join("")}</div>` : ""}
-          <hr>
-          <a class="btn btn-zap" target="_blank" rel="noopener" href="${esc(App.linkZap(cfg, msg))}">${App.icones.zap}Tenho interesse</a>
-          <a class="btn btn-contorno" href="tel:+55${App.digitos(cfg.telefone)}">Ligar ${esc(cfg.telefone)}</a>
-          <small>Agende uma visita sem compromisso.<br>${esc(cfg.creci)}</small>
-        </aside>
-      </div>`;
-
-    if (fotos.length > 1) {
-      const grande = document.querySelector("#foto-grande img");
-      document.querySelectorAll(".miniaturas button").forEach((b) => b.addEventListener("click", () => {
-        grande.src = fotos[+b.dataset.k];
-        document.querySelectorAll(".miniaturas button").forEach((x) => x.classList.toggle("ativa", x === b));
-      }));
+    // Visualizador de fotos em tela cheia
+    if (fotos.length) {
+      const visor = document.getElementById("visor"), vimg = document.getElementById("visor-img"), vcont = document.getElementById("visor-cont");
+      let k = 0, toqueX = null;
+      const mostrar = (j) => { k = (j + fotos.length) % fotos.length; vimg.src = fotos[k]; vcont.textContent = `${k + 1} / ${fotos.length}`; };
+      const abrir = (j) => { mostrar(j); visor.classList.add("aberto"); document.body.style.overflow = "hidden"; };
+      const fechar = () => { visor.classList.remove("aberto"); document.body.style.overflow = ""; };
+      el.querySelectorAll(".galeria [data-k]").forEach((b) => {
+        b.addEventListener("click", () => abrir(+b.dataset.k));
+        b.addEventListener("keydown", (e) => { if (e.key === "Enter") abrir(+b.dataset.k); });
+      });
+      document.getElementById("visor-fechar").onclick = fechar;
+      document.getElementById("visor-ant").onclick = () => mostrar(k - 1);
+      document.getElementById("visor-prox").onclick = () => mostrar(k + 1);
+      addEventListener("keydown", (e) => {
+        if (!visor.classList.contains("aberto")) return;
+        if (e.key === "Escape") fechar();
+        if (e.key === "ArrowLeft") mostrar(k - 1);
+        if (e.key === "ArrowRight") mostrar(k + 1);
+      });
+      visor.addEventListener("touchstart", (e) => { toqueX = e.touches[0].clientX; }, { passive: true });
+      visor.addEventListener("touchend", (e) => {
+        if (toqueX === null) return;
+        const d = e.changedTouches[0].clientX - toqueX;
+        if (Math.abs(d) > 40) mostrar(k + (d < 0 ? 1 : -1));
+        toqueX = null;
+      });
     }
   } catch (e) {
     console.error(e);
