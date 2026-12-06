@@ -80,6 +80,7 @@ p{margin:0 0 1em}
 .heroi h1 em{font-style:italic;color:#f3d7cf}
 .heroi p.sub{font-size:clamp(16px,1.4vw,19px);max-width:46ch;color:rgba(255,255,255,.82);margin:0}
 .legenda{position:absolute;z-index:3;right:max(24px,calc((100% - var(--larg))/2));bottom:150px;display:flex;align-items:center;gap:18px;text-decoration:none;color:#fff;background:rgba(13,27,46,.45);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:var(--raio);padding:14px 18px;max-width:380px;transition:background .2s}
+.legenda[hidden]{display:none}
 .legenda:hover{background:rgba(13,27,46,.7)}
 .legenda small{display:block;font:600 10px var(--texto);letter-spacing:.2em;text-transform:uppercase;color:#f3c9bf;margin-bottom:4px}
 .legenda strong{display:block;font:500 17px/1.25 var(--titulo)}
