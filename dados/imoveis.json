@@ -17,15 +17,7 @@
     "vagas": 3,
     "area_util": 220,
     "area_terreno": 120.4,
-    "descricao": "Sobrado quadriplex novo, de alto padrão, com vista panorâmica de Curitiba e da Serra do Mar.\n\nSão 3 quartos, sendo 1 suíte com closet, banheiro social, dois lavabos e 3 vagas de garagem.",
-    "fotos": [
-      "/uploads/IMG_3990.JPG",
-      "/uploads/IMG_3991.JPG",
-      "/uploads/IMG_3992.JPG",
-      "/uploads/IMG_3993.JPG",
-      "/uploads/IMG_3995.JPG",
-      "/uploads/IMG_4020.JPG"
-    ]
+    "descricao": "Sobrado quadriplex novo, de alto padrão, com vista panorâmica de Curitiba e da Serra do Mar.\n\nSão 3 quartos, sendo 1 suíte com closet, banheiro social, dois lavabos e 3 vagas de garagem."
   },
   {
     "codigo": "MGB-1713",
@@ -1328,7 +1320,6 @@
     "finalidade": "Venda",
     "tipo": "Casa",
     "titulo": "Casa com 3 quartos – Campo Magro",
-    "bairro": "",
     "cidade": "Campo Magro/PR",
     "preco": 199000,
     "condominio": 0,
