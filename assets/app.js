@@ -218,6 +218,18 @@ const App = (() => {
     zap.setAttribute("aria-label", "Falar no WhatsApp");
     zap.innerHTML = icones.zap;
     document.body.appendChild(zap);
+
+    // Botão "voltar ao topo": aparece depois de rolar um pouco a página
+    const subir = document.createElement("button");
+    subir.type = "button";
+    subir.className = "subir";
+    subir.setAttribute("aria-label", "Voltar ao topo");
+    subir.innerHTML = svg('<path d="M12 19V5M5 12l7-7 7 7"/>');
+    subir.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+    document.body.appendChild(subir);
+    const mostrarSubir = () => subir.classList.toggle("visivel", scrollY > 600);
+    addEventListener("scroll", mostrarSubir, { passive: true });
+    mostrarSubir();
     return cfg;
   }
 
