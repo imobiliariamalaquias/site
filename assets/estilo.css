@@ -85,9 +85,10 @@ p{margin:0 0 1em}
 .legenda strong{display:block;font:500 17px/1.25 var(--titulo)}
 .legenda span{font-size:14px;color:rgba(255,255,255,.85)}
 .legenda .seta{font-size:22px;margin-left:auto}
-.pontos{position:absolute;z-index:3;left:max(24px,calc((100% - var(--larg))/2));bottom:150px;display:flex;gap:8px}
-.pontos button{width:34px;height:3px;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer;position:relative;overflow:hidden}
-.pontos button.ativo::after{content:"";position:absolute;inset:0;background:#fff;animation:barra 7s linear forwards}
+.pontos{position:absolute;z-index:3;left:max(24px,calc((100% - var(--larg))/2));bottom:138px;display:flex;gap:8px}
+.pontos button{width:34px;height:28px;border:0;padding:0;background:none;cursor:pointer;position:relative;overflow:hidden}
+.pontos button::before,.pontos button.ativo::after{content:"";position:absolute;left:0;right:0;top:12px;height:3px;background:rgba(255,255,255,.35)}
+.pontos button.ativo::after{background:#fff;animation:barra 7s linear forwards}
 @keyframes barra{from{transform:translateX(-100%)}to{transform:none}}
 
 /* Busca */
@@ -164,6 +165,7 @@ p{margin:0 0 1em}
 .anuncie-faixa .acoes{display:flex;gap:14px;flex-wrap:wrap}
 
 /* Sobre */
+.duas-col>*,.detalhe>*,.lista>*{min-width:0}
 .duas-col{display:grid;grid-template-columns:1.05fr .95fr;gap:80px;align-items:center}
 .sobre h2{font-size:clamp(32px,3.4vw,46px)}
 .sobre p{color:var(--cinza);font-size:17px}
@@ -299,6 +301,10 @@ p{margin:0 0 1em}
 .surge{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
 .surge.visivel{opacity:1;transform:none}
 
+/* Itens que só aparecem no celular */
+.menu .so-celular{display:none}
+.barra-acao{display:none}
+
 /* Responsivo */
 @media (max-width:1100px){
   .menu a{padding:10px 9px;font-size:12px}
@@ -351,14 +357,52 @@ p{margin:0 0 1em}
   .form-contato .duas,.form-contato .tres{grid-template-columns:1fr}
   .rodape .container{grid-template-columns:1fr}
   .visor-foto{padding:0 0 30px}
+  /* Celular: áreas de toque maiores e ajustes finos */
+  .container{width:min(var(--larg),100% - 40px)}
+  .rodape ul{gap:2px}
+  .rodape ul a{display:inline-block;padding:8px 0}
+  .rodape ul li{padding:2px 0}
+  .rodape{padding:64px 0 100px}
+  .trilha a{display:inline-block;padding:10px 0}
+  .link-seta{padding:10px 0 6px}
+  .secao-cab{margin-bottom:32px}
+  .busca .campo select,.busca .campo input{padding:8px 0;min-height:40px}
+  .heroi-conteudo{padding:96px 0 150px}
+  .heroi h1{font-size:clamp(34px,9vw,44px)}
+  .resultado-cab{flex-direction:column;align-items:stretch}
+  .resultado-cab>div{width:100%;justify-content:space-between}
+  .resultado-cab .campo{flex:1;justify-content:flex-end}
+  .resultado-cab .campo{min-width:0}
+  .resultado-cab .campo label{display:none}
+  .resultado-cab select{flex:1;min-width:0;width:100%;min-height:44px}
+  .item-contato a{display:inline-block;padding:6px 0}
+  .filtros-botao{min-height:44px}
+  .filtros{padding:20px}
+  .cartao-contato{padding:24px 20px}
+  .cartao h3{font-size:20px}
+  .grade{gap:44px}
+  .numero{padding:24px 22px}
+  .numero strong{font-size:38px}
+  .lateral{padding:24px}
+  .barra-acao{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:35;background:#fff;border-top:1px solid var(--linha);box-shadow:0 -8px 24px rgba(13,27,46,.1);padding:10px 16px calc(10px + env(safe-area-inset-bottom));align-items:center;gap:12px}
+  .barra-acao .valor{flex:1;min-width:0;line-height:1.2}
+  .barra-acao .valor small{display:block;font:600 10px var(--texto);letter-spacing:.14em;text-transform:uppercase;color:var(--cinza)}
+  .barra-acao .valor strong{font:600 18px var(--texto);color:var(--noite);white-space:nowrap}
+  .barra-acao .btn{padding:14px 18px}
+  body.com-barra .zap-flutuante{display:none}
+  body.com-barra{padding-bottom:76px}
+  .visor-topo{padding:14px 16px}
+  .zap-flutuante{width:52px;height:52px;right:16px;bottom:16px}
+  .zap-flutuante svg{width:26px;height:26px}
+
   .visor-nav{width:44px;height:44px}
   .chamada{padding:72px 0}
   .caract strong{font-size:22px}
   .numeros.tres{grid-template-columns:1fr}
   .caract{padding:18px}
 }
-.menu .so-celular{display:none}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   .surge{opacity:1;transform:none}
 }
+

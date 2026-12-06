@@ -19,6 +19,16 @@ const App = (() => {
     return p.replace(/^\/+/, "");
   };
 
+  // Miniatura: versão menor da foto, gerada automaticamente na pasta miniaturas/.
+  // Se ainda não existir (foto acabou de ser enviada), a página usa a foto original.
+  const mini = (p) => { const u = img(p); return /^uploads\//.test(u) ? "miniaturas/" + u.slice(8) : u; };
+  const foto = (p, alt = "", extra = "", usarMini = true) => {
+    const o = img(p), m = usarMini ? mini(p) : o;
+    return `<img src="${esc(m)}"${m !== o ? ` data-orig="${esc(o)}" onerror="App.semMini(this)"` : ""} alt="${esc(alt)}" ${extra}>`;
+  };
+  const semMini = (el) => { if (el.dataset.orig && !el.src.endsWith(el.dataset.orig)) el.src = el.dataset.orig; };
+  const celular = () => matchMedia("(max-width: 900px)").matches;
+
   const svg = (d, extra = "") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${d}</svg>`;
   const icones = {
     zap: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>',
@@ -86,10 +96,10 @@ const App = (() => {
   }
 
   function cartao(i) {
-    const foto = capa(i);
+    const c = capa(i);
     return `<a class="cartao surge" href="imovel.html?cod=${encodeURIComponent(i.codigo)}">
       <div class="cartao-foto">
-        ${foto ? `<img src="${esc(foto)}" alt="${esc(i.titulo)}" loading="lazy">` : semFoto(i.tipo)}
+        ${c ? foto(c, i.titulo, 'loading="lazy" decoding="async"') : semFoto(i.tipo)}
         <span class="etiqueta ${ehAluguel(i) ? "aluguel" : ""}">${ehAluguel(i) ? "Aluguel" : "Venda"}</span>
         <span class="cod">${esc(i.codigo)}</span>
       </div>
@@ -221,5 +231,5 @@ const App = (() => {
     comerciais: { nome: "Comerciais", tipos: ["Barracão/Galpão", "Sala comercial", "Loja"] },
   };
 
-  return { GRUPOS, esc, n, numero, brl, digitos, slug, img, icones, semFoto, ehTerra, config, imoveis, linkZap, local, cidadeCurta, ehAluguel, capa, precoHTML, specsHTML, cartao, animar, montarTopoERodape };
+  return { GRUPOS, mini, foto, semMini, celular, esc, n, numero, brl, digitos, slug, img, icones, semFoto, ehTerra, config, imoveis, linkZap, local, cidadeCurta, ehAluguel, capa, precoHTML, specsHTML, cartao, animar, montarTopoERodape };
 })();

@@ -71,7 +71,7 @@
     const galeria = !fotos.length
       ? `<div class="galeria poucas"><button type="button" style="cursor:default">${App.semFoto(i.tipo)}</button></div>`
       : `<div class="galeria ${fotos.length < 5 ? "poucas" : ""}">
-          ${fotos.slice(0, fotos.length < 5 ? 1 : 5).map((f, k) => `<button type="button" data-k="${k}" aria-label="Ampliar foto ${k + 1}"><img src="${esc(f)}" alt="${k ? "" : esc(i.titulo)}" ${k ? 'loading="lazy"' : ""}></button>`).join("")}
+          ${fotos.slice(0, fotos.length < 5 ? 1 : 5).map((f, k) => `<button type="button" data-k="${k}" aria-label="Ampliar foto ${k + 1}">${App.foto(f, k ? "" : i.titulo, k ? 'loading="lazy" decoding="async"' : 'fetchpriority="high"', k > 0 || App.celular())}</button>`).join("")}
           ${fotos.length > 1 ? `<span class="ver-todas" data-k="0" role="button" tabindex="0">Ver as ${fotos.length} fotos</span>` : ""}
         </div>`;
 
@@ -106,6 +106,13 @@
       ${semelhantes.length ? `<section class="secao areia"><div class="container">
         <div class="secao-cab"><div><span class="olho">Veja também</span><h2>Imóveis semelhantes</h2></div></div>
         <div class="grade">${semelhantes.map(App.cartao).join("")}</div></div></section>` : ""}`;
+    // Barra fixa com preço e botão de interesse (aparece só no celular)
+    const barra = document.createElement("div");
+    barra.className = "barra-acao";
+    barra.innerHTML = `<div class="valor"><small>${aluguel ? "Aluguel" : "Venda"} · ${esc(i.codigo)}</small><strong>${App.precoHTML(i).replace(/<[^>]+>/g, "")}</strong></div>
+      <a class="btn btn-zap" target="_blank" rel="noopener" href="${esc(App.linkZap(cfg, msg))}">${App.icones.zap}Tenho interesse</a>`;
+    document.body.appendChild(barra);
+    document.body.classList.add("com-barra");
     App.animar();
 
     // Visualizador de fotos em tela cheia

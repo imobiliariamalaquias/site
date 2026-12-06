@@ -204,7 +204,7 @@
     }).filter((c) => c.itens.length);
     document.getElementById("categorias").innerHTML = cats.map((c) => `
       <a class="categoria surge" href="imoveis.html?grupo=${c.chave}">
-        ${c.foto ? `<img src="${esc(c.foto)}" alt="" loading="lazy">` : ""}
+        ${c.foto ? App.foto(c.foto, "", 'loading="lazy" decoding="async"') : ""}
         <div><h3>${esc(c.g.nome)}</h3><span>${c.itens.length} ${c.itens.length > 1 ? "imóveis" : "imóvel"} →</span></div>
       </a>`).join("");
     if (!cats.length) document.getElementById("sec-categorias").hidden = true;
@@ -217,7 +217,7 @@
     if (!slides.length) lista.filter((i) => i.destaque && comFoto(i)).forEach((i) => slides.push({ foto: App.capa(i), imovel: i }));
     if (!slides.length) destaques.filter(comFoto).forEach((i) => slides.push({ foto: App.capa(i), imovel: i }));
     const fotoAnuncie = App.capa(destaques.find(comFoto) || {}) || (slides[0] && slides[0].foto);
-    if (fotoAnuncie) document.getElementById("anuncie-imagem").innerHTML = `<img src="${esc(fotoAnuncie)}" alt="" loading="lazy">`;
+    if (fotoAnuncie) document.getElementById("anuncie-imagem").innerHTML = App.foto(fotoAnuncie, "", 'loading="lazy" decoding="async"');
     iniciarCarrossel(slides.slice(0, 7));
   } catch (e) {
     console.error(e);
@@ -230,7 +230,8 @@
     const caixa = document.getElementById("slides");
     const pontos = document.getElementById("pontos");
     const legenda = document.getElementById("legenda");
-    caixa.innerHTML = slides.map((s, k) => `<div class="slide"><img src="${esc(s.foto)}" alt="" ${k ? 'loading="lazy"' : 'fetchpriority="high"'}></div>`).join("");
+    const pequeno = App.celular();
+    caixa.innerHTML = slides.map((s, k) => `<div class="slide">${App.foto(s.foto, "", k ? 'loading="lazy" decoding="async"' : 'fetchpriority="high"', pequeno)}</div>`).join("");
     pontos.innerHTML = slides.length > 1 ? slides.map((_, k) => `<button type="button" aria-label="Foto ${k + 1}"></button>`).join("") : "";
     const els = caixa.querySelectorAll(".slide"), bts = pontos.querySelectorAll("button");
     let atual = -1, timer;
