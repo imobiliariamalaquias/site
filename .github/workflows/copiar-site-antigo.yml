@@ -1,0 +1,104 @@
+name: Copiar site antigo
+
+# Roda só quando você clicar em "Run workflow" (aba Actions).
+# Visita o site antigo, encontra todos os anúncios e guarda uma cópia
+# de cada página na pasta importacao/. Não muda nada no site novo.
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Visitar o site antigo
+        run: |
+          cat > /tmp/copiar.py <<'PYEOF'
+          import os, re, time, urllib.request, urllib.parse
+          from collections import deque
+
+          BASE = "https://www.imobiliariamalaquias.com.br"
+          CAB = {"User-Agent": "Mozilla/5.0 (copia do site da propria imobiliaria)"}
+          ORDENS = ["", "?ordem=menor-valor", "?ordem=maior-valor", "?ordem=recentes", "?ordem=antigos",
+                    "?ordem=menor-area", "?ordem=maior-area", "?ordem=codigo"]
+          LIMITE = 2500
+
+          def baixar(url):
+              req = urllib.request.Request(url, headers=CAB)
+              with urllib.request.urlopen(req, timeout=40) as r:
+                  return r.read().decode("utf-8", "replace")
+
+          def normal(u):
+              u = urllib.parse.urljoin(BASE + "/", u.strip())
+              u = u.split("#")[0].replace("http://", "https://").replace("https://imobiliariamalaquias", "https://www.imobiliariamalaquias")
+              return u.rstrip("/") if not u.endswith(".br/") else u
+
+          fila, vistos = deque(), set()
+          def por(u):
+              u = normal(u)
+              if u.startswith(BASE) and u not in vistos:
+                  vistos.add(u); fila.append(u)
+
+          for p in ["/", "/tipos/venda", "/tipos/locacao", "/imoveis/venda", "/imoveis/locacao"]:
+              por(BASE + p)
+
+          os.makedirs("importacao/paginas", exist_ok=True)
+          anuncios = {}
+          visitas = 0
+          while fila and visitas < LIMITE:
+              url = fila.popleft()
+              visitas += 1
+              try:
+                  html = baixar(url)
+              except Exception as e:
+                  print("erro", url, e); continue
+              time.sleep(0.2)
+              caminho = urllib.parse.urlparse(url).path
+
+              m = re.match(r"^/imovel/(venda|locacao)/(.+)-(\d+)$", caminho)
+              if m:
+                  fin, slug, ident = m.groups()
+                  anuncios[ident] = url
+                  open(f"importacao/paginas/{fin}-{ident}.html", "w", encoding="utf-8").write(html)
+                  # tipo / cidade / bairro a partir do endereço: casa-em-curitiba-pr-no-bairro-bairro-alto
+                  m2 = re.match(r"^(sobrado-em-condominio|.+?)-em-(.+?)-[a-z]{2}(?:-no-bairro-(.+))?$", slug)
+                  if m2:
+                      tipo, cidade, bairro = m2.groups()
+                      for o in ORDENS:
+                          por(f"{BASE}/imoveis/{fin}/{tipo}/{cidade}{o}")
+                          if bairro:
+                              por(f"{BASE}/imoveis/{fin}/{tipo}/{cidade}/{bairro}{o}")
+
+              if caminho.startswith("/imoveis/") and "?" not in url:
+                  for o in ORDENS[1:]:
+                      por(url + o)
+
+              for href in re.findall(r'href=["\']([^"\']+)["\']', html):
+                  h = normal(href)
+                  p = urllib.parse.urlparse(h).path
+                  if re.match(r"^/(imovel|imoveis|cidades|tipos)/", p):
+                      por(h)
+
+          with open("importacao/lista.txt", "w", encoding="utf-8") as f:
+              for ident, url in sorted(anuncios.items()):
+                  f.write(url + "\n")
+          print(f"Páginas visitadas: {visitas}. Anúncios encontrados: {len(anuncios)}")
+          PYEOF
+          python3 /tmp/copiar.py
+
+      - name: Guardar a cópia
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add importacao
+          if git diff --cached --quiet; then
+            echo "Nada novo."
+          else
+            git commit -m "Cópia das páginas do site antigo"
+            git push
+          fi
