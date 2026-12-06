@@ -1,29 +1,56 @@
-name: Gerar miniaturas
+name: Automatico do site
 
-# Roda sozinho toda vez que uma foto nova é enviada pelo painel.
-# Cria uma versão menor de cada foto (pasta miniaturas/) para o site
-# abrir rápido no celular. As fotos originais não são alteradas.
+# Roda sozinho sempre que você salva algo no painel:
+# 1) monta a lista de imóveis do site a partir das fichas da pasta imoveis/
+# 2) cria a versão menor das fotos novas (pasta miniaturas/), para o site abrir rápido no celular
 
 on:
   push:
     branches: [main]
-    paths: ["uploads/**"]
+    paths: ["uploads/**", "imoveis/**"]
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: miniaturas
+  group: automatico
 
 jobs:
-  gerar:
+  rodar:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
       - name: Preparar
         run: pip install pillow
+
+      - name: Montar a lista de imóveis
+        run: |
+          python3 - <<'PYEOF'
+          import glob, json, os, sys
+          if not os.path.isdir("imoveis") or not glob.glob("imoveis/*.json"):
+              print("Ainda não há fichas na pasta imoveis/. Nada a fazer.")
+              sys.exit(0)
+          lista = []
+          for f in sorted(glob.glob("imoveis/*.json")):
+              try:
+                  i = json.load(open(f, encoding="utf-8"))
+              except Exception as e:
+                  print("Ficha com erro, ignorada:", f, e)
+                  continue
+              if not isinstance(i, dict) or not i.get("codigo"):
+                  continue
+              i.setdefault("mostrar", True)
+              lista.append(i)
+          lista.sort(key=lambda i: (not i.get("destaque"), str(i.get("codigo"))))
+          os.makedirs("dados", exist_ok=True)
+          novo = json.dumps(lista, ensure_ascii=False, indent=2) + "\n"
+          antigo = open("dados/imoveis.json", encoding="utf-8").read() if os.path.exists("dados/imoveis.json") else ""
+          if novo != antigo:
+              open("dados/imoveis.json", "w", encoding="utf-8").write(novo)
+          print(f"Lista do site: {len(lista)} imóveis")
+          PYEOF
 
       - name: Gerar miniaturas
         run: |
@@ -64,11 +91,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A miniaturas || true
+          git add -A miniaturas dados/imoveis.json || true
           if git diff --cached --quiet; then
             echo "Nada novo."
           else
-            git commit -m "Miniaturas das fotos"
+            git commit -m "Atualiza lista de imóveis e miniaturas"
             git pull --rebase
             git push
           fi
