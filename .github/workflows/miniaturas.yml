@@ -1,0 +1,74 @@
+name: Gerar miniaturas
+
+# Roda sozinho toda vez que uma foto nova é enviada pelo painel.
+# Cria uma versão menor de cada foto (pasta miniaturas/) para o site
+# abrir rápido no celular. As fotos originais não são alteradas.
+
+on:
+  push:
+    branches: [main]
+    paths: ["uploads/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: miniaturas
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar
+        run: pip install pillow
+
+      - name: Gerar miniaturas
+        run: |
+          python3 - <<'PYEOF'
+          import os
+          from PIL import Image, ImageOps
+          novas = apagadas = 0
+          for raiz, _, arquivos in os.walk("uploads"):
+              for a in arquivos:
+                  if not a.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+                      continue
+                  orig = os.path.join(raiz, a)
+                  dest = os.path.join("miniaturas", os.path.relpath(orig, "uploads"))
+                  if os.path.exists(dest):
+                      continue
+                  try:
+                      img = ImageOps.exif_transpose(Image.open(orig))
+                      img.thumbnail((900, 900))
+                      os.makedirs(os.path.dirname(dest), exist_ok=True)
+                      if a.lower().endswith(".png"):
+                          img.save(dest, "PNG", optimize=True)
+                      else:
+                          img.convert("RGB").save(dest, "JPEG", quality=74, optimize=True, progressive=True)
+                      novas += 1
+                  except Exception as e:
+                      print("pulei", orig, e)
+          if os.path.isdir("miniaturas"):
+              for raiz, _, arquivos in os.walk("miniaturas"):
+                  for a in arquivos:
+                      m = os.path.join(raiz, a)
+                      if not os.path.exists(os.path.join("uploads", os.path.relpath(m, "miniaturas"))):
+                          os.remove(m)
+                          apagadas += 1
+          print(f"Miniaturas novas: {novas}. Removidas: {apagadas}.")
+          PYEOF
+
+      - name: Salvar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A miniaturas || true
+          if git diff --cached --quiet; then
+            echo "Nada novo."
+          else
+            git commit -m "Miniaturas das fotos"
+            git pull --rebase
+            git push
+          fi
