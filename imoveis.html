@@ -113,7 +113,7 @@
       const f = Object.fromEntries(new FormData(form));
       const tituloFin = f.finalidade === "aluguel" ? "Imóveis para alugar" : f.finalidade === "venda" ? "Imóveis à venda" : "Todos os imóveis";
       document.getElementById("titulo").textContent = tituloFin;
-      document.getElementById("subtitulo").textContent = f.finalidade === "aluguel" ? "Casas, sobrados e espaços comerciais para locação." : f.finalidade === "venda" ? "Casas, sobrados, terrenos e áreas para comprar." : "Encontre o imóvel certo para você.";
+      document.getElementById("subtitulo").textContent = f.finalidade === "aluguel" ? "Casas, apartamentos, sobrados e imóveis comerciais para locação." : f.finalidade === "venda" ? "Casas, apartamentos, sobrados, terrenos e áreas para comprar." : "Encontre o imóvel certo para você.";
       document.title = tituloFin + " | " + cfg.nome;
 
       const cod = App.slug(f.cod);
