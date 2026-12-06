@@ -1,0 +1,27 @@
+{
+  "codigo": "MTT-0159",
+  "mostrar": true,
+  "destaque": false,
+  "finalidade": "Venda",
+  "tipo": "Terreno",
+  "titulo": "Terreno de 472,75 m² – Bairro Alto",
+  "bairro": "Bairro Alto",
+  "cidade": "Curitiba/PR",
+  "preco": 780000,
+  "condominio": 0,
+  "iptu": 0,
+  "quartos": 0,
+  "suites": 0,
+  "banheiros": 0,
+  "vagas": 0,
+  "area_util": 0,
+  "area_terreno": 472.75,
+  "descricao": "Terreno de Esquina à Venda no Bairro Alto – Excelente Localização!\nÓtima oportunidade para investidores ou para quem deseja construir a casa dos sonhos! Terreno de esquina, plano bem localizado, medindo 15,50m de frente por 30,50m de profundidade, totalizando 472,75 m².\nSituado no Bairro Alto, ao lado do condomínio Residencial Boulevard, em uma região tranquila, valorizada e com fácil acesso a comércios, escolas, supermercados e vias principais.\nValor: R$ 780.000,00\n\nMedidas do terreno: 15,50x30,50 m",
+  "fotos": [
+    "/uploads/mtt-0159/01.jpg",
+    "/uploads/mtt-0159/02.jpg",
+    "/uploads/mtt-0159/03.jpg",
+    "/uploads/mtt-0159/04.jpg",
+    "/uploads/mtt-0159/05.jpg"
+  ]
+}

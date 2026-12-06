@@ -1,0 +1,29 @@
+{
+  "codigo": "MDT-009",
+  "mostrar": true,
+  "destaque": false,
+  "finalidade": "Venda",
+  "tipo": "Terreno",
+  "titulo": "Terreno de 360 m² – Bairro Alto",
+  "bairro": "Bairro Alto",
+  "cidade": "Curitiba/PR",
+  "preco": 450000,
+  "condominio": 0,
+  "iptu": 0,
+  "quartos": 0,
+  "suites": 0,
+  "banheiros": 0,
+  "vagas": 0,
+  "area_util": 0,
+  "area_terreno": 360,
+  "descricao": "Terreno com excelente localização, todo murado, situado na R. Erasmo Maeder, 416, medindo 10,00x36,00, com área total de 360m².",
+  "fotos": [
+    "/uploads/mdt-009/01.jpg",
+    "/uploads/mdt-009/02.jpg",
+    "/uploads/mdt-009/03.jpg",
+    "/uploads/mdt-009/04.jpg",
+    "/uploads/mdt-009/05.jpg",
+    "/uploads/mdt-009/06.jpg",
+    "/uploads/mdt-009/07.jpg"
+  ]
+}

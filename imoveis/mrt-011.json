@@ -1,0 +1,25 @@
+{
+  "codigo": "MRT-011",
+  "mostrar": true,
+  "destaque": false,
+  "finalidade": "Venda",
+  "tipo": "Terreno",
+  "titulo": "Terreno de 500 m² – Bairro Alto",
+  "bairro": "Bairro Alto",
+  "cidade": "Curitiba/PR",
+  "preco": 450000,
+  "condominio": 0,
+  "iptu": 0,
+  "quartos": 0,
+  "suites": 0,
+  "banheiros": 0,
+  "vagas": 0,
+  "area_util": 0,
+  "area_terreno": 500,
+  "descricao": "Terreno com Zoneamento Linha Verde medindo 10,00 metros de frente por 50,00 metros de extensão, area total de 500m². Com potencial construtivo de ate 4 pisos, mais dois pisos de subsolo, ideal para construção de apartamentos.\n\nMedidas do terreno: 10x50 m",
+  "fotos": [
+    "/uploads/mrt-011/01.jpg",
+    "/uploads/mrt-011/02.jpg",
+    "/uploads/mrt-011/03.jpg"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "codigo": "MTC-085",
+  "mostrar": true,
+  "destaque": false,
+  "finalidade": "Venda",
+  "tipo": "Casa",
+  "titulo": "Casa com 3 quartos – Campo Magro",
+  "cidade": "Campo Magro/PR",
+  "preco": 199000,
+  "condominio": 0,
+  "iptu": 0,
+  "quartos": 3,
+  "suites": 0,
+  "banheiros": 1,
+  "vagas": 0,
+  "area_util": 74,
+  "area_terreno": 170,
+  "descricao": "Casa de alvenaria med. 74,00 m², contendo: 03 quartos, sala, cozinha, banheiro, area de serviço, vaga de garagem para 04 carros (02 cobertos), terreno med. 08,50 x 20,00 metros, com area total de de 170,00 m².\nRua Calêndulas 22, Campo Magro.\nAceita carro de menor valor como parte de pagamento.",
+  "fotos": [
+    "/uploads/mtc-085/01.jpg",
+    "/uploads/mtc-085/02.jpg"
+  ]
+}

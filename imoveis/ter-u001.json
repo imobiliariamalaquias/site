@@ -1,0 +1,29 @@
+{
+  "codigo": "TER-U001",
+  "mostrar": true,
+  "destaque": false,
+  "finalidade": "Venda",
+  "tipo": "Terreno",
+  "titulo": "Grande terreno na Av. Rio Grande do Sul",
+  "bairro": "Jardim Europa",
+  "cidade": "Umuarama/PR",
+  "preco": 8900000,
+  "condominio": 0,
+  "iptu": 0,
+  "quartos": 0,
+  "suites": 0,
+  "banheiros": 0,
+  "vagas": 0,
+  "area_util": 0,
+  "area_terreno": 8859.41,
+  "descricao": "Grande oportunidade para investidores e empreendedores! Terreno de 8.859,41 m², situado em localização privilegiada na Avenida Rio Grande do Sul, uma das principais vias da região.\n\nCom 44,77 metros de frente, o imóvel garante excelente visibilidade e fácil acesso, perfeito para quem busca desenvolver projetos de grande impacto. Suas medidas laterais de 232,50 metros e 30,44 metros nos fundos oferecem um formato versátil, ideal para atender diferentes tipos de empreendimentos.\n\nSeja para implantação de condomínios residenciais, centros comerciais, galpões logísticos ou indústrias, este terreno reúne todos os atributos para um investimento seguro e de alta valorização.",
+  "fotos": [
+    "/uploads/ter-u001/01.jpg",
+    "/uploads/ter-u001/02.jpg",
+    "/uploads/ter-u001/03.jpg",
+    "/uploads/ter-u001/04.jpg",
+    "/uploads/ter-u001/05.jpg",
+    "/uploads/ter-u001/06.jpg",
+    "/uploads/ter-u001/07.jpg"
+  ]
+}

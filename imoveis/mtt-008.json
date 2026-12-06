@@ -1,0 +1,25 @@
+{
+  "codigo": "MTT-008",
+  "mostrar": true,
+  "destaque": false,
+  "finalidade": "Venda",
+  "tipo": "Terreno",
+  "titulo": "Terreno de 396 m² – Roça Grande",
+  "bairro": "Roça Grande",
+  "cidade": "Colombo/PR",
+  "preco": 350000,
+  "condominio": 0,
+  "iptu": 0,
+  "quartos": 0,
+  "suites": 0,
+  "banheiros": 0,
+  "vagas": 0,
+  "area_util": 0,
+  "area_terreno": 396,
+  "descricao": "Terreno medindo 396m², sendo 12,00m de frente por 33,00m de fundos. Localizado na Rod. da Uva nº 647.\n\nMedidas do terreno: 12,00 x 33,00 m",
+  "fotos": [
+    "/uploads/mtt-008/01.jpg",
+    "/uploads/mtt-008/02.jpg",
+    "/uploads/mtt-008/03.jpg"
+  ]
+}

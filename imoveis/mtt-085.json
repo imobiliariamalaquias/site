@@ -1,0 +1,24 @@
+{
+  "codigo": "MTT-085",
+  "mostrar": true,
+  "destaque": false,
+  "finalidade": "Venda",
+  "tipo": "Terreno",
+  "titulo": "Terreno plano ao lado do Terminal Santa Cândida",
+  "bairro": "Santa Cândida",
+  "cidade": "Curitiba/PR",
+  "preco": 1100000,
+  "condominio": 0,
+  "iptu": 0,
+  "quartos": 0,
+  "suites": 0,
+  "banheiros": 0,
+  "vagas": 0,
+  "area_util": 0,
+  "area_terreno": 612,
+  "descricao": "Terreno à Venda – Santa Cândida – Excelente Localização!\nAmplo terreno à venda com 612 m² de área total (12m de frente x 51m de profundidade), localizado em região estratégica do bairro Santa Cândida, ao lado do Terminal do Santa Cândida, na Rua João Gbur, nº 1461 – via rápida sentido centro.\nTerreno plano, ideal para empreendimentos residenciais ou comerciais, com zoneamento ZR4, que permite construções de até 4 pavimentos, aumentando o potencial construtivo.\nRegião com grande fluxo, ótima visibilidade e fácil acesso ao transporte público, comércios, serviços e demais facilidades da região norte de Curitiba.\n\nZoneamento: ZR4\n\nInscrição Imobiliária: 53.0.0073.0126.00-1\n\nIndicação Fiscal: 96.025.009\n\nÁrea Total: 612 m²\n\nEntre em contato para mais informações e agende sua visita!\n\nMedidas do terreno: 12x51 m",
+  "fotos": [
+    "/uploads/mtt-085/01.jpg",
+    "/uploads/mtt-085/02.jpg"
+  ]
+}

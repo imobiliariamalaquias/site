@@ -1,0 +1,28 @@
+{
+  "codigo": "TER-004",
+  "mostrar": true,
+  "destaque": false,
+  "finalidade": "Venda",
+  "tipo": "Terreno",
+  "titulo": "Terreno no alto com vista da Serra do Mar",
+  "bairro": "Bairro Alto",
+  "cidade": "Curitiba/PR",
+  "preco": 2000000,
+  "condominio": 0,
+  "iptu": 0,
+  "quartos": 0,
+  "suites": 0,
+  "banheiros": 0,
+  "vagas": 0,
+  "area_util": 0,
+  "area_terreno": 1197.5,
+  "descricao": "Terreno à Venda no Bairro Alto – Vista Panorâmica Incrível!\nAmplo terreno com 1.197,50 m², medindo 23,94 metros de frente por 50,00 metros de profundidade, com frente para a Rua Pedro Eloy de Souza.\nLocalizado em um dos pontos mais altos e valorizados do Bairro Alto, o terreno oferece uma vista espetacular para a Serra do Mar e para o centro de Curitiba – ideal para quem busca exclusividade, tranquilidade e um cenário privilegiado.\nCom ótimo aproveitamento e topografia favorável, é perfeito para construção residencial de alto padrão ou projetos diferenciados.\n? Área total: 1.197,50 m² ? Frente ampla: 23,94 metros ? Melhor localização do Bairro Alto ? Vista panorâmica única\nOportunidade imperdível! Entre em contato para mais informações e agende uma visita.",
+  "fotos": [
+    "/uploads/ter-004/01.jpg",
+    "/uploads/ter-004/02.jpg",
+    "/uploads/ter-004/03.jpg",
+    "/uploads/ter-004/04.jpg",
+    "/uploads/ter-004/05.jpg",
+    "/uploads/ter-004/06.jpg"
+  ]
+}

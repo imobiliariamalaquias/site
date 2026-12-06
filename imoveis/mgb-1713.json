@@ -1,0 +1,29 @@
+{
+  "codigo": "MGB-1713",
+  "mostrar": true,
+  "destaque": true,
+  "finalidade": "Aluguel",
+  "tipo": "Barracão/Galpão",
+  "titulo": "Barracão de alvenaria com escritório",
+  "bairro": "Tingui",
+  "cidade": "Curitiba/PR",
+  "preco": 6200,
+  "condominio": 0,
+  "iptu": 0,
+  "quartos": 0,
+  "suites": 0,
+  "banheiros": 1,
+  "vagas": 8,
+  "area_util": 260,
+  "area_terreno": 0,
+  "descricao": "Barracao em alvenaria med. 260,00m², com escritorio, banheiro social, estacionamento 08 veiculos",
+  "fotos": [
+    "/uploads/mgb-1713/01.jpg",
+    "/uploads/mgb-1713/02.jpg",
+    "/uploads/mgb-1713/03.jpg",
+    "/uploads/mgb-1713/04.jpg",
+    "/uploads/mgb-1713/05.jpg",
+    "/uploads/mgb-1713/06.jpg",
+    "/uploads/mgb-1713/07.jpg"
+  ]
+}

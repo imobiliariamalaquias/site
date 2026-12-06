@@ -1,0 +1,30 @@
+{
+  "codigo": "GCS-025",
+  "mostrar": true,
+  "destaque": false,
+  "finalidade": "Venda",
+  "tipo": "Casa",
+  "titulo": "Casa com 3 quartos e 1 suíte – Atuba",
+  "bairro": "Atuba",
+  "cidade": "Curitiba/PR",
+  "preco": 550000,
+  "condominio": 0,
+  "iptu": 0,
+  "quartos": 3,
+  "suites": 1,
+  "banheiros": 2,
+  "vagas": 2,
+  "area_util": 0,
+  "area_terreno": 0,
+  "descricao": "Residência nº 01, do Condomínio Residencial Cristina, situada na Rua Juarez Antônio Bittencourt, nº 140 – Jardim Atuba – Curitiba/PR. Área construída total com 130,00m², sendo 95,22 m² averbada na matricula, edificada num terreno medindo 201,77m².aceita finaciamento Bancario.\nAtraz do Leroy Merlin",
+  "fotos": [
+    "/uploads/gcs-025/01.jpg",
+    "/uploads/gcs-025/02.jpg",
+    "/uploads/gcs-025/03.jpg",
+    "/uploads/gcs-025/04.jpg",
+    "/uploads/gcs-025/05.jpg",
+    "/uploads/gcs-025/06.jpg",
+    "/uploads/gcs-025/07.jpg",
+    "/uploads/gcs-025/08.jpg"
+  ]
+}

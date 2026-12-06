@@ -1,0 +1,25 @@
+{
+  "codigo": "MRT-002",
+  "mostrar": true,
+  "destaque": false,
+  "finalidade": "Venda",
+  "tipo": "Terreno",
+  "titulo": "Terreno de 96 m² – Santa Cândida",
+  "bairro": "Santa Cândida",
+  "cidade": "Curitiba/PR",
+  "preco": 230000,
+  "condominio": 0,
+  "iptu": 0,
+  "quartos": 0,
+  "suites": 0,
+  "banheiros": 0,
+  "vagas": 0,
+  "area_util": 0,
+  "area_terreno": 96,
+  "descricao": "Terrenos planos com ótima localização, medindo 06x16 m, com area total de 96,00 m², próximo à Policia Federal, situado na R. Franco Giglio, quase esquina com a R. Clara Nunes, nº 67, no Bairro Santa Cândida - Curitiba/PR.\nLocal conta com 02 terrenos ainda disponiveis.\n\nÓtima oportunidade de investimento. Podendo construir até 02 sobrados independentes de frente para rua em cada terreno.\n\nAceita financiamento bancário.\n\nMedidas do terreno: 06x16 m",
+  "fotos": [
+    "/uploads/mrt-002/01.jpg",
+    "/uploads/mrt-002/02.jpg",
+    "/uploads/mrt-002/03.jpg"
+  ]
+}

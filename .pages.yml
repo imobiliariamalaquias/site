@@ -6,9 +6,20 @@ media:
 content:
   - name: imoveis
     label: Imóveis
-    type: file
-    path: dados/imoveis.json
-    list: true
+    type: collection
+    path: imoveis
+    format: json
+    filename: "{codigo}.json"
+    create:
+      label: Adicionar imóvel
+    view:
+      fields: [codigo, titulo, finalidade, bairro, preco, mostrar]
+      primary: codigo
+      sort: [codigo, titulo, preco, bairro]
+      search: [codigo, titulo, bairro, cidade, tipo]
+      default:
+        sort: codigo
+        order: asc
     fields:
       - name: codigo
         label: Código do imóvel

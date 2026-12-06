@@ -1,0 +1,27 @@
+{
+  "codigo": "MTT-0478",
+  "mostrar": true,
+  "destaque": false,
+  "finalidade": "Venda",
+  "tipo": "Terreno",
+  "titulo": "Terreno de 670 m² – Canguiri",
+  "bairro": "Canguiri",
+  "cidade": "Colombo/PR",
+  "preco": 220000,
+  "condominio": 0,
+  "iptu": 0,
+  "quartos": 0,
+  "suites": 0,
+  "banheiros": 0,
+  "vagas": 0,
+  "area_util": 0,
+  "area_terreno": 670,
+  "descricao": "Terreno medindo 670 m², sendo, 23.50m metros de frente por 28,50m de fundos, sem benfeitorias, localizado no Bairro Canguiri, Colombo.\n- Terreno possui escritura e registro de imóveis.\n- Pode ser financiado via banco.\n\nMedidas do terreno: 23,50 x 28,50 m",
+  "fotos": [
+    "/uploads/mtt-0478/01.jpg",
+    "/uploads/mtt-0478/02.jpg",
+    "/uploads/mtt-0478/03.jpg",
+    "/uploads/mtt-0478/04.jpg",
+    "/uploads/mtt-0478/05.jpg"
+  ]
+}
