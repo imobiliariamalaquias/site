@@ -15,7 +15,7 @@
   --titulo:"Playfair Display",Georgia,"Times New Roman",serif;
   --texto:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --larg:1240px;
-  --topo:100px;
+  --topo:112px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -51,7 +51,7 @@ p{margin:0 0 1em}
 .topo.rolou{box-shadow:0 6px 30px rgba(13,27,46,.08)}
 .topo .container{display:flex;align-items:center;gap:28px;height:var(--topo)}
 .marca{display:flex;align-items:center;text-decoration:none;margin-right:auto}
-.marca img{height:74px;width:auto}
+.marca img{height:90px;width:auto}
 .marca-nome{font:500 22px/1 var(--titulo);color:var(--noite)}
 .marca-nome small{display:block;font:600 10px var(--texto);letter-spacing:.28em;text-transform:uppercase;color:var(--cinza);margin-top:6px}
 .menu{display:flex;gap:4px;align-items:center}
@@ -76,7 +76,7 @@ p{margin:0 0 1em}
 .heroi::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,27,46,.86) 0%,rgba(13,27,46,.55) 45%,rgba(13,27,46,.15) 100%),linear-gradient(0deg,rgba(13,27,46,.55),transparent 40%);pointer-events:none}
 .heroi-sem-foto{position:absolute;inset:0;background:radial-gradient(1000px 500px at 80% 20%,rgba(28,65,118,.9),transparent 60%),var(--noite)}
 .heroi-conteudo{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding-bottom:110px}
-.heroi h1{font-size:clamp(38px,5vw,68px);max-width:15ch;color:#fff;margin-bottom:22px}
+.heroi h1{font-size:clamp(34px,4vw,54px);max-width:17ch;color:#fff;margin-bottom:22px}
 .heroi h1 em{font-style:italic;color:#f3d7cf}
 .heroi p.sub{font-size:clamp(16px,1.4vw,19px);max-width:46ch;color:rgba(255,255,255,.82);margin:0}
 .legenda{position:absolute;z-index:3;right:max(24px,calc((100% - var(--larg))/2));bottom:150px;display:flex;align-items:center;gap:18px;text-decoration:none;color:#fff;background:rgba(13,27,46,.45);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:var(--raio);padding:14px 18px;max-width:380px;transition:background .2s}
@@ -191,8 +191,9 @@ p{margin:0 0 1em}
 
 /* Lista de imóveis */
 .lista{display:grid;grid-template-columns:290px 1fr;gap:48px;padding:56px 0 110px;align-items:start}
-.filtros{display:grid;gap:20px;position:sticky;top:calc(var(--topo) + 24px);padding:28px;border:1px solid var(--linha);border-radius:var(--raio);background:#fff}
+.filtros{display:grid;gap:14px;position:sticky;top:calc(var(--topo) + 20px);max-height:calc(100vh - var(--topo) - 40px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:24px;border:1px solid var(--linha);border-radius:var(--raio);background:#fff}
 .filtros h2{font-size:22px;margin:0}
+.filtros .campo select,.filtros .campo input{padding:10px 12px}
 .filtros .abas{border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden}
 .filtros .abas label{flex:1;text-align:center}
 .filtros .abas span{border-left:0;padding:11px 4px;font-size:11px}
@@ -327,7 +328,7 @@ p{margin:0 0 1em}
   .anuncie-faixa .imagem{min-height:280px}
   .lateral{position:static}
   .lista{grid-template-columns:1fr}
-  .filtros{position:static;display:none}
+  .filtros{position:static;display:none;max-height:none;overflow:visible}
   .filtros.aberto{display:grid}
   .filtros-botao{display:inline-flex}
   .categorias{grid-template-columns:repeat(2,1fr)}
@@ -337,7 +338,7 @@ p{margin:0 0 1em}
 }
 @media (max-width:760px){
   :root{--topo:70px}
-  .marca img{height:52px}
+  .marca img{height:58px}
   .menu{display:none;position:absolute;top:var(--topo);left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:12px 24px 24px;border-bottom:1px solid var(--linha);box-shadow:0 20px 30px rgba(13,27,46,.08)}
   .menu.aberto{display:flex}
   .menu a{padding:14px 0;border-bottom:1px solid var(--linha)}
@@ -373,7 +374,7 @@ p{margin:0 0 1em}
   .secao-cab{margin-bottom:32px}
   .busca .campo select,.busca .campo input{padding:8px 0;min-height:40px}
   .heroi-conteudo{padding:96px 0 150px}
-  .heroi h1{font-size:clamp(34px,9vw,44px)}
+  .heroi h1{font-size:clamp(30px,8vw,38px)}
   .resultado-cab{flex-direction:column;align-items:stretch}
   .resultado-cab>div{width:100%;justify-content:space-between}
   .resultado-cab .campo{flex:1;justify-content:flex-end}

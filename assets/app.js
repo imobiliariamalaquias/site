@@ -144,6 +144,7 @@ const App = (() => {
       <div class="container">
         <a class="marca" href="index.html">${marcaHTML(cfg)}</a>
         <nav class="menu" id="menu">
+          <a class="${ativo("inicio")}" href="index.html">Home</a>
           <a class="${ativo("venda")}" href="imoveis.html?finalidade=venda">Comprar</a>
           <a class="${ativo("aluguel")}" href="imoveis.html?finalidade=aluguel">Alugar</a>
           <a class="${ativo("anuncie")} so-celular" href="anuncie.html">Anuncie seu imóvel</a>
