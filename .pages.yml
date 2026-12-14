@@ -13,7 +13,7 @@ content:
     create:
       label: Adicionar imóvel
     view:
-      fields: [codigo, titulo, finalidade, bairro, preco, mostrar]
+      fields: [codigo, titulo, finalidade, bairro, preco, preco_desconto, mostrar]
       primary: codigo
       sort: [codigo, titulo, preco, bairro]
       search: [codigo, titulo, bairro, cidade, tipo]
@@ -60,9 +60,14 @@ content:
         type: string
         default: Curitiba/PR
       - name: preco
-        label: Preço (R$)
+        label: "Aluguel: valor cheio por mês (R$) | Venda: preço (R$)"
         type: number
-        description: "Aluguel: valor por mês. Venda: valor total. Só números, sem pontos (ex.: 1850 ou 450000). Deixe 0 para mostrar 'Consulte'."
+        description: "Só números, sem pontos (ex.: 1850 ou 450000). Deixe 0 para mostrar 'Consulte'."
+      - name: preco_desconto
+        label: "Aluguel com desconto — pagando em dia (R$)"
+        type: number
+        default: 0
+        description: "Só para aluguel. Valor que o inquilino paga se pagar até o vencimento. Deixe 0 se não houver desconto."
       - name: condominio
         label: Condomínio por mês (R$)
         type: number
@@ -72,6 +77,70 @@ content:
         type: number
         default: 0
         description: No aluguel, valor por mês. Na venda, valor por ano.
+      - name: seguro_incendio
+        label: "Seguro incêndio por mês (R$)"
+        type: number
+        default: 0
+        description: Só para aluguel. Se o seguro for anual, divida por 12.
+      - name: outras_taxas
+        label: "Outras taxas por mês (R$)"
+        type: number
+        default: 0
+        description: "Ex.: taxa de lixo, água ou gás rateados. Diga quais no campo abaixo."
+      - name: outras_taxas_desc
+        label: Quais são as outras taxas
+        type: string
+      - name: incluso
+        label: Incluso no valor do aluguel
+        type: select
+        description: Marque o que o inquilino NÃO paga à parte.
+        options:
+          multiple: true
+          values: [Água, Luz, Gás, Internet, Condomínio, IPTU]
+      - name: garantias
+        label: Garantias aceitas
+        type: select
+        description: Só para aluguel.
+        options:
+          multiple: true
+          values: [Caução, Fiador, Seguro fiança, Título de capitalização, Sem garantia]
+      - name: mobilia
+        label: Mobília
+        type: select
+        default: Sem mobília
+        options:
+          values: [Sem mobília, Semimobiliado, Mobiliado]
+      - name: pets
+        label: Aceita animais
+        type: select
+        default: Consultar
+        options:
+          values: [Consultar, Aceita, Não aceita]
+      - name: disponivel
+        label: Disponível a partir de
+        type: string
+        description: "Ex.: Imediato, 01/02/2027. Deixe vazio para não mostrar."
+      - name: financiamento
+        label: Aceita financiamento
+        type: boolean
+        default: false
+        description: Só para venda.
+      - name: fgts
+        label: Aceita FGTS
+        type: boolean
+        default: false
+        description: Só para venda.
+      - name: permuta
+        label: Aceita permuta
+        type: boolean
+        default: false
+        description: Só para venda.
+      - name: documentacao
+        label: Documentação
+        type: select
+        description: Só para venda.
+        options:
+          values: [Escriturado e averbado, Escritura com área não averbada, Contrato de compra e venda, Em inventário, Consultar]
       - name: quartos
         label: Quartos
         type: number
@@ -96,9 +165,28 @@ content:
         label: Área do terreno (m²)
         type: number
         default: 0
+      - name: andar
+        label: Andar
+        type: number
+        default: 0
+        description: Para apartamentos e salas. Deixe 0 para não mostrar.
+      - name: endereco
+        label: Rua (sem número)
+        type: string
+        description: "Opcional. Aparece no anúncio. Ex.: Rua Arnaldo Pissete."
+      - name: comodidades
+        label: Comodidades
+        type: select
+        options:
+          multiple: true
+          values: [Churrasqueira, Piscina, Salão de festas, Academia, Playground, Elevador, Portaria 24h, Interfone, Portão eletrônico, Sacada, Ático, Quintal, Edícula, Área de serviço, Armários embutidos, Ar-condicionado, Aquecimento a gás, Lareira, Escritório, Despensa, Vaga coberta, Câmeras de segurança]
       - name: descricao
         label: Descrição
         type: text
+      - name: video
+        label: Link do vídeo ou tour virtual
+        type: string
+        description: "Opcional. Link do YouTube, Instagram ou tour 360°."
       - name: fotos
         label: Fotos
         type: image

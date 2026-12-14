@@ -80,10 +80,32 @@ const App = (() => {
   const ehAluguel = (i) => slug(i.finalidade) === "aluguel";
   const capa = (i) => img((i.fotos || [])[0]);
 
+  // Aluguel com desconto de pontualidade: vale o desconto só se for menor que o valor cheio
+  const desconto = (i) => ehAluguel(i) && n(i.preco_desconto) > 0 && (!n(i.preco) || n(i.preco_desconto) < n(i.preco)) ? n(i.preco_desconto) : 0;
+  const valorBase = (i) => desconto(i) || n(i.preco);
+
   function precoHTML(i) {
-    const p = brl(i.preco);
+    const p = brl(valorBase(i));
     if (!p) return "Consulte";
     return ehAluguel(i) ? `${p} <small>/mês</small>` : p;
+  }
+
+  // Linha pequena abaixo do preço: "pagando em dia · sem desconto R$ 2.000"
+  function precoObs(i) {
+    if (!desconto(i)) return "";
+    return `pagando em dia${n(i.preco) ? " · sem desconto " + brl(i.preco) : ""}`;
+  }
+
+  // Custos mensais do aluguel (ou condomínio/IPTU da venda) e total
+  function custos(i) {
+    const al = ehAluguel(i), c = [];
+    if (al && valorBase(i)) c.push([desconto(i) ? "Aluguel pagando em dia" : "Aluguel", valorBase(i)]);
+    if (n(i.condominio)) c.push([al ? "Condomínio" : "Condomínio por mês", n(i.condominio)]);
+    if (n(i.iptu)) c.push([al ? "IPTU" : "IPTU por ano", n(i.iptu)]);
+    if (al && n(i.seguro_incendio)) c.push(["Seguro incêndio", n(i.seguro_incendio)]);
+    if (al && n(i.outras_taxas)) c.push([String(i.outras_taxas_desc || "").trim() || "Outras taxas", n(i.outras_taxas)]);
+    const total = al && c.length > 1 ? c.reduce((t, [, v]) => t + v, 0) : 0;
+    return { linhas: c, total };
   }
 
   function specsHTML(i) {
@@ -107,7 +129,7 @@ const App = (() => {
         <div class="cartao-local">${esc(i.tipo)} · ${esc(local(i))}</div>
         <h3>${esc(i.titulo)}</h3>
         ${specsHTML(i)}
-        <div class="preco">${precoHTML(i)}</div>
+        <div class="preco">${precoHTML(i)}${precoObs(i) ? `<span class="preco-obs">${esc(precoObs(i))}</span>` : ""}</div>
       </div>
     </a>`;
   }
@@ -244,5 +266,5 @@ const App = (() => {
     comerciais: { nome: "Comerciais", tipos: ["Barracão/Galpão", "Sala comercial", "Loja"] },
   };
 
-  return { GRUPOS, mini, foto, semMini, celular, esc, n, numero, brl, digitos, slug, img, icones, semFoto, ehTerra, config, imoveis, linkZap, local, cidadeCurta, ehAluguel, capa, precoHTML, specsHTML, cartao, animar, montarTopoERodape };
+  return { GRUPOS, mini, foto, semMini, celular, esc, n, numero, brl, digitos, slug, img, icones, semFoto, ehTerra, config, imoveis, linkZap, local, cidadeCurta, ehAluguel, capa, desconto, valorBase, precoHTML, precoObs, custos, specsHTML, cartao, animar, montarTopoERodape };
 })();

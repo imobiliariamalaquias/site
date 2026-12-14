@@ -138,6 +138,7 @@ p{margin:0 0 1em}
 .specs svg{width:17px;height:17px;color:var(--noite);opacity:.7}
 .preco{font:700 20px var(--texto);color:var(--noite);margin-top:auto;padding-top:12px;border-top:1px solid var(--linha);margin-top:14px;letter-spacing:-.01em}
 .preco small{font-size:13px;font-weight:500;color:var(--cinza)}
+.preco-obs{display:block;font:500 12px var(--texto);color:var(--cinza);margin-top:3px;letter-spacing:0}
 
 .sem-foto{width:100%;height:100%;display:grid;place-items:center;align-content:center;gap:10px;color:#a59b8b;background:linear-gradient(135deg,var(--areia),var(--areia-2))}
 .sem-foto svg{width:56px;height:56px;opacity:.7}
@@ -233,7 +234,16 @@ p{margin:0 0 1em}
 .lateral .preco{font:500 38px/1.1 var(--titulo);border:0;padding:0;margin:0}
 .lateral .preco small{font:500 15px var(--texto)}
 .lateral .custos{font-size:14px;color:var(--cinza);display:grid;gap:6px}
-.lateral .custos div{display:flex;justify-content:space-between}
+.lateral .custos div{display:flex;justify-content:space-between;gap:12px}
+.lateral .custos .total{border-top:1px solid var(--linha);padding-top:10px;margin-top:4px;color:var(--noite);font-weight:700;font-size:15px}
+.lateral .preco-obs{font-size:13px;margin-top:8px}
+.condicoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0;border-top:1px solid var(--linha);margin:0 0 44px}
+.condicoes div{padding:16px 0;border-bottom:1px solid var(--linha);padding-right:16px}
+.condicoes dt{font:600 10px var(--texto);letter-spacing:.16em;text-transform:uppercase;color:var(--cinza);margin-bottom:4px}
+.condicoes dd{margin:0;color:var(--tinta);font-size:16px}
+.comodidades{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 44px;padding:0;list-style:none}
+.comodidades li{background:var(--areia);border:1px solid var(--areia-2);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--tinta)}
+.btn-video{margin:-20px 0 44px;display:inline-flex}
 .lateral hr{border:0;border-top:1px solid var(--linha);margin:4px 0}
 .lateral .btn{width:100%}
 .lateral small{color:var(--cinza);text-align:center;font-size:13px}

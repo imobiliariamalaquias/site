@@ -61,11 +61,26 @@
       [n(i.vagas), n(i.vagas) > 1 ? "Vagas" : "Vaga"],
       [n(i.area_util) && numero(i.area_util) + " m²", "Área útil"],
       [n(i.area_terreno) && numero(i.area_terreno) + " m²", "Terreno"],
+      [n(i.andar) && n(i.andar) + "º", "Andar"],
     ].filter(([v]) => v);
 
-    const custos = [];
-    if (n(i.condominio)) custos.push(["Condomínio", brl(i.condominio) + "/mês"]);
-    if (n(i.iptu)) custos.push(["IPTU", brl(i.iptu) + (aluguel ? "/mês" : "/ano")]);
+    const { linhas: custos, total } = App.custos(i);
+    const lista2 = (v) => (Array.isArray(v) ? v : v ? [v] : []).filter(Boolean);
+    const condicoes = [];
+    if (i.endereco) condicoes.push(["Endereço", `${i.endereco} · ${App.local(i)}`]);
+    if (aluguel) {
+      if (lista2(i.garantias).length) condicoes.push(["Garantias aceitas", lista2(i.garantias).join(", ")]);
+      if (lista2(i.incluso).length) condicoes.push(["Incluso no aluguel", lista2(i.incluso).join(", ")]);
+      if (i.disponivel) condicoes.push(["Disponível a partir de", i.disponivel]);
+    } else {
+      const formas = [i.financiamento && "Financiamento", i.fgts && "FGTS", i.permuta && "Permuta"].filter(Boolean);
+      if (formas.length) condicoes.push(["Aceita", formas.join(", ")]);
+      if (i.documentacao && i.documentacao !== "Consultar") condicoes.push(["Documentação", i.documentacao]);
+    }
+    if (i.mobilia && i.mobilia !== "Sem mobília") condicoes.push(["Mobília", i.mobilia]);
+    if (i.pets && i.pets !== "Consultar") condicoes.push(["Animais", i.pets === "Aceita" ? "Aceita animais" : "Não aceita animais"]);
+    const comodidades = lista2(i.comodidades);
+    const video = /^https?:\/\//i.test(String(i.video || "").trim()) ? String(i.video).trim() : "";
     const msg = `Olá! Tenho interesse no imóvel ${i.codigo} (${i.titulo}). Pode me passar mais informações?`;
 
     const galeria = !fotos.length
@@ -90,12 +105,15 @@
               <h1>${esc(i.titulo)}</h1>
             </div>
             ${caract.length ? `<div class="caracteristicas">${caract.map(([v, r]) => `<div class="caract"><strong>${esc(v)}</strong><span>${r}</span></div>`).join("")}</div>` : ""}
+            ${video ? `<a class="btn btn-linha btn-video" target="_blank" rel="noopener" href="${esc(video)}">▶ Ver vídeo do imóvel</a>` : ""}
+            ${condicoes.length ? `<h2>${aluguel ? "Condições da locação" : "Condições da venda"}</h2><dl class="condicoes">${condicoes.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>` : ""}
+            ${comodidades.length ? `<h2>Comodidades</h2><ul class="comodidades">${comodidades.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
             ${i.descricao ? `<h2>Sobre o imóvel</h2><p class="descricao">${esc(i.descricao)}</p>` : ""}
           </div>
           <aside class="lateral">
             <span class="rotulo">${aluguel ? "Aluguel" : "Venda"} · Código ${esc(i.codigo)}</span>
-            <div class="preco">${App.precoHTML(i)}</div>
-            ${custos.length ? `<div class="custos">${custos.map(([a, b]) => `<div><span>${a}</span><span>${esc(b)}</span></div>`).join("")}</div>` : ""}
+            <div class="preco">${App.precoHTML(i)}${App.precoObs(i) ? `<span class="preco-obs">${esc(App.precoObs(i))}</span>` : ""}</div>
+            ${custos.length && (total || !aluguel) ? `<div class="custos">${custos.map(([a, b]) => `<div><span>${esc(a)}</span><span>${esc(brl(b))}</span></div>`).join("")}${total ? `<div class="total"><span>Total por mês${App.desconto(i) ? " (em dia)" : ""}</span><span>${esc(brl(total))}</span></div>` : ""}</div>` : ""}
             <hr>
             <a class="btn btn-zap" target="_blank" rel="noopener" href="${esc(App.linkZap(cfg, msg))}">${App.icones.zap}Tenho interesse</a>
             <a class="btn btn-linha" href="tel:+55${App.digitos(cfg.telefone)}">Ligar ${esc(cfg.telefone)}</a>
@@ -109,7 +127,7 @@
     // Barra fixa com preço e botão de interesse (aparece só no celular)
     const barra = document.createElement("div");
     barra.className = "barra-acao";
-    barra.innerHTML = `<div class="valor"><small>${aluguel ? "Aluguel" : "Venda"} · ${esc(i.codigo)}</small><strong>${App.precoHTML(i).replace(/<[^>]+>/g, "")}</strong></div>
+    barra.innerHTML = `<div class="valor"><small>${aluguel ? (App.desconto(i) ? "Aluguel em dia" : "Aluguel") : "Venda"} · ${esc(i.codigo)}</small><strong>${App.precoHTML(i).replace(/<[^>]+>/g, "")}</strong></div>
       <a class="btn btn-zap" target="_blank" rel="noopener" href="${esc(App.linkZap(cfg, msg))}">${App.icones.zap}Tenho interesse</a>`;
     document.body.appendChild(barra);
     document.body.classList.add("com-barra");
