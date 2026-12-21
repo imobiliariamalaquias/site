@@ -221,7 +221,7 @@ p{margin:0 0 1em}
 .galeria.poucas button:first-child{grid-row:auto}
 .galeria .ver-todas{position:absolute;right:16px;bottom:16px;background:#fff;color:var(--noite);padding:12px 18px;font:600 12px var(--texto);letter-spacing:.12em;text-transform:uppercase;border-radius:var(--raio);box-shadow:0 6px 20px rgba(0,0,0,.15);cursor:pointer}
 .detalhe{display:grid;grid-template-columns:1fr 380px;gap:64px;padding:48px 0 100px;align-items:start}
-.detalhe-titulo h1{font-size:clamp(32px,3.6vw,48px)}
+.detalhe-titulo h1{font-size:clamp(26px,2.7vw,36px);line-height:1.18}
 .detalhe-titulo .cartao-local{font-size:12px}
 .caracteristicas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));border-top:1px solid var(--linha);border-left:1px solid var(--linha);margin:34px 0 44px}
 .caract{padding:22px;border-right:1px solid var(--linha);border-bottom:1px solid var(--linha)}
