@@ -6,6 +6,7 @@
   "tipo": "Terreno",
   "titulo": "Terreno de 500 m² – Bairro Alto",
   "bairro": "Bairro Alto",
+  "endereco": "Rua Rio Xingu",
   "cidade": "Curitiba/PR",
   "preco": 480000,
   "condominio": 0,
@@ -16,7 +17,7 @@
   "vagas": 0,
   "area_util": 0,
   "area_terreno": 500,
-  "descricao": "Terreno medindo 10,00 metros de frente para rua Rio Xingu 1.058, por 50,00 metros de comprimento, contendo uma casa de alv. med. aprox. 48,00m².\n\nMedidas do terreno: 10x50 m",
+  "descricao": "Terreno medindo 10,00 metros de frente por 50,00 metros de comprimento, contendo uma casa de alv. med. aprox. 48,00m².\n\nMedidas do terreno: 10x50 m",
   "fotos": [
     "/uploads/mgt-30/01.jpg",
     "/uploads/mgt-30/02.jpg",

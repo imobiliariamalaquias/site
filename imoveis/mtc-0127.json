@@ -6,6 +6,7 @@
   "tipo": "Casa",
   "titulo": "Casa com 3 quartos e 1 suíte – Bairro Alto",
   "bairro": "Bairro Alto",
+  "endereco": "Rua Gastão Luis Cruls",
   "cidade": "Curitiba/PR",
   "preco": 395000,
   "condominio": 0,
@@ -16,7 +17,7 @@
   "vagas": 2,
   "area_util": 90,
   "area_terreno": 0,
-  "descricao": "Casa em condomínio de alvenaria, integrante do RESIDENCIAL SANTA RITA, Situado na Rua Gastão Luis Cruls, contendo 03 quartos (1suíte), sala, cozinha, banheiro social, area com churrasqueira coberta e vaga de garagem para 02 carros.\n\nImóvel pode ser financiado via banco.",
+  "descricao": "Casa em condomínio de alvenaria, integrante do RESIDENCIAL SANTA RITA, contendo 03 quartos (1suíte), sala, cozinha, banheiro social, area com churrasqueira coberta e vaga de garagem para 02 carros.\n\nImóvel pode ser financiado via banco.",
   "fotos": [
     "/uploads/mtc-0127/01.jpg",
     "/uploads/mtc-0127/02.jpg",

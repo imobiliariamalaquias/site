@@ -6,6 +6,7 @@
   "tipo": "Casa",
   "titulo": "Casa com 3 quartos e 1 suíte – Uberaba",
   "bairro": "Uberaba",
+  "endereco": "Av. Salgado Filho",
   "cidade": "Curitiba/PR",
   "preco": 472000,
   "condominio": 0,
@@ -16,7 +17,7 @@
   "vagas": 2,
   "area_util": 0,
   "area_terreno": 0,
-  "descricao": "Casa de alvenaria , 107m2, condomínio fechado, 03 quartos, 01 suíte e banheiro social, cozinha, área de serviço com churrasqueira, garagem para 02 veículos , salão de festa com horta comonitaria, Av. Salgado filho, 6465, casa 21 - R$ 472.000,00",
+  "descricao": "Casa de alvenaria , 107m2, condomínio fechado, 03 quartos, 01 suíte e banheiro social, cozinha, área de serviço com churrasqueira, garagem para 02 veículos , salão de festa com horta comonitaria - R$ 472.000,00",
   "fotos": [
     "/uploads/mgc-033/01.jpg",
     "/uploads/mgc-033/02.jpg",

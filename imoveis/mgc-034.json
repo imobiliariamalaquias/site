@@ -6,6 +6,7 @@
   "tipo": "Casa",
   "titulo": "Casa com 3 quartos e 1 suíte – Pineville",
   "bairro": "Pineville",
+  "endereco": "Rua Guiné",
   "cidade": "Pinhais/PR",
   "preco": 480000,
   "condominio": 0,
@@ -16,7 +17,7 @@
   "vagas": 2,
   "area_util": 145,
   "area_terreno": 432,
-  "descricao": "Casa de alvenaria , med. 145,00 m², sala com 02 ambientes, contendo 03 quartos, sendo uma suite e um banheiro social, cozinha, area de serviço, garagem coberta para 02 veiculos, + edicula mista med. 35,00m², terreno medindo 12 x36 metros, area total de 432,00m². Localizado na Rua Guine, 187, Paneville, Pinhais PR.",
+  "descricao": "Casa de alvenaria , med. 145,00 m², sala com 02 ambientes, contendo 03 quartos, sendo uma suite e um banheiro social, cozinha, area de serviço, garagem coberta para 02 veiculos, + edicula mista med. 35,00m², terreno medindo 12 x36 metros, area total de 432,00m².",
   "fotos": [
     "/uploads/mgc-034/01.jpg",
     "/uploads/mgc-034/02.jpg",

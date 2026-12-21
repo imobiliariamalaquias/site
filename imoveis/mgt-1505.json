@@ -6,6 +6,7 @@
   "tipo": "Terreno",
   "titulo": "Terreno de 375 m² – Maracanã",
   "bairro": "Maracanã",
+  "endereco": "Rua Luiz D'Agostin, esquina com Rua Paulo Milani",
   "cidade": "Colombo/PR",
   "preco": 235000,
   "condominio": 0,
@@ -16,7 +17,7 @@
   "vagas": 0,
   "area_util": 0,
   "area_terreno": 375,
-  "descricao": "Terreno comercial de esquina, Rua Luiz D'Agostin, 506, esquina com a Rua Paulo Milani, med.375,00m².\n\nMedidas do terreno: 15x25 m",
+  "descricao": "Terreno comercial de esquina, med. 375,00m².\n\nMedidas do terreno: 15x25 m",
   "fotos": [
     "/uploads/mgt-1505/01.jpg",
     "/uploads/mgt-1505/02.jpg",

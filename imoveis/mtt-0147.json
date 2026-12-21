@@ -6,6 +6,7 @@
   "tipo": "Terreno",
   "titulo": "Terreno de 500 m² – Bairro Alto",
   "bairro": "Bairro Alto",
+  "endereco": "Rua Sebastião Alves Ferreira",
   "cidade": "Curitiba/PR",
   "preco": 550000,
   "condominio": 0,
@@ -16,7 +17,7 @@
   "vagas": 0,
   "area_util": 0,
   "area_terreno": 500,
-  "descricao": "Terreno plano, med. 10x50 metros, com area total de 500 m², de frente para Rua Sebastião Alves Ferreira 2445, Bairro Alto.\n\nMedidas do terreno: 10x50 m",
+  "descricao": "Terreno plano, med. 10x50 metros, com area total de 500 m², no Bairro Alto.\n\nMedidas do terreno: 10x50 m",
   "fotos": [
     "/uploads/mtt-0147/01.jpg"
   ]
