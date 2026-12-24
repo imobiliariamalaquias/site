@@ -938,6 +938,31 @@ Medidas do terreno: 20x38 m</descritivo>
       </fotos_imovel>
     </imovel>
     <imovel>
+      <referencia>MRT-022</referencia>
+      <codigo_cliente>MRT-022</codigo_cliente>
+      <link_cliente>https://imobiliariamalaquias.github.io/site/imovel.html?cod=MRT-022</link_cliente>
+      <titulo>Terreno no Bairro Alto</titulo>
+      <transacao>V</transacao>
+      <finalidade>RE</finalidade>
+      <destaque>0</destaque>
+      <tipo>Terreno / Lote</tipo>
+      <valor>1300000</valor>
+      <area_total>1000</area_total>
+      <estado>PR</estado>
+      <cidade>Curitiba</cidade>
+      <bairro>Bairro Alto</bairro>
+      <descritivo>Terreno à venda no Bairro Alto, em Curitiba, com 1.000 m² de área total.
+Localizado na Rua Alberico Flores Bueno, com uso residencial.
+
+Valor de venda: R$ 1.300.000,00.
+
+Entre em contato com a Imobiliária Malaquias para mais informações e agende uma visita.</descritivo>
+      <fotos_imovel>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mrt-022/01.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mrt-022/02.jpg</url></foto>
+      </fotos_imovel>
+    </imovel>
+    <imovel>
       <referencia>MSB-01</referencia>
       <codigo_cliente>MSB-01</codigo_cliente>
       <link_cliente>https://imobiliariamalaquias.github.io/site/imovel.html?cod=MSB-01</link_cliente>
