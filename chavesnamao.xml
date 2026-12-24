@@ -333,30 +333,6 @@ Condições: Aceita permuta por imovel menor valor no litoral,</descritivo>
       </fotos_imovel>
     </imovel>
     <imovel>
-      <referencia>MGT-1505</referencia>
-      <codigo_cliente>MGT-1505</codigo_cliente>
-      <link_cliente>https://imobiliariamalaquias.github.io/site/imovel.html?cod=MGT-1505</link_cliente>
-      <titulo>Terreno de 375 m² – Maracanã</titulo>
-      <transacao>V</transacao>
-      <finalidade>RE</finalidade>
-      <destaque>0</destaque>
-      <tipo>Terreno / Lote</tipo>
-      <valor>235000</valor>
-      <area_total>375</area_total>
-      <estado>PR</estado>
-      <cidade>Colombo</cidade>
-      <bairro>Maracanã</bairro>
-      <endereco>Rua Luiz D'Agostin, esquina com Rua Paulo Milani</endereco>
-      <descritivo>Terreno comercial de esquina, med. 375,00m².
-
-Medidas do terreno: 15x25 m</descritivo>
-      <fotos_imovel>
-        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mgt-1505/01.jpg</url></foto>
-        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mgt-1505/02.jpg</url></foto>
-        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mgt-1505/03.jpg</url></foto>
-      </fotos_imovel>
-    </imovel>
-    <imovel>
       <referencia>MGT-30</referencia>
       <codigo_cliente>MGT-30</codigo_cliente>
       <link_cliente>https://imobiliariamalaquias.github.io/site/imovel.html?cod=MGT-30</link_cliente>
