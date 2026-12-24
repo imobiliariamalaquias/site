@@ -15,9 +15,10 @@
   "banheiros": 0,
   "vagas": 0,
   "area_util": 0,
-  "area_terreno": 0,
+  "area_terreno": 1000,
   "fotos": [
     "/uploads/mrt-022/01.jpg",
     "/uploads/mrt-022/02.jpg"
-  ]
+  ],
+  "descricao": "Terreno à venda no Bairro Alto, em Curitiba, com 1.000 m² de área total.\nLocalizado na Rua Alberico Flores Bueno, com uso residencial.\n\nValor de venda: R$ 1.300.000,00.\n\nEntre em contato com a Imobiliária Malaquias para mais informações e agende uma visita."
 }
