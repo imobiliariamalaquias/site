@@ -2,6 +2,37 @@
 <Document>
   <imoveis>
     <imovel>
+      <referencia>GCS-025</referencia>
+      <codigo_cliente>GCS-025</codigo_cliente>
+      <link_cliente>https://imobiliariamalaquias.github.io/site/imovel.html?cod=GCS-025</link_cliente>
+      <titulo>Casa com 3 quartos e 1 suíte – Atuba</titulo>
+      <transacao>V</transacao>
+      <finalidade>RE</finalidade>
+      <destaque>0</destaque>
+      <tipo>Casa / Sobrado</tipo>
+      <valor>550000</valor>
+      <quartos>3</quartos>
+      <suites>1</suites>
+      <garagem>2</garagem>
+      <banheiro>2</banheiro>
+      <estado>PR</estado>
+      <cidade>Curitiba</cidade>
+      <bairro>Atuba</bairro>
+      <endereco>Rua Juarez Antônio Bittencourt</endereco>
+      <descritivo>Residência nº 01, do Condomínio Residencial Cristina. Área construída total com 130,00m², sendo 95,22 m² averbada na matricula, edificada num terreno medindo 201,77m².aceita finaciamento Bancario.
+Atraz do Leroy Merlin</descritivo>
+      <fotos_imovel>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/gcs-025/01.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/gcs-025/02.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/gcs-025/03.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/gcs-025/04.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/gcs-025/05.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/gcs-025/06.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/gcs-025/07.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/gcs-025/08.jpg</url></foto>
+      </fotos_imovel>
+    </imovel>
+    <imovel>
       <referencia>MDT-009</referencia>
       <codigo_cliente>MDT-009</codigo_cliente>
       <link_cliente>https://imobiliariamalaquias.github.io/site/imovel.html?cod=MDT-009</link_cliente>
@@ -330,6 +361,30 @@ Condições: Aceita permuta por imovel menor valor no litoral,</descritivo>
         <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mgs-080/28.jpg</url></foto>
         <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mgs-080/29.jpg</url></foto>
         <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mgs-080/30.jpg</url></foto>
+      </fotos_imovel>
+    </imovel>
+    <imovel>
+      <referencia>MGT-1505</referencia>
+      <codigo_cliente>MGT-1505</codigo_cliente>
+      <link_cliente>https://imobiliariamalaquias.github.io/site/imovel.html?cod=MGT-1505</link_cliente>
+      <titulo>Terreno de 375 m² – Maracanã</titulo>
+      <transacao>V</transacao>
+      <finalidade>RE</finalidade>
+      <destaque>0</destaque>
+      <tipo>Terreno / Lote</tipo>
+      <valor>235000</valor>
+      <area_total>375</area_total>
+      <estado>PR</estado>
+      <cidade>Colombo</cidade>
+      <bairro>Maracanã</bairro>
+      <endereco>Rua Luiz D'Agostin, esquina com Rua Paulo Milani</endereco>
+      <descritivo>Terreno comercial de esquina, med. 375,00m².
+
+Medidas do terreno: 15x25 m</descritivo>
+      <fotos_imovel>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mgt-1505/01.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mgt-1505/02.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mgt-1505/03.jpg</url></foto>
       </fotos_imovel>
     </imovel>
     <imovel>

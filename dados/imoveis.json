@@ -153,6 +153,37 @@
     ]
   },
   {
+    "codigo": "GCS-025",
+    "mostrar": true,
+    "destaque": false,
+    "finalidade": "Venda",
+    "tipo": "Casa",
+    "titulo": "Casa com 3 quartos e 1 suíte – Atuba",
+    "bairro": "Atuba",
+    "endereco": "Rua Juarez Antônio Bittencourt",
+    "cidade": "Curitiba/PR",
+    "preco": 550000,
+    "condominio": 0,
+    "iptu": 0,
+    "quartos": 3,
+    "suites": 1,
+    "banheiros": 2,
+    "vagas": 2,
+    "area_util": 0,
+    "area_terreno": 0,
+    "descricao": "Residência nº 01, do Condomínio Residencial Cristina. Área construída total com 130,00m², sendo 95,22 m² averbada na matricula, edificada num terreno medindo 201,77m².aceita finaciamento Bancario.\nAtraz do Leroy Merlin",
+    "fotos": [
+      "/uploads/gcs-025/01.jpg",
+      "/uploads/gcs-025/02.jpg",
+      "/uploads/gcs-025/03.jpg",
+      "/uploads/gcs-025/04.jpg",
+      "/uploads/gcs-025/05.jpg",
+      "/uploads/gcs-025/06.jpg",
+      "/uploads/gcs-025/07.jpg",
+      "/uploads/gcs-025/08.jpg"
+    ]
+  },
+  {
     "codigo": "MDT-009",
     "mostrar": true,
     "destaque": false,
@@ -386,6 +417,32 @@
       "/uploads/mgs-080/28.jpg",
       "/uploads/mgs-080/29.jpg",
       "/uploads/mgs-080/30.jpg"
+    ]
+  },
+  {
+    "codigo": "MGT-1505",
+    "mostrar": true,
+    "destaque": false,
+    "finalidade": "Venda",
+    "tipo": "Terreno",
+    "titulo": "Terreno de 375 m² – Maracanã",
+    "bairro": "Maracanã",
+    "endereco": "Rua Luiz D'Agostin, esquina com Rua Paulo Milani",
+    "cidade": "Colombo/PR",
+    "preco": 235000,
+    "condominio": 0,
+    "iptu": 0,
+    "quartos": 0,
+    "suites": 0,
+    "banheiros": 0,
+    "vagas": 0,
+    "area_util": 0,
+    "area_terreno": 375,
+    "descricao": "Terreno comercial de esquina, med. 375,00m².\n\nMedidas do terreno: 15x25 m",
+    "fotos": [
+      "/uploads/mgt-1505/01.jpg",
+      "/uploads/mgt-1505/02.jpg",
+      "/uploads/mgt-1505/03.jpg"
     ]
   },
   {
