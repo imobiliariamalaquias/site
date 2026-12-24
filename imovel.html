@@ -67,7 +67,7 @@
     const { linhas: custos, total } = App.custos(i);
     const lista2 = (v) => (Array.isArray(v) ? v : v ? [v] : []).filter(Boolean);
     const condicoes = [];
-    if (i.endereco) condicoes.push(["Endereço", `${i.endereco} · ${App.local(i)}`]);
+    if (i.endereco) condicoes.push(["Endereço", `${i.endereco}${i.mostrar_numero && i.numero ? ", " + i.numero : ""} · ${App.local(i)}`]);
     if (aluguel) {
       if (lista2(i.garantias).length) condicoes.push(["Garantias aceitas", lista2(i.garantias).join(", ")]);
       if (lista2(i.incluso).length) condicoes.push(["Incluso no aluguel", lista2(i.incluso).join(", ")]);

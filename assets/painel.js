@@ -14,7 +14,7 @@
   const GARANTIAS = ["Caução", "Fiador", "Seguro fiança", "Título de capitalização", "Sem garantia"];
   const COMODIDADES = ["Churrasqueira", "Piscina", "Salão de festas", "Academia", "Playground", "Elevador", "Portaria 24h", "Interfone", "Portão eletrônico", "Sacada", "Ático", "Quintal", "Edícula", "Área de serviço", "Armários embutidos", "Ar-condicionado", "Aquecimento a gás", "Lareira", "Escritório", "Despensa", "Vaga coberta", "Câmeras de segurança"];
   const DOCS = ["Escriturado e averbado", "Escritura com área não averbada", "Contrato de compra e venda", "Em inventário", "Consultar"];
-  const PADRAO = { codigo: "", mostrar: true, destaque: false, finalidade: "", tipo: "", titulo: "", bairro: "", cidade: "Curitiba/PR", preco: 0, preco_desconto: 0, condominio: 0, iptu: 0, seguro_incendio: 0, outras_taxas: 0, outras_taxas_desc: "", incluso: [], garantias: [], mobilia: "Sem mobília", pets: "Consultar", disponivel: "", financiamento: false, fgts: false, permuta: false, documentacao: "", quartos: 0, suites: 0, banheiros: 0, vagas: 0, area_util: 0, area_terreno: 0, andar: 0, endereco: "", comodidades: [], descricao: "", video: "", fotos: [] };
+  const PADRAO = { codigo: "", mostrar: true, destaque: false, finalidade: "", tipo: "", titulo: "", bairro: "", cidade: "Curitiba/PR", preco: 0, preco_desconto: 0, condominio: 0, iptu: 0, seguro_incendio: 0, outras_taxas: 0, outras_taxas_desc: "", incluso: [], garantias: [], mobilia: "Sem mobília", pets: "Consultar", disponivel: "", financiamento: false, fgts: false, permuta: false, documentacao: "", quartos: 0, suites: 0, banheiros: 0, vagas: 0, area_util: 0, area_terreno: 0, andar: 0, endereco: "", numero: "", mostrar_numero: false, comodidades: [], descricao: "", video: "", fotos: [] };
 
   const $ = (s, r = document) => r.querySelector(s);
   const app = $("#app");
@@ -240,7 +240,7 @@
   function pintarLista() {
     $("#filtros").innerHTML = Object.entries(FILTROS).map(([k, [n, f]]) => `<button type="button" data-filtro="${k}" aria-pressed="${k === filtro}">${n} (${imoveis.filter((i) => f(i.d)).length})</button>`).join("");
     const q = semAcento(busca).split(/\s+/).filter(Boolean);
-    const l = imoveis.filter(({ d }) => FILTROS[filtro][1](d) && q.every((p) => semAcento([d.codigo, d.titulo, d.bairro, d.cidade, d.endereco, d.tipo].join(" ")).includes(p)));
+    const l = imoveis.filter(({ d }) => FILTROS[filtro][1](d) && q.every((p) => semAcento([d.codigo, d.titulo, d.bairro, d.cidade, d.endereco, d.numero, d.tipo].join(" ")).includes(p)));
     $("#lista").innerHTML = l.length ? l.map(({ d }) => {
       const f = faltando(d), h = "#/imovel/" + encodeURIComponent(d.codigo);
       return `<article class="item ${d.mostrar === false ? "fora" : ""}">
@@ -328,7 +328,8 @@
       </div>`}</section>
 
       <section class="bloco"><h2>Localização</h2><div class="grade">
-        ${txt("endereco", "Rua, sem número", { ex: "Rua Pedro Eloy de Souza" })}${txt("bairro", "Bairro", { lista: bairros })}${txt("cidade", "Cidade", { lista: cidades })}
+        ${txt("endereco", "Rua", { ex: "Rua Pedro Eloy de Souza" })}${txt("numero", "Número", { ex: "123" })}${txt("bairro", "Bairro", { lista: bairros })}${txt("cidade", "Cidade", { lista: cidades })}
+        <div class="inteiro">${liga("mostrar_numero", "Mostrar o número no anúncio")}</div>
       </div></section>
 
       <section class="bloco"><h2>Tamanho e cômodos</h2><div class="grade">
@@ -409,7 +410,7 @@
 
   function conferir() {
     const { d, reg } = aberto, e = {};
-    ["codigo", "titulo", "bairro", "cidade", "endereco"].forEach((k) => { d[k] = String(d[k] || "").trim(); });
+    ["codigo", "titulo", "bairro", "cidade", "endereco", "numero"].forEach((k) => { d[k] = String(d[k] || "").trim(); });
     if (!d.finalidade) e.finalidade = "Escolha: para alugar ou à venda.";
     if (!d.tipo) e.tipo = "Escolha o tipo do imóvel.";
     if (!d.codigo) e.codigo = "Preencha o código.";
