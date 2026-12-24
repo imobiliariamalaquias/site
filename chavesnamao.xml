@@ -495,6 +495,44 @@ Terreno medindo 12x27 totalizando em 324m².</descritivo>
       </fotos_imovel>
     </imovel>
     <imovel>
+      <referencia>MRCH-002</referencia>
+      <codigo_cliente>MRCH-002</codigo_cliente>
+      <link_cliente>https://imobiliariamalaquias.github.io/site/imovel.html?cod=MRCH-002</link_cliente>
+      <titulo>Chácara de 96.800 m² com lagos e campos de futebol</titulo>
+      <transacao>V</transacao>
+      <finalidade>RE</finalidade>
+      <destaque>0</destaque>
+      <tipo>Sítio / Chácara</tipo>
+      <valor>4500000</valor>
+      <area_total>96800</area_total>
+      <estado>PR</estado>
+      <cidade>Pinhais</cidade>
+      <bairro>Weissópolis</bairro>
+      <descritivo>Linda área com 96.800 m², localização rural e urbana, toda plana com algumas benfeitorias. Aceita imóveis em Curitiba. Possui 04 campos de futebol, 02 lagoas, 03 tanques p/ peixe.</descritivo>
+      <fotos_imovel>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mrch-002/01.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mrch-002/02.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mrch-002/03.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mrch-002/04.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mrch-002/05.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mrch-002/06.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mrch-002/07.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mrch-002/08.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mrch-002/09.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mrch-002/10.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mrch-002/11.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mrch-002/12.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mrch-002/13.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mrch-002/14.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mrch-002/15.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mrch-002/16.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mrch-002/17.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mrch-002/18.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mrch-002/19.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mrch-002/20.jpg</url></foto>
+      </fotos_imovel>
+    </imovel>
+    <imovel>
       <referencia>MRCH-005</referencia>
       <codigo_cliente>MRCH-005</codigo_cliente>
       <link_cliente>https://imobiliariamalaquias.github.io/site/imovel.html?cod=MRCH-005</link_cliente>
