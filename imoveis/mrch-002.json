@@ -5,16 +5,26 @@
   "finalidade": "Venda",
   "tipo": "Chácara",
   "titulo": "Chácara de 96.800 m² com lagos e campos de futebol",
+  "bairro": "Weissópolis",
   "cidade": "Pinhais/PR",
   "preco": 4500000,
+  "preco_desconto": 0,
   "condominio": 0,
   "iptu": 0,
+  "seguro_incendio": 0,
+  "outras_taxas": 0,
+  "mobilia": "Sem mobília",
+  "pets": "Consultar",
+  "financiamento": false,
+  "fgts": false,
+  "permuta": false,
   "quartos": 0,
   "suites": 0,
   "banheiros": 0,
   "vagas": 0,
   "area_util": 0,
   "area_terreno": 96800,
+  "andar": 0,
   "descricao": "Linda área com 96.800 m², localização rural e urbana, toda plana com algumas benfeitorias. Aceita imóveis em Curitiba. Possui 04 campos de futebol, 02 lagoas, 03 tanques p/ peixe.",
   "fotos": [
     "/uploads/mrch-002/01.jpg",
@@ -37,5 +47,8 @@
     "/uploads/mrch-002/18.jpg",
     "/uploads/mrch-002/19.jpg",
     "/uploads/mrch-002/20.jpg"
-  ]
+  ],
+  "incluso": [],
+  "garantias": [],
+  "comodidades": []
 }
