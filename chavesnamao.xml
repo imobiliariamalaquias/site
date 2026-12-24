@@ -1301,6 +1301,8 @@ Aceita financiamento bancario.</descritivo>
       <destaque>0</destaque>
       <tipo>Casa / Sobrado</tipo>
       <valor>550000</valor>
+      <area_total>123</area_total>
+      <area_util>123</area_util>
       <quartos>3</quartos>
       <suites>1</suites>
       <garagem>2</garagem>
