@@ -1222,6 +1222,31 @@ Imóvel pode ser financiado via banco.</descritivo>
       </fotos_imovel>
     </imovel>
     <imovel>
+      <referencia>MTC-085</referencia>
+      <codigo_cliente>MTC-085</codigo_cliente>
+      <link_cliente>https://imobiliariamalaquias.github.io/site/imovel.html?cod=MTC-085</link_cliente>
+      <titulo>Casa com 3 quartos – Campo Magro</titulo>
+      <transacao>V</transacao>
+      <finalidade>RE</finalidade>
+      <destaque>0</destaque>
+      <tipo>Casa / Sobrado</tipo>
+      <valor>199000</valor>
+      <area_total>170</area_total>
+      <area_util>74</area_util>
+      <quartos>3</quartos>
+      <banheiro>1</banheiro>
+      <estado>PR</estado>
+      <cidade>Campo Magro</cidade>
+      <bairro>Jardim Boa Vista</bairro>
+      <endereco>Rua Calêndulas</endereco>
+      <descritivo>Casa de alvenaria med. 74,00 m², contendo: 03 quartos, sala, cozinha, banheiro, area de serviço, vaga de garagem para 04 carros (02 cobertos), terreno med. 08,50 x 20,00 metros, com area total de de 170,00 m².
+Aceita carro de menor valor como parte de pagamento.</descritivo>
+      <fotos_imovel>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mtc-085/01.jpg</url></foto>
+        <foto><url>https://imobiliariamalaquias.github.io/site/uploads/mtc-085/02.jpg</url></foto>
+      </fotos_imovel>
+    </imovel>
+    <imovel>
       <referencia>MTC-1533</referencia>
       <codigo_cliente>MTC-1533</codigo_cliente>
       <link_cliente>https://imobiliariamalaquias.github.io/site/imovel.html?cod=MTC-1533</link_cliente>
