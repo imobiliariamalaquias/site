@@ -229,7 +229,7 @@ const App = (() => {
         </div>
         <div class="rodape-base">
           <span>© ${new Date().getFullYear()} ${esc(cfg.nome)} · ${esc(cfg.creci)}</span>
-          <a href="https://app.pagescms.org" target="_blank" rel="noopener">Área do corretor</a>
+          <a href="painel.html">Área do corretor</a>
         </div>
       </div>`;
 

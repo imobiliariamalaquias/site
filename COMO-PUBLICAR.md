@@ -40,31 +40,29 @@ Só faça isso quando estiver satisfeito com o site no endereço provisório: ao
 
 ## Parte 2 — Painel para cadastrar imóveis (uso diário)
 
-### Primeira vez
-1. Acesse https://app.pagescms.org e entre com a sua conta do GitHub.
-2. Autorize o acesso ao repositório `site`.
-3. Pronto: no menu aparecem **Imóveis** e **Dados da imobiliária**.
+O painel fica no próprio site: `painel.html` (link **Área do corretor** no rodapé).
 
-O rodapé do site tem o link **Área do corretor**, que leva direto ao painel.
+### Primeira vez em cada aparelho
+Abra o painel e siga os 4 passos da tela para criar a chave de acesso do GitHub. A chave vale por 1 ano e fica guardada só naquele navegador. Não envie a chave a ninguém. Para cancelar uma chave, apague-a em GitHub › Settings › Developer settings › Personal access tokens.
 
 ### Cadastrar um imóvel novo
-1. Abra **Imóveis** e clique em **Add** (adicionar) no fim da lista.
-2. Preencha código, finalidade (Aluguel ou Venda), tipo, título, bairro, preço e as características.
-3. Em **Fotos**, envie as imagens. A primeira é a capa.
-4. Clique em **Save**. Em 1 ou 2 minutos o imóvel aparece no site.
+Clique em **Cadastrar imóvel**, escolha **Para alugar** ou **À venda**, preencha, escolha as fotos e clique em **Salvar**. Em 1 ou 2 minutos ele aparece no site.
 
 ### Quando alugar ou vender
-Desmarque **Mostrar no site** e salve. O imóvel sai do site, mas continua guardado no painel para usar de novo.
+Na lista, desligue a chave **No site**. O imóvel sai do site, mas a ficha continua guardada.
+
+### Painel antigo (reserva)
+O Pages CMS (https://app.pagescms.org) continua funcionando e edita as mesmas fichas.
 
 ### Dicas
-- **Preço:** só números, sem ponto nem vírgula de milhar (ex.: `1850` ou `450000`). Com `0`, o site mostra "Consulte".
-- **Fotos:** prefira JPG na horizontal, com até 1–2 MB cada. Foto muito pesada deixa o site lento no celular.
+- **Preço:** pode digitar `1850`, `1.850` ou `1.850,50`. Vazio, o site mostra "Consulte".
+- **Fotos:** prefira JPG na horizontal. O painel novo diminui as fotos pesadas sozinho.
 - **Destaque:** marque nos imóveis que devem aparecer primeiro na página inicial (até 6).
 - **Telefones, endereço e textos** ficam em **Dados da imobiliária**.
 - Toda alteração fica registrada no GitHub. Se algo der errado, dá para voltar a versão anterior.
 
 ### Dar acesso a um funcionário
-No painel, abra **Settings › Collaborators** e convide pelo e-mail. A pessoa recebe um link e não precisa de conta no GitHub.
+No painel antigo (Pages CMS), abra **Settings › Collaborators** e convide pelo e-mail. A pessoa recebe um link e não precisa de conta no GitHub.
 
 ---
 
@@ -78,6 +76,7 @@ No painel, abra **Settings › Collaborators** e convide pelo e-mail. A pessoa r
 | `dados/imoveis.json` | Lista de imóveis (editada pelo painel) |
 | `dados/config.json` | Telefones, endereço e textos (editado pelo painel) |
 | `uploads/` | Fotos enviadas pelo painel |
+| `painel.html` | Painel para editar os imóveis |
 | `assets/` | Visual (cores, letras) e funcionamento do site |
 | `.pages.yml` | Define os campos do painel |
 | `CNAME` | Endereço do domínio para o GitHub Pages |

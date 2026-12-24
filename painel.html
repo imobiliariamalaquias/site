@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Painel | Imobiliária Malaquias</title>
+<link rel="stylesheet" href="assets/painel.css">
+</head>
+<body>
+<header class="barra">
+  <div class="larg">
+    <a class="logo" href="#/">Malaquias <small>Painel</small></a>
+    <nav id="nav" hidden>
+      <a href="#/" data-aba="imoveis">Imóveis</a>
+      <a href="#/dados" data-aba="dados">Dados da imobiliária</a>
+      <a href="index.html" target="_blank" rel="noopener">Ver o site</a>
+      <button type="button" id="sair">Sair</button>
+    </nav>
+  </div>
+</header>
+<main class="larg" id="app"></main>
+<div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+<dialog id="dialogo"></dialog>
+<noscript>O painel precisa de JavaScript ligado no navegador.</noscript>
+<script src="assets/painel.js"></script>
+</body>
+</html>
