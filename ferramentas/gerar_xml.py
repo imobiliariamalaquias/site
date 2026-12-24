@@ -4,7 +4,7 @@ import glob, json, os
 from urllib.parse import quote
 from xml.sax.saxutils import escape
 
-BASE = "https://imobiliariamalaquias.github.io/site"
+BASE = "https://www.imobiliariamalaquias.com.br"
 TIPOS = {  # tipo no painel: (finalidade, tipo no portal)
     "Apartamento": ("RE", "Apartamento"), "Casa": ("RE", "Casa / Sobrado"),
     "Sobrado": ("RE", "Casa / Sobrado"), "Sobrado em condomínio": ("RE", "Casa / Sobrado em Condomínio"),
