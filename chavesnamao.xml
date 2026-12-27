@@ -58,6 +58,46 @@ Atraz do Leroy Merlin</descritivo>
       </fotos_imovel>
     </imovel>
     <imovel>
+      <referencia>MGC-0010</referencia>
+      <codigo_cliente>MGC-0010</codigo_cliente>
+      <link_cliente>https://www.imobiliariamalaquias.com.br/imovel.html?cod=MGC-0010</link_cliente>
+      <titulo>Casa  alvenaria  Bairro Alto, med. 120 m² com terreno  med. 500 m²  + edícula nos fundos med. 30 m².</titulo>
+      <transacao>V</transacao>
+      <finalidade>RE</finalidade>
+      <destaque>0</destaque>
+      <tipo>Casa / Sobrado</tipo>
+      <valor>665000</valor>
+      <area_total>500</area_total>
+      <area_util>120</area_util>
+      <quartos>3</quartos>
+      <suites>1</suites>
+      <garagem>2</garagem>
+      <banheiro>1</banheiro>
+      <estado>PR</estado>
+      <cidade>Curitiba</cidade>
+      <bairro>Bairro Alto</bairro>
+      <endereco>rua rio Jurua</endereco>
+      <descritivo>Casa  alvenaria  Bairro Alto, med. 120 m² , forro de laje, telha de concreto, com terreno  med. 500 m²  + edícula nos fundos med. 30 m². não aceita financiamento, mas aceita veiculo ate R$ 50.000,00 e  imóvel menor  valor no litoral do Paraná.</descritivo>
+      <fotos_imovel>
+        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-0010/my57xd97-01.jpg</url></foto>
+        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-0010/my57xefp-02.jpg</url></foto>
+        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-0010/my57xfp3-03.jpg</url></foto>
+        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-0010/my57xgid-04.jpg</url></foto>
+        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-0010/my57xh52-05.jpg</url></foto>
+        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-0010/my57xhqg-06.jpg</url></foto>
+        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-0010/my57xizb-07.jpg</url></foto>
+        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-0010/my57xjkp-08.jpg</url></foto>
+        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-0010/my57xklc-09.jpg</url></foto>
+        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-0010/my57xlpc-10.jpg</url></foto>
+        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-0010/my57xmhm-11.jpg</url></foto>
+        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-0010/my57xn8u-12.jpg</url></foto>
+        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-0010/my57xo5v-13.jpg</url></foto>
+        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-0010/my57xp6q-14.jpg</url></foto>
+        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-0010/my57xpsr-15.jpg</url></foto>
+        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-0010/my57xqhi-16.jpg</url></foto>
+      </fotos_imovel>
+    </imovel>
+    <imovel>
       <referencia>MGC-027</referencia>
       <codigo_cliente>MGC-027</codigo_cliente>
       <link_cliente>https://www.imobiliariamalaquias.com.br/imovel.html?cod=MGC-027</link_cliente>
