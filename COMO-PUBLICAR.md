@@ -43,7 +43,7 @@ Só faça isso quando estiver satisfeito com o site no endereço provisório: ao
 O painel fica no próprio site: `painel.html` (link **Área do corretor** no rodapé).
 
 ### Primeira vez em cada aparelho
-Abra o painel e siga os 4 passos da tela para criar a chave de acesso do GitHub. Em seguida, crie um usuário e uma senha: nas próximas vezes você entra só com eles. A chave vale por 1 ano e fica guardada só naquele navegador, protegida pela senha. A senha não pode ser recuperada; se esquecer, clique em **Esqueci o usuário ou a senha** e crie uma chave nova. O painel sai sozinho depois de 30 minutos sem uso. Não envie a chave a ninguém. Para cancelar uma chave, apague-a em GitHub › Settings › Developer settings › Personal access tokens.
+Abra o painel e siga os 4 passos da tela para criar a chave de acesso do GitHub. A chave vale por 1 ano e fica guardada só naquele navegador. Não envie a chave a ninguém. Para cancelar uma chave, apague-a em GitHub › Settings › Developer settings › Personal access tokens.
 
 ### Cadastrar um imóvel novo
 Clique em **Cadastrar imóvel**, escolha **Para alugar** ou **À venda**, preencha, escolha as fotos e clique em **Salvar**. Em 1 ou 2 minutos ele aparece no site.
