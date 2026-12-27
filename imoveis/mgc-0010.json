@@ -1,7 +1,7 @@
 {
   "codigo": "MGC-0010",
   "mostrar": true,
-  "destaque": false,
+  "destaque": true,
   "finalidade": "Venda",
   "tipo": "Casa",
   "titulo": "Casa  alvenaria  Bairro Alto, med. 120 m² com terreno  med. 500 m²  + edícula nos fundos med. 30 m².",
