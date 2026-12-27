@@ -1,7 +1,8 @@
 /* Painel de imóveis da Imobiliária Malaquias.
    Lê e grava as fichas (imoveis/*.json), as fotos (uploads/) e dados/config.json
    direto no GitHub. Depois de salvar, a automação do site atualiza a lista em 1 a 2 minutos.
-   A chave de acesso fica guardada só no navegador de quem entrou. */
+   A chave de acesso fica guardada só no navegador de quem entrou, embaralhada (AES-GCM) com o
+   usuário e a senha. Sem os dois não dá para abrir. Nada disso é enviado ao site ou ao repositório. */
 (() => {
   "use strict";
   const DONO = "imobiliariamalaquias", REPO = "site", RAMO = "main";
@@ -35,9 +36,30 @@
   const fmt = (v, dinheiro) => Number(v) ? Number(v).toLocaleString("pt-BR", { minimumFractionDigits: dinheiro && v % 1 ? 2 : 0, maximumFractionDigits: 2 }) : "";
 
   /* ---------- GitHub ---------- */
-  let chave = "";
-  try { chave = localStorage.getItem(GUARDA) || ""; } catch (e) { /* sem armazenamento: vale só nesta visita */ }
-  function guardar(v) { chave = v; try { v ? localStorage.setItem(GUARDA, v) : localStorage.removeItem(GUARDA); } catch (e) { /* idem */ } }
+  // chave: aberta, só na memória. pendente: já conferida, esperando a criação do usuário e senha.
+  const COFRE = "malaquias-painel-cofre", VOLTAS = 600000, PARADO = 30 * 60 * 1000;
+  let chave = "", pendente = "";
+  const ler = (k) => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+  const apagar = (k) => { try { localStorage.removeItem(k); } catch (e) { /* sem armazenamento */ } };
+  function esquecer() { chave = pendente = ""; apagar(COFRE); apagar(GUARDA); }
+  const b64 = (b) => btoa(String.fromCharCode(...new Uint8Array(b)));
+  const deB64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+  async function segredo(usuario, senha, sal, voltas) {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(JSON.stringify([semAcento(usuario), senha.normalize("NFC")])), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: sal, iterations: voltas }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  }
+  async function trancar(usuario, senha, valor) {
+    const sal = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const dados = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await segredo(usuario, senha, sal, VOLTAS), new TextEncoder().encode(valor));
+    localStorage.setItem(COFRE, JSON.stringify({ voltas: VOLTAS, sal: b64(sal), iv: b64(iv), dados: b64(dados) }));
+    apagar(GUARDA);
+  }
+  async function destrancar(usuario, senha) {
+    const c = JSON.parse(ler(COFRE));
+    return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: deB64(c.iv) }, await segredo(usuario, senha, deB64(c.sal), c.voltas), deB64(c.dados)));
+  }
+  // Quem já usava só a chave: ela sai do jeito antigo assim que o usuário e a senha são criados.
+  if (ler(COFRE)) apagar(GUARDA); else pendente = ler(GUARDA);
 
   class Falha extends Error { constructor(m, status) { super(m); this.status = status; } }
   async function gh(caminho, metodo = "GET", corpo) {
@@ -128,7 +150,7 @@
   }
   function tratar(e) {
     console.error(e);
-    if (e.status === 401) { guardar(""); telaEntrar(e.message); return; }
+    if (e.status === 401) { esquecer(); telaEntrar(e.message); return; }
     avisar(e instanceof Falha ? e.message : "Algo deu errado. Recarregue a página e tente de novo.", true);
   }
 
@@ -191,11 +213,58 @@
   }
 
   /* ---------- Entrar ---------- */
+  const campoEntrar = (id, rot, tipo, auto, ajuda) => `<div class="campo"><label for="${id}">${rot}</label><input id="${id}" name="${id}" type="${tipo}" autocomplete="${auto}" autocapitalize="none" spellcheck="false" required>${ajuda ? `<p class="ajuda">${ajuda}</p>` : ""}</div>`;
+  const VER_SENHA = `<label class="ver-senha"><input type="checkbox" id="ver"> Mostrar a senha</label>`;
+  function ligarVer() { $("#ver").onchange = (e) => app.querySelectorAll("#senha,#senha2").forEach((i) => { i.type = e.target.checked ? "text" : "password"; }); }
+  function erroEntrar(m, id) { const p = $("#erro-entrar"); p.textContent = m; p.parentElement.classList.add("erro"); if (id) $("#" + id).focus(); }
+
   function telaEntrar(erro) {
     aberto = null; $("#nav").hidden = true;
+    if (ler(COFRE)) return telaSenha();
+    if (pendente) return telaCriar();
+    telaChave(erro);
+  }
+  function telaSenha() {
+    app.innerHTML = `<section class="entrar bloco"><h1>Entrar no painel</h1>
+      <form id="f-entrar">${campoEntrar("usuario", "Usuário", "text", "username")}${campoEntrar("senha", "Senha", "password", "current-password")}${VER_SENHA}
+        <div><p class="msg" role="alert" id="erro-entrar"></p></div><button class="btn forte">Entrar</button></form>
+      <button type="button" class="btn-link" id="esqueci">Esqueci o usuário ou a senha</button></section>`;
+    ligarVer();
+    $("#f-entrar").onsubmit = async (e) => {
+      e.preventDefault();
+      const b = $("#f-entrar .btn"); b.disabled = true; b.textContent = "Conferindo…";
+      try { chave = await destrancar($("#usuario").value, $("#senha").value); }
+      catch (x) { b.disabled = false; b.textContent = "Entrar"; return erroEntrar("Usuário ou senha incorretos.", "senha"); }
+      rota();
+    };
+    $("#esqueci").onclick = async () => {
+      if (await perguntar("Criar um novo acesso?", "A senha não pode ser recuperada. O acesso deste aparelho será apagado e você vai precisar de uma chave do GitHub para criar outro usuário e senha. Os imóveis não são afetados.", [["", "Cancelar", "forte"], ["sim", "Apagar e recomeçar", "perigo"]]) === "sim") { esquecer(); telaEntrar(); }
+    };
+  }
+  function telaCriar() {
+    app.innerHTML = `<section class="entrar bloco"><h1>Crie seu usuário e senha</h1>
+      <p class="ajuda" style="margin-top:8px">Este aparelho já tem a chave de acesso. A partir de agora, o painel só abre com o usuário e a senha que você criar aqui.</p>
+      <form id="f-entrar">${campoEntrar("usuario", "Usuário", "text", "username")}${campoEntrar("senha", "Senha", "password", "new-password", "Pelo menos 10 caracteres. Uma frase curta funciona bem.")}${campoEntrar("senha2", "Repita a senha", "password", "new-password")}${VER_SENHA}
+        <div><p class="msg" role="alert" id="erro-entrar"></p></div><button class="btn forte">Criar e entrar</button></form>
+      <p class="ajuda" style="margin-top:16px">Guarde a senha: ela não pode ser recuperada. Em cada aparelho você cria o acesso uma vez.</p></section>`;
+    ligarVer();
+    $("#f-entrar").onsubmit = async (e) => {
+      e.preventDefault();
+      const u = $("#usuario").value.trim(), s = $("#senha").value;
+      if (u.length < 3) return erroEntrar("O usuário precisa ter pelo menos 3 letras.", "usuario");
+      if (s.length < 10) return erroEntrar("A senha precisa ter pelo menos 10 caracteres.", "senha");
+      if (semAcento(s) === semAcento(u) || /^(.)\1+$/.test(s) || "01234567890123456789".includes(s)) return erroEntrar("Essa senha é fácil de adivinhar. Escolha outra.", "senha");
+      if (s !== $("#senha2").value) return erroEntrar("As duas senhas estão diferentes.", "senha2");
+      const b = $("#f-entrar .btn"); b.disabled = true; b.textContent = "Criando…";
+      try { await trancar(u, s, pendente); }
+      catch (x) { console.error(x); b.disabled = false; b.textContent = "Criar e entrar"; return erroEntrar("Este navegador não deixou guardar o acesso. Saia da navegação anônima e tente de novo."); }
+      chave = pendente; pendente = ""; rota();
+    };
+  }
+  function telaChave(erro) {
     app.innerHTML = `<section class="entrar bloco">
-      <h1>Entrar no painel</h1>
-      <p class="ajuda" style="margin-top:8px">Você faz isto uma vez em cada aparelho. A chave vale por 1 ano.</p>
+      <h1>Liberar este aparelho</h1>
+      <p class="ajuda" style="margin-top:8px">Você faz isto uma vez em cada aparelho. Depois cria um usuário e uma senha, e passa a entrar só com eles. A chave vale por 1 ano.</p>
       <ol>
         <li><a href="${esc(LINK_CHAVE)}" target="_blank" rel="noopener">Abra a página de criar chave</a> e entre com a conta do GitHub da imobiliária.</li>
         <li>Em <b>Repository access</b>, marque <b>Only select repositories</b> e escolha <b>site</b>.</li>
@@ -204,20 +273,20 @@
       </ol>
       <form id="f-entrar"><div class="campo ${erro ? "erro" : ""}">
         <label for="chave">Chave de acesso</label>
-        <input id="chave" type="password" autocomplete="current-password" placeholder="github_pat_…" required>
+        <input id="chave" type="password" autocomplete="off" placeholder="github_pat_…" required>
         <p class="msg" role="alert">${esc(erro || "")}</p></div>
-        <button class="btn forte">Entrar</button>
+        <button class="btn forte">Continuar</button>
       </form>
       <p class="ajuda" style="margin-top:16px">Não mande essa chave para ninguém: quem tem a chave consegue mudar o site.</p>
     </section>`;
     $("#f-entrar").onsubmit = async (e) => {
       e.preventDefault();
       const b = $("#f-entrar button"); b.disabled = true; b.textContent = "Conferindo…";
-      guardar($("#chave").value.trim());
+      chave = $("#chave").value.trim();
       try {
         await gh(`${R}/git/blobs`, "POST", { content: "teste de acesso", encoding: "utf-8" }); // confirma que pode gravar; não muda o site
-        await carregar(); rota();
-      } catch (x) { guardar(""); telaEntrar(x.status === 404 ? "A chave não dá acesso ao repositório \"site\". Confira o passo 2." : x.message); }
+        await carregar(); pendente = chave; chave = ""; telaEntrar();
+      } catch (x) { chave = ""; telaEntrar(x.status === 404 ? "A chave não dá acesso ao repositório \"site\". Confira o passo 2." : x.message); }
     };
   }
 
@@ -517,9 +586,17 @@
     e.target.value = e.target.closest(".passo") ? aberto.d[n] : fmt(aberto.d[n], !!e.target.closest(".prefixo"));
     if (n === "outras_taxas" && !!aberto.d[n] !== !!$("#c-outras_taxas_desc")) { telaImovel(); $("#c-outras_taxas_desc")?.focus(); }
   });
+  function bloquear() { chave = ""; imoveis = []; config = null; carregado = false; aberto = null; $("#dialogo").close(); telaEntrar(); }
   $("#sair").onclick = async () => {
-    if (await perguntar("Sair do painel?", "Para entrar de novo neste aparelho você vai precisar da chave de acesso.", [["", "Cancelar"], ["sim", "Sair", "forte"]]) === "sim") { guardar(""); carregado = false; aberto = null; telaEntrar(); }
+    if (aberto && aberto.salvando) return avisar("Espere terminar de salvar.", true);
+    if (await perguntar("Sair do painel?", (mudou() ? "As alterações desta ficha ainda não foram salvas e serão perdidas. " : "") + "Para entrar de novo você vai precisar do usuário e da senha.", [["", "Cancelar"], ["sim", "Sair", "forte"]]) === "sim") bloquear();
   };
+  // Sem uso por 30 minutos: sai sozinho, menos quando há ficha sem salvar.
+  let uso = Date.now();
+  const ocioso = () => { if (chave && carregado && Date.now() - uso > PARADO && !mudou() && !(aberto && aberto.salvando)) { bloquear(); avisar("O painel saiu sozinho por falta de uso."); } };
+  ["pointerdown", "keydown", "input", "scroll"].forEach((n) => addEventListener(n, () => { ocioso(); uso = Date.now(); }, { capture: true, passive: true }));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) ocioso(); });
+  setInterval(ocioso, 30000);
   addEventListener("beforeunload", (e) => { if (mudou()) e.preventDefault(); });
 
   /* ---------- Navegação ---------- */
@@ -555,7 +632,7 @@
     app.innerHTML = `<p class="vazio">Carregando os imóveis…</p>`;
     try { await carregar(); rota(); }
     catch (e) {
-      if (e.status === 401 || e.status === 403) { guardar(""); return telaEntrar(e.message); }
+      if (e.status === 401 || e.status === 403) { esquecer(); return telaEntrar(e.message); }
       app.innerHTML = `<div class="vazio"><p>${esc(e.message)}</p><button type="button" class="btn" id="denovo">Tentar de novo</button></div>`;
       $("#denovo").onclick = iniciar;
     }
