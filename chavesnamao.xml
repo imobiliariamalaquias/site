@@ -98,6 +98,33 @@ Atraz do Leroy Merlin</descritivo>
       </fotos_imovel>
     </imovel>
     <imovel>
+      <referencia>MGC-011</referencia>
+      <codigo_cliente>MGC-011</codigo_cliente>
+      <link_cliente>https://www.imobiliariamalaquias.com.br/imovel.html?cod=MGC-011</link_cliente>
+      <titulo>Casa de alvenaria med. 75,00m² independente   de frente para rua</titulo>
+      <transacao>L</transacao>
+      <finalidade>RE</finalidade>
+      <destaque>0</destaque>
+      <tipo>Casa / Sobrado</tipo>
+      <valor>2400</valor>
+      <valor_iptu>75</valor_iptu>
+      <area_total>120</area_total>
+      <area_util>75</area_util>
+      <quartos>3</quartos>
+      <garagem>2</garagem>
+      <banheiro>1</banheiro>
+      <estado>PR</estado>
+      <cidade>Curitiba</cidade>
+      <bairro>Bairro Alto</bairro>
+      <endereco>rua  Alberico Flores Bueno</endereco>
+      <descritivo>Casa de alvenaria med. 75,00m² independente   de frente para rua,  contendo 03 quartos, sala, cozinha, banheiro, garagem coberta para um carro e uma vaga descoberta, churrasqueira e lavanderia nos fundos.</descritivo>
+      <periodo_locacao>1</periodo_locacao>
+      <fotos_imovel>
+        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-011/my5924yh-01.jpg</url></foto>
+        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-011/my5925y8-02.jpg</url></foto>
+      </fotos_imovel>
+    </imovel>
+    <imovel>
       <referencia>MGC-027</referencia>
       <codigo_cliente>MGC-027</codigo_cliente>
       <link_cliente>https://www.imobiliariamalaquias.com.br/imovel.html?cod=MGC-027</link_cliente>
