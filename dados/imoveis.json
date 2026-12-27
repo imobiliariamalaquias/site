@@ -309,9 +309,9 @@
     "andar": 0,
     "endereco": "rua  Alberico Flores Bueno",
     "numero": "2286",
-    "mostrar_numero": false,
+    "mostrar_numero": true,
     "comodidades": [],
-    "descricao": "Casa de alvenaria med. 75,00m² independente   de frente para rua,  contendo 03 quartos, sala, cozinha, banheiro, garagem coberta para um carro e uma vaga descoberta, churrasqueira e lavanderia nos fundos.",
+    "descricao": "Casa de alvenaria med. 75,00m² independente   de frente para rua,  contendo 03 quartos, sala, cozinha, banheiro, garagem coberta para um carro e uma vaga descoberta, churrasqueira e lavanderia nos fundos.\n em  frente a Panificadora  Santos.",
     "video": "",
     "fotos": [
       "/uploads/mgc-011/my5924yh-01.jpg",
