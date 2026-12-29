@@ -744,48 +744,6 @@ social.
       </fotos_imovel>
     </imovel>
     <imovel>
-      <referencia>MRS-023</referencia>
-      <codigo_cliente>MRS-023</codigo_cliente>
-      <link_cliente>https://www.imobiliariamalaquias.com.br/imovel.html?cod=MRS-023</link_cliente>
-      <titulo>Sobrado com 4 quartos e 1 suíte – Guarani</titulo>
-      <transacao>V</transacao>
-      <finalidade>RE</finalidade>
-      <destaque>0</destaque>
-      <tipo>Casa / Sobrado</tipo>
-      <valor>380000</valor>
-      <area_total>528</area_total>
-      <area_util>150</area_util>
-      <quartos>4</quartos>
-      <suites>1</suites>
-      <garagem>3</garagem>
-      <banheiro>3</banheiro>
-      <estado>PR</estado>
-      <cidade>Colombo</cidade>
-      <bairro>Guarani</bairro>
-      <descritivo>Sobrado medindo 150m² com pavimentos com entradas independentes.
-
-Pavimento superior: contendo 02 quartos (sendo 01 suite), sala, cozinha e copa conjugada, 01 banheiro social, lavanderia, churrasqueira e 02 vagas de garagem.
-Pavimento inferior: contendo 02 quartos, sala, cozinha, banheiro, lavanderia e 01 vaga de garagem.
-Terreno medindo 528m².</descritivo>
-      <fotos_imovel>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mrs-023/01.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mrs-023/02.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mrs-023/03.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mrs-023/04.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mrs-023/05.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mrs-023/06.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mrs-023/07.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mrs-023/08.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mrs-023/09.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mrs-023/10.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mrs-023/11.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mrs-023/12.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mrs-023/13.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mrs-023/14.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mrs-023/15.jpg</url></foto>
-      </fotos_imovel>
-    </imovel>
-    <imovel>
       <referencia>MRS-027</referencia>
       <codigo_cliente>MRS-027</codigo_cliente>
       <link_cliente>https://www.imobiliariamalaquias.com.br/imovel.html?cod=MRS-027</link_cliente>
