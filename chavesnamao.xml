@@ -2,37 +2,6 @@
 <Document>
   <imoveis>
     <imovel>
-      <referencia>GCS-025</referencia>
-      <codigo_cliente>GCS-025</codigo_cliente>
-      <link_cliente>https://www.imobiliariamalaquias.com.br/imovel.html?cod=GCS-025</link_cliente>
-      <titulo>Casa com 3 quartos e 1 suíte – Atuba</titulo>
-      <transacao>V</transacao>
-      <finalidade>RE</finalidade>
-      <destaque>0</destaque>
-      <tipo>Casa / Sobrado</tipo>
-      <valor>550000</valor>
-      <quartos>3</quartos>
-      <suites>1</suites>
-      <garagem>2</garagem>
-      <banheiro>2</banheiro>
-      <estado>PR</estado>
-      <cidade>Curitiba</cidade>
-      <bairro>Atuba</bairro>
-      <endereco>Rua Juarez Antônio Bittencourt</endereco>
-      <descritivo>Residência nº 01, do Condomínio Residencial Cristina. Área construída total com 130,00m², sendo 95,22 m² averbada na matricula, edificada num terreno medindo 201,77m².aceita finaciamento Bancario.
-Atraz do Leroy Merlin</descritivo>
-      <fotos_imovel>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/gcs-025/01.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/gcs-025/02.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/gcs-025/03.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/gcs-025/04.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/gcs-025/05.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/gcs-025/06.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/gcs-025/07.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/gcs-025/08.jpg</url></foto>
-      </fotos_imovel>
-    </imovel>
-    <imovel>
       <referencia>MDT-009</referencia>
       <codigo_cliente>MDT-009</codigo_cliente>
       <link_cliente>https://www.imobiliariamalaquias.com.br/imovel.html?cod=MDT-009</link_cliente>
@@ -95,36 +64,6 @@ Atraz do Leroy Merlin</descritivo>
         <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-0010/my57xp6q-14.jpg</url></foto>
         <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-0010/my57xpsr-15.jpg</url></foto>
         <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-0010/my57xqhi-16.jpg</url></foto>
-      </fotos_imovel>
-    </imovel>
-    <imovel>
-      <referencia>MGC-011</referencia>
-      <codigo_cliente>MGC-011</codigo_cliente>
-      <link_cliente>https://www.imobiliariamalaquias.com.br/imovel.html?cod=MGC-011</link_cliente>
-      <titulo>Casa de alvenaria med. 75,00m² independente   de frente para rua</titulo>
-      <transacao>L</transacao>
-      <finalidade>RE</finalidade>
-      <destaque>0</destaque>
-      <tipo>Casa / Sobrado</tipo>
-      <valor>2400</valor>
-      <valor_iptu>75</valor_iptu>
-      <area_total>120</area_total>
-      <area_util>75</area_util>
-      <quartos>3</quartos>
-      <garagem>2</garagem>
-      <banheiro>1</banheiro>
-      <estado>PR</estado>
-      <cidade>Curitiba</cidade>
-      <bairro>Bairro Alto</bairro>
-      <endereco>rua  Alberico Flores Bueno</endereco>
-      <descritivo>Casa de alvenaria med. 75,00m² independente   de frente para rua,  contendo 03 quartos, sala, cozinha, banheiro, garagem coberta para um carro e uma vaga descoberta, churrasqueira e lavanderia nos fundos.
- em  frente a Panificadora  Santos.
-
-(41)  99999-8971     3367-6064</descritivo>
-      <periodo_locacao>1</periodo_locacao>
-      <fotos_imovel>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-011/my5924yh-01.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-011/my5925y8-02.jpg</url></foto>
       </fotos_imovel>
     </imovel>
     <imovel>
