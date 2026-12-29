@@ -1169,7 +1169,7 @@
   },
   {
     "codigo": "MTC-1949",
-    "mostrar": true,
+    "mostrar": false,
     "destaque": false,
     "finalidade": "Venda",
     "tipo": "Casa",
