@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/estilo.css?v=2">
+<link rel="stylesheet" href="assets/estilo.css?v=3">
 </head>
 <body data-pagina="imoveis">
 <header class="topo" id="topo"></header>
@@ -73,13 +73,17 @@
         </div>
       </div>
       <div class="grade lista-imoveis" id="resultados"></div>
+      <div class="faixa-avise">
+        <div><h2>Não achou o imóvel ideal?</h2><p>Conte o que você procura e avisamos no WhatsApp quando aparecer.</p></div>
+        <a class="btn btn-escuro" id="avisar" href="avise.html">Avise-me quando aparecer</a>
+      </div>
     </section>
   </div>
 </main>
 
 <footer class="rodape" id="rodape"></footer>
 
-<script src="assets/app.js?v=2"></script>
+<script src="assets/app.js?v=3"></script>
 <script>
 (async () => {
   const form = document.getElementById("filtros");
@@ -87,6 +91,7 @@
   const res = document.getElementById("resultados");
   const contagem = document.getElementById("contagem");
   const params = new URLSearchParams(location.search);
+  const avisar = document.getElementById("avisar");
   let lista = [];
 
   document.getElementById("abrir-filtros").addEventListener("click", () => form.classList.toggle("aberto"));
@@ -136,7 +141,11 @@
       else if (ordem.value === "area") r.sort((a, b) => area(b) - area(a));
       else r.sort((a, b) => ((b.destaque ? 2 : 0) + (App.capa(b) ? 1 : 0)) - ((a.destaque ? 2 : 0) + (App.capa(a) ? 1 : 0)));
 
-      contagem.textContent = r.length === 1 ? "1 imóvel encontrado" : `${r.length} imóveis encontrados`;
+      // Alugados e vendidos ficam no fim e não entram na conta
+      r = [...r.filter((i) => !App.encerrado(i)), ...r.filter(App.encerrado)];
+      const livres = r.filter((i) => !App.encerrado(i)).length;
+      avisar.href = "avise.html?" + new URLSearchParams(Object.entries(f).filter(([k, v]) => v && ["finalidade", "tipo", "local", "max", "quartos"].includes(k)));
+      contagem.textContent = livres === 1 ? "1 imóvel encontrado" : `${livres} imóveis encontrados`;
       res.innerHTML = r.length ? r.map(App.cartao).join("") : `<div class="vazio" style="grid-column:1/-1">
           <h3>Nenhum imóvel com esses filtros</h3>
           <p>Tente tirar algum filtro, ou fale com a gente: muitas vezes temos opções que ainda não estão no site.</p>

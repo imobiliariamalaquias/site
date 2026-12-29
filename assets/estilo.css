@@ -423,3 +423,20 @@ p{margin:0 0 1em}
   .surge{opacity:1;transform:none}
 }
 
+
+/* Selos, compartilhar, mapa do imóvel e "avise-me" */
+.selo-imovel{position:absolute;top:16px;right:16px;font:700 11px/1 var(--texto);letter-spacing:.08em;padding:8px 12px;background:var(--noite);color:#fff;border-radius:2px}
+.selo-imovel.fixo{position:static;padding:12px 14px}
+.cartao.encerrado .cartao-foto img{filter:grayscale(1);opacity:.55}
+.cartao.encerrado .preco{color:var(--cinza)}
+.titulo-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}
+.titulo-acoes .btn{padding:12px 18px}
+.opcoes-envio{display:inline-flex;flex-wrap:wrap;gap:12px}
+.opcoes-envio[hidden]{display:none}
+.mapa-nota{color:var(--cinza);font-size:15px}
+.mapa-imovel{display:block;width:100%;height:360px;border:1px solid var(--linha);border-radius:var(--raio);background:var(--areia);margin-bottom:44px}
+.faixa-avise{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--areia);border-radius:var(--raio);padding:34px 38px;margin-top:56px}
+.faixa-avise h2{font-size:28px;margin-bottom:6px}
+.faixa-avise p{margin:0;color:var(--cinza)}
+@media(max-width:700px){.faixa-avise{padding:26px 22px}.faixa-avise .btn{width:100%}.mapa-imovel{height:280px}}
+.mapa-titulo{margin-top:44px}

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/estilo.css?v=2">
+<link rel="stylesheet" href="assets/estilo.css?v=3">
 </head>
 <body data-pagina="imovel">
 <header class="topo" id="topo"></header>
@@ -27,14 +27,14 @@
 
 <footer class="rodape" id="rodape"></footer>
 
-<script src="assets/app.js?v=2"></script>
+<script src="assets/app.js?v=3"></script>
 <script>
 (async () => {
   const el = document.getElementById("conteudo");
   const { esc, n, numero, brl, img } = App;
   try {
     const cfg = await App.montarTopoERodape();
-    const cod = new URLSearchParams(location.search).get("cod") || "";
+    const cod = document.documentElement.dataset.cod || new URLSearchParams(location.search).get("cod") || "";
     const lista = await App.imoveis();
     const i = lista.find((x) => App.slug(x.codigo) === App.slug(cod));
 
@@ -48,7 +48,7 @@
 
     const aluguel = App.ehAluguel(i);
     document.title = `${i.titulo} – ${i.codigo} | ${cfg.nome}`;
-    const meta = document.createElement("meta");
+    const meta = document.querySelector('meta[name="description"]') || document.createElement("meta");
     meta.name = "description";
     meta.content = `${i.tipo} ${aluguel ? "para alugar" : "à venda"} em ${App.local(i)}. ${String(i.descricao || "").slice(0, 140)}`;
     document.head.appendChild(meta);
@@ -81,7 +81,13 @@
     if (i.pets && i.pets !== "Consultar") condicoes.push(["Animais", i.pets === "Aceita" ? "Aceita animais" : "Não aceita animais"]);
     const comodidades = lista2(i.comodidades);
     const video = /^https?:\/\//i.test(String(i.video || "").trim()) ? String(i.video).trim() : "";
-    const msg = `Olá! Tenho interesse no imóvel ${i.codigo} (${i.titulo}). Pode me passar mais informações?`;
+    const fim = App.encerrado(i), selo = App.selo(i);
+    // Mapa pela rua e bairro, sempre sem o número da casa
+    const rua = String(i.endereco || "").replace(/(,|\bn[º°.])\s*\d.*$/i, "").trim();
+    const lugar = [rua, i.bairro, String(i.cidade || "").replace("/", " - ")].filter(Boolean).join(", ");
+    const url = new URL(App.link(i), location.origin + "/").href;
+    const convite = `${i.titulo}${fim ? "" : " | " + App.precoHTML(i).replace(/ ?<[^>]+>/g, "")}`;
+    const msg = fim ? `Olá! Vi que o imóvel ${i.codigo} (${i.titulo}) já foi ${i.selo.toLowerCase()}. Vocês têm algum parecido?` : `Olá! Tenho interesse no imóvel ${i.codigo} (${i.titulo}). Pode me passar mais informações?`;
 
     const galeria = !fotos.length
       ? `<div class="galeria poucas"><button type="button" style="cursor:default">${App.semFoto(i.tipo)}</button></div>`
@@ -90,7 +96,7 @@
           ${fotos.length > 1 ? `<span class="ver-todas" data-k="0" role="button" tabindex="0">Ver as ${fotos.length} fotos</span>` : ""}
         </div>`;
 
-    const semelhantes = lista.filter((x) => x.codigo !== i.codigo && App.ehAluguel(x) === aluguel)
+    const semelhantes = lista.filter((x) => x.codigo !== i.codigo && !App.encerrado(x) && App.ehAluguel(x) === aluguel)
       .map((x) => ({ x, p: (x.tipo === i.tipo ? 2 : 0) + (App.cidadeCurta(x.cidade) === App.cidadeCurta(i.cidade) ? 1 : 0) + (App.capa(x) ? 1 : 0) }))
       .sort((a, b) => b.p - a.p).slice(0, 3).map((o) => o.x);
 
@@ -103,19 +109,28 @@
             <div class="detalhe-titulo">
               <div class="cartao-local">${esc(i.tipo)} ${aluguel ? "para alugar" : "à venda"} · ${esc(App.local(i))}</div>
               <h1>${esc(i.titulo)}</h1>
+              <div class="titulo-acoes">
+                ${selo ? `<span class="selo-imovel fixo">${esc(selo)}</span>` : ""}
+                <button type="button" class="btn btn-linha compartilhar" id="compartilhar" aria-expanded="false">Compartilhar</button>
+                <span class="opcoes-envio" id="opcoes-envio" hidden>
+                  <a class="btn btn-zap" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(convite + "\n" + url)}">${App.icones.zap}WhatsApp</a>
+                  <button type="button" class="btn btn-linha" id="copiar-link">Copiar link</button>
+                </span>
+              </div>
             </div>
             ${caract.length ? `<div class="caracteristicas">${caract.map(([v, r]) => `<div class="caract"><strong>${esc(v)}</strong><span>${r}</span></div>`).join("")}</div>` : ""}
             ${video ? `<a class="btn btn-linha btn-video" target="_blank" rel="noopener" href="${esc(video)}">▶ Ver vídeo do imóvel</a>` : ""}
             ${condicoes.length ? `<h2>${aluguel ? "Condições da locação" : "Condições da venda"}</h2><dl class="condicoes">${condicoes.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>` : ""}
             ${comodidades.length ? `<h2>Comodidades</h2><ul class="comodidades">${comodidades.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
             ${i.descricao ? `<h2>Sobre o imóvel</h2><p class="descricao">${esc(i.descricao)}</p>` : ""}
+            ${lugar ? `<h2 class="mapa-titulo">Localização</h2><p class="mapa-nota">Localização aproximada.${i.mostrar_numero && i.numero ? "" : " O endereço completo é informado na visita."}</p><iframe class="mapa-imovel" title="Mapa da região do imóvel" loading="lazy" src="https://www.google.com/maps?q=${encodeURIComponent(lugar)}&amp;z=15&amp;output=embed"></iframe>` : ""}
           </div>
           <aside class="lateral">
             <span class="rotulo">${aluguel ? "Aluguel" : "Venda"} · Código ${esc(i.codigo)}</span>
-            <div class="preco">${App.precoHTML(i)}${App.precoObs(i) ? `<span class="preco-obs">${esc(App.precoObs(i))}</span>` : ""}</div>
-            ${custos.length && (total || !aluguel) ? `<div class="custos">${custos.map(([a, b]) => `<div><span>${esc(a)}</span><span>${esc(brl(b))}</span></div>`).join("")}${total ? `<div class="total"><span>Total por mês${App.desconto(i) ? " (em dia)" : ""}</span><span>${esc(brl(total))}</span></div>` : ""}</div>` : ""}
+            <div class="preco">${fim ? "Já " + esc(i.selo.toLowerCase()) : App.precoHTML(i)}${!fim && App.precoObs(i) ? `<span class="preco-obs">${esc(App.precoObs(i))}</span>` : ""}</div>
+            ${!fim && custos.length && (total || !aluguel) ? `<div class="custos">${custos.map(([a, b]) => `<div><span>${esc(a)}</span><span>${esc(brl(b))}</span></div>`).join("")}${total ? `<div class="total"><span>Total por mês${App.desconto(i) ? " (em dia)" : ""}</span><span>${esc(brl(total))}</span></div>` : ""}</div>` : ""}
             <hr>
-            <a class="btn btn-zap" target="_blank" rel="noopener" href="${esc(App.linkZap(cfg, msg))}">${App.icones.zap}Tenho interesse</a>
+            <a class="btn btn-zap" target="_blank" rel="noopener" href="${esc(App.linkZap(cfg, msg))}">${App.icones.zap}${fim ? "Quero um parecido" : "Tenho interesse"}</a>
             <a class="btn btn-linha" href="tel:+55${App.digitos(cfg.telefone)}">Ligar ${esc(cfg.telefone)}</a>
             <small>Agende uma visita sem compromisso · ${esc(cfg.creci)}</small>
           </aside>
@@ -127,11 +142,26 @@
     // Barra fixa com preço e botão de interesse (aparece só no celular)
     const barra = document.createElement("div");
     barra.className = "barra-acao";
-    barra.innerHTML = `<div class="valor"><small>${aluguel ? (App.desconto(i) ? "Aluguel em dia" : "Aluguel") : "Venda"} · ${esc(i.codigo)}</small><strong>${App.precoHTML(i).replace(/<[^>]+>/g, "")}</strong></div>
-      <a class="btn btn-zap" target="_blank" rel="noopener" href="${esc(App.linkZap(cfg, msg))}">${App.icones.zap}Tenho interesse</a>`;
+    barra.innerHTML = `<div class="valor"><small>${aluguel ? (App.desconto(i) ? "Aluguel em dia" : "Aluguel") : "Venda"} · ${esc(i.codigo)}</small><strong>${fim ? "Já " + esc(i.selo.toLowerCase()) : App.precoHTML(i).replace(/<[^>]+>/g, "")}</strong></div>
+      <a class="btn btn-zap" target="_blank" rel="noopener" href="${esc(App.linkZap(cfg, msg))}">${App.icones.zap}${fim ? "Quero um parecido" : "Tenho interesse"}</a>`;
     document.body.appendChild(barra);
     document.body.classList.add("com-barra");
     App.animar();
+
+    // Compartilhar: no celular abre as opções do aparelho; no computador, WhatsApp ou copiar o link
+    const bc = document.getElementById("compartilhar"), opcoes = document.getElementById("opcoes-envio"), cl = document.getElementById("copiar-link");
+    bc.onclick = async () => {
+      if (navigator.share && App.celular()) {
+        try { await navigator.share({ title: i.titulo, text: convite, url }); return; }
+        catch (e) { if (e.name === "AbortError") return; }
+      }
+      opcoes.hidden = !opcoes.hidden; bc.setAttribute("aria-expanded", !opcoes.hidden);
+    };
+    cl.onclick = async () => {
+      try { await navigator.clipboard.writeText(url); cl.textContent = "Link copiado"; }
+      catch (e) { prompt("Copie o link do imóvel:", url); }
+      setTimeout(() => { cl.textContent = "Copiar link"; }, 2500);
+    };
 
     // Visualizador de fotos em tela cheia
     if (fotos.length) {

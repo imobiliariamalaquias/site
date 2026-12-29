@@ -5,10 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Imobiliária Malaquias | Imóveis para comprar e alugar em Curitiba e região</title>
 <meta name="description" content="Imobiliária Malaquias: desde 1993 no mercado imobiliário. Casas, apartamentos, sobrados, terrenos e imóveis comerciais para comprar e alugar em Curitiba, região metropolitana e Paraná.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Imobiliária Malaquias | Imóveis em Curitiba e região">
+<meta property="og:description" content="Casas, apartamentos, sobrados e terrenos para comprar e alugar. Desde 1993 no mercado.">
+<meta property="og:url" content="https://www.imobiliariamalaquias.com.br/">
+<meta property="og:image" content="https://www.imobiliariamalaquias.com.br/miniaturas/curitiba/cidade-por-do-sol.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/estilo.css?v=2">
+<link rel="stylesheet" href="assets/estilo.css?v=3">
 </head>
 <body data-pagina="inicio">
 <header class="topo" id="topo"></header>
@@ -146,13 +152,14 @@
         <a class="btn btn-zap" id="chamada-zap" href="contato.html" target="_blank" rel="noopener"></a>
         <a class="btn btn-linha" id="chamada-fone" href="contato.html"></a>
       </div>
+      <p style="margin:30px auto 0">Não achou o que procura? <a href="avise.html">Avisamos você quando aparecer</a>.</p>
     </div>
   </section>
 </main>
 
 <footer class="rodape" id="rodape"></footer>
 
-<script src="assets/app.js?v=2"></script>
+<script src="assets/app.js?v=3"></script>
 <script>
 (async () => {
   const { esc, img } = App;
@@ -167,7 +174,7 @@
     const cf = document.getElementById("chamada-fone");
     cf.href = "tel:+55" + App.digitos(cfg.telefone); cf.textContent = "Ligar " + (cfg.telefone || "");
 
-    const lista = await App.imoveis();
+    const lista = (await App.imoveis()).filter((i) => !App.encerrado(i));
     document.getElementById("n-cidades").textContent = new Set(lista.map((i) => App.cidadeCurta(i.cidade)).filter(Boolean)).size;
 
     // Opções da busca
@@ -245,7 +252,7 @@
       const im = slides[atual].imovel;
       if (im) {
         legenda.hidden = false;
-        legenda.href = "imovel.html?cod=" + encodeURIComponent(im.codigo);
+        legenda.href = App.link(im);
         legenda.innerHTML = `<div><small>Em destaque</small><strong>${esc(im.titulo)}</strong><span>${App.precoHTML(im).replace(/<[^>]+>/g, "")}</span></div><span class="seta">→</span>`;
       } else legenda.hidden = true;
       clearTimeout(timer);

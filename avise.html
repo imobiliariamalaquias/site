@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avise-me quando aparecer | Imobiliária Malaquias</title>
+<meta name="description" content="Conte qual imóvel você procura em Curitiba e região. A Imobiliária Malaquias avisa pelo WhatsApp quando aparecer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css?v=3">
+</head>
+<body data-pagina="avise">
+<header class="topo" id="topo"></header>
+
+<main>
+  <section class="pagina-cab">
+    <div class="container">
+      <span class="olho claro">Procura sob medida</span>
+      <h1>Avisamos você quando o imóvel aparecer</h1>
+      <p>Conte o que você procura. Nossa equipe guarda o seu pedido e chama no WhatsApp quando surgir uma opção.</p>
+    </div>
+  </section>
+
+  <section class="secao areia">
+    <div class="container" style="max-width:760px">
+      <form class="form-anuncie form-contato" id="form">
+        <h2>O que você procura?</h2>
+        <div class="campo">
+          <label>Você quer</label>
+          <div class="escolha">
+            <label><input type="radio" name="finalidade" value="alugar" checked><span>Alugar</span></label>
+            <label><input type="radio" name="finalidade" value="comprar"><span>Comprar</span></label>
+          </div>
+        </div>
+        <div class="duas">
+          <div class="campo"><label for="v-tipo">Tipo de imóvel</label><select id="v-tipo" name="tipo"><option value="">Qualquer tipo</option><option>Casa</option><option>Sobrado</option><option>Apartamento</option><option>Kitnet</option><option>Terreno</option><option>Chácara</option><option>Área</option><option>Barracão/Galpão</option><option>Sala comercial</option><option>Loja</option></select></div>
+          <div class="campo"><label for="v-local">Bairro ou cidade</label><input id="v-local" name="local" list="v-locais" placeholder="Ex.: Bairro Alto"><datalist id="v-locais"></datalist></div>
+        </div>
+        <div class="duas">
+          <div class="campo"><label for="v-max">Valor até (R$)</label><input id="v-max" name="max" inputmode="numeric" placeholder="Ex.: 2.500"></div>
+          <div class="campo"><label for="v-quartos">Quartos</label><select id="v-quartos" name="quartos"><option value="">Qualquer</option><option value="1">1 ou mais</option><option value="2">2 ou mais</option><option value="3">3 ou mais</option><option value="4">4 ou mais</option></select></div>
+        </div>
+        <div class="campo"><label for="v-nome">Seu nome</label><input id="v-nome" name="nome" required autocomplete="name"></div>
+        <div class="campo"><label for="v-obs">Mais algum detalhe? (opcional)</label><textarea id="v-obs" name="obs" rows="3" placeholder="Ex.: preciso de quintal, tenho um cachorro, mudança em março..."></textarea></div>
+        <button class="btn btn-zap" type="submit" id="enviar"></button>
+        <p class="aviso-form">O pedido abre pronto no seu WhatsApp; é só enviar. Usamos seus dados apenas para avisar sobre imóveis.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape" id="rodape"></footer>
+
+<script src="assets/app.js?v=3"></script>
+<script>
+(async () => {
+  document.getElementById("enviar").innerHTML = App.icones.zap + "Enviar pelo WhatsApp";
+  try {
+    const cfg = await App.montarTopoERodape();
+    const form = document.getElementById("form"), q = new URLSearchParams(location.search);
+    if (q.get("finalidade") === "venda") form.finalidade.value = "comprar";
+    for (const k of ["tipo", "local", "max", "quartos"]) if (q.get(k)) form[k].value = q.get(k);
+    const lista = await App.imoveis();
+    document.getElementById("v-locais").innerHTML = [...new Set(lista.flatMap((i) => [i.bairro, App.cidadeCurta(i.cidade)]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR")).map((x) => `<option value="${App.esc(x)}">`).join("");
+    form.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const f = Object.fromEntries(new FormData(form));
+      const max = /^\d+$/.test(f.max.trim()) ? App.brl(f.max) : f.max.trim();
+      const texto = ["Olá! Quero ser avisado quando aparecer um imóvel.", "", `Nome: ${f.nome}`, `Quero: ${f.finalidade}`, `Tipo: ${f.tipo || "qualquer"}`, f.local ? `Local: ${f.local}` : null, max ? `Valor até: ${max}` : null, f.quartos ? `Quartos: ${f.quartos} ou mais` : null, f.obs ? `Detalhes: ${f.obs}` : null].filter((x) => x !== null).join("\n");
+      window.open(App.linkZap(cfg, texto), "_blank", "noopener");
+    });
+  } catch (e) { console.error(e); }
+})();
+</script>
+</body>
+</html>

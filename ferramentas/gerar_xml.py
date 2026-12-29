@@ -55,7 +55,7 @@ saida = []
 for arq in sorted(glob.glob("imoveis/*.json")):
     try:
         d = json.load(open(arq, encoding="utf-8"))
-        if d.get("mostrar") is False:
+        if d.get("mostrar") is False or d.get("selo") in ("Alugado", "Vendido"):
             continue
         xml, falta = imovel(d)
     except Exception as e:

@@ -14,7 +14,7 @@
   const GARANTIAS = ["Caução", "Fiador", "Seguro fiança", "Título de capitalização", "Sem garantia"];
   const COMODIDADES = ["Churrasqueira", "Piscina", "Salão de festas", "Academia", "Playground", "Elevador", "Portaria 24h", "Interfone", "Portão eletrônico", "Sacada", "Ático", "Quintal", "Edícula", "Área de serviço", "Armários embutidos", "Ar-condicionado", "Aquecimento a gás", "Lareira", "Escritório", "Despensa", "Vaga coberta", "Câmeras de segurança"];
   const DOCS = ["Escriturado e averbado", "Escritura com área não averbada", "Contrato de compra e venda", "Em inventário", "Consultar"];
-  const PADRAO = { codigo: "", mostrar: true, destaque: false, finalidade: "", tipo: "", titulo: "", bairro: "", cidade: "Curitiba/PR", preco: 0, preco_desconto: 0, condominio: 0, iptu: 0, seguro_incendio: 0, outras_taxas: 0, outras_taxas_desc: "", incluso: [], garantias: [], mobilia: "Sem mobília", pets: "Consultar", disponivel: "", financiamento: false, fgts: false, permuta: false, documentacao: "", quartos: 0, suites: 0, banheiros: 0, vagas: 0, area_util: 0, area_terreno: 0, andar: 0, endereco: "", numero: "", mostrar_numero: false, comodidades: [], descricao: "", video: "", fotos: [] };
+  const PADRAO = { codigo: "", selo: "", mostrar: true, destaque: false, finalidade: "", tipo: "", titulo: "", bairro: "", cidade: "Curitiba/PR", preco: 0, preco_desconto: 0, condominio: 0, iptu: 0, seguro_incendio: 0, outras_taxas: 0, outras_taxas_desc: "", incluso: [], garantias: [], mobilia: "Sem mobília", pets: "Consultar", disponivel: "", financiamento: false, fgts: false, permuta: false, documentacao: "", quartos: 0, suites: 0, banheiros: 0, vagas: 0, area_util: 0, area_terreno: 0, andar: 0, endereco: "", numero: "", mostrar_numero: false, comodidades: [], descricao: "", video: "", fotos: [] };
 
   const $ = (s, r = document) => r.querySelector(s);
   const app = $("#app");
@@ -277,7 +277,7 @@
       const f = faltando(d), h = "#/imovel/" + encodeURIComponent(d.codigo);
       return `<article class="item ${d.mostrar === false ? "fora" : ""}" data-item="${esc(d.codigo)}">
         <a class="foto" href="${h}" tabindex="-1" aria-hidden="true">${(d.fotos || [])[0] ? imagem(d.fotos[0]) : "Sem foto"}</a>
-        <a class="info" href="${h}"><span class="meta">${esc(d.codigo)} · ${esc(d.finalidade)} · ${esc(d.tipo)}</span><b>${esc(d.titulo)}</b>
+        <a class="info" href="${h}"><span class="meta">${esc(d.codigo)} · ${esc(d.finalidade)} · ${esc(d.tipo)}${d.selo ? ` · <strong>${esc(d.selo)}</strong>` : ""}</span><b>${esc(d.titulo)}</b>
           <span class="meta">${esc([d.bairro, d.cidade].filter(Boolean).join(", "))}</span><br><span class="valor">${esc(precoTexto(d))}</span>
           ${f.length ? `<br><span class="falta">Falta: ${f.join(", ")}</span>` : ""}</a>
         <div class="acoes">
@@ -333,7 +333,7 @@
   // Mesmo imóvel para venda e locação: abre uma ficha nova já preenchida, só faltando o valor.
   function duplicar(reg) {
     const aluga = reg.d.finalidade !== "Aluguel";
-    const d = { ...copia(PADRAO), ...copia(reg.d), finalidade: aluga ? "Aluguel" : "Venda", codigo: reg.d.codigo + (aluga ? "L" : "V"), destaque: false, mostrar: true, preco: 0, preco_desconto: 0, iptu: 0 };
+    const d = { ...copia(PADRAO), ...copia(reg.d), finalidade: aluga ? "Aluguel" : "Venda", codigo: reg.d.codigo + (aluga ? "L" : "V"), selo: "", destaque: false, mostrar: true, preco: 0, preco_desconto: 0, iptu: 0 };
     aberto = { tipo: "imovel", reg: null, d, fotos: (d.fotos || []).map((p) => ({ path: p })), erros: {}, original: "" };
     telaImovel(); scrollTo(0, 0);
     avisar(`Cópia de ${reg.d.codigo} para ${aluga ? "locação" : "venda"}. Preencha o valor, confira a descrição e salve.`);
@@ -358,6 +358,7 @@
           ${erros.finalidade ? `<p class="msg">${erros.finalidade}</p>` : ""}</div>
         ${sel("tipo", "Tipo", TIPOS, { vazio: "Escolha", refaz: true })}
         ${txt("codigo", "Código", { ex: "MGS-002" })}
+        ${al || ve ? sel("selo", "Selo no anúncio", ["Novo", "Baixou o preço", al ? "Alugado" : "Vendido"], { vazio: "Sem selo", ajuda: `“Novo” e “Baixou o preço” somem em 30 dias. “${al ? "Alugado" : "Vendido"}” vai para o fim da lista, sem o valor, e sai do Chaves na Mão.` }) : ""}
         <div class="inteiro">${liga("mostrar", "Mostrar no site")}${liga("destaque", "Destaque na página inicial")}</div>
       </div></section>
 
@@ -479,6 +480,7 @@
       if (a.tipo === "imovel") {
         const cod = a.d.codigo, novas = await enviarFotos(a.fotos, cod.toLowerCase(), diz), fotos = caminhos(a.fotos);
         diz("Salvando…");
+        if ((a.d.selo || "") !== ((a.reg && a.reg.d.selo) || "")) a.d.selo_desde = a.d.selo ? new Date().toISOString().slice(0, 10) : "";
         const antes = a.reg ? a.reg.d : null, d = antes ? copia(antes) : {};
         // Mantém a ficha enxuta: campo que não existia e continua no valor padrão não é criado.
         for (const [k, v] of Object.entries({ ...a.d, fotos })) if (!antes || k in antes || JSON.stringify(v) !== JSON.stringify(PADRAO[k])) d[k] = v;

@@ -84,6 +84,16 @@ const App = (() => {
   const desconto = (i) => ehAluguel(i) && n(i.preco_desconto) > 0 && (!n(i.preco) || n(i.preco_desconto) < n(i.preco)) ? n(i.preco_desconto) : 0;
   const valorBase = (i) => desconto(i) || n(i.preco);
 
+  // Selo escolhido no painel. "Novo" e "Baixou o preço" somem sozinhos depois de 30 dias.
+  const encerrado = (i) => /^(alugado|vendido)$/.test(slug(i.selo));
+  const selo = (i) => {
+    if (!i.selo || encerrado(i)) return i.selo || "";
+    const d = Date.parse(i.selo_desde);
+    return d && Date.now() - d > 30 * 864e5 ? "" : i.selo;
+  };
+  // Página própria do imóvel (criada pela automação), que mostra foto e valor no WhatsApp
+  const link = (i) => `imovel/${encodeURIComponent(String(i.codigo).toLowerCase())}.html`;
+
   function precoHTML(i) {
     const p = brl(valorBase(i));
     if (!p) return "Consulte";
@@ -119,17 +129,18 @@ const App = (() => {
 
   function cartao(i) {
     const c = capa(i);
-    return `<a class="cartao surge" href="imovel.html?cod=${encodeURIComponent(i.codigo)}">
+    return `<a class="cartao surge ${encerrado(i) ? "encerrado" : ""}" href="${link(i)}">
       <div class="cartao-foto">
         ${c ? foto(c, i.titulo, 'loading="lazy" decoding="async"') : semFoto(i.tipo)}
         <span class="etiqueta ${ehAluguel(i) ? "aluguel" : ""}">${ehAluguel(i) ? "Aluguel" : "Venda"}</span>
+        ${selo(i) ? `<span class="selo-imovel">${esc(selo(i))}</span>` : ""}
         <span class="cod">${esc(i.codigo)}</span>
       </div>
       <div class="cartao-corpo">
         <div class="cartao-local">${esc(i.tipo)} · ${esc(local(i))}</div>
         <h3>${esc(i.titulo)}</h3>
         ${specsHTML(i)}
-        <div class="preco">${precoHTML(i)}${precoObs(i) ? `<span class="preco-obs">${esc(precoObs(i))}</span>` : ""}</div>
+        <div class="preco">${encerrado(i) ? esc(i.selo) : precoHTML(i)}${!encerrado(i) && precoObs(i) ? `<span class="preco-obs">${esc(precoObs(i))}</span>` : ""}</div>
       </div>
     </a>`;
   }
@@ -207,6 +218,7 @@ const App = (() => {
           <ul>
             <li><a href="imoveis.html?finalidade=venda">Imóveis à venda</a></li>
             <li><a href="imoveis.html?finalidade=aluguel">Imóveis para alugar</a></li>
+            <li><a href="avise.html">Avise-me quando aparecer</a></li>
             <li><a href="anuncie.html">Anuncie seu imóvel</a></li>
             <li><a href="empresa.html">A Imobiliária</a></li>
             <li><a href="contato.html">Contato</a></li>
@@ -266,5 +278,5 @@ const App = (() => {
     comerciais: { nome: "Comerciais", tipos: ["Barracão/Galpão", "Sala comercial", "Loja"] },
   };
 
-  return { GRUPOS, mini, foto, semMini, celular, esc, n, numero, brl, digitos, slug, img, icones, semFoto, ehTerra, config, imoveis, linkZap, local, cidadeCurta, ehAluguel, capa, desconto, valorBase, precoHTML, precoObs, custos, specsHTML, cartao, animar, montarTopoERodape };
+  return { GRUPOS, mini, foto, semMini, celular, esc, n, numero, brl, digitos, slug, img, icones, semFoto, ehTerra, config, imoveis, linkZap, local, cidadeCurta, ehAluguel, encerrado, selo, link, capa, desconto, valorBase, precoHTML, precoObs, custos, specsHTML, cartao, animar, montarTopoERodape };
 })();
