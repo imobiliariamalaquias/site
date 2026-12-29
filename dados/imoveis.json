@@ -190,7 +190,7 @@
     "destaque": true,
     "finalidade": "Venda",
     "tipo": "Sobrado",
-    "titulo": "Sobrado com suíte, escritório e terraço com vista",
+    "titulo": "Sobrado com 3 quartos – Bairro Alto",
     "bairro": "Bairro Alto",
     "cidade": "Curitiba/PR",
     "preco": 1200000,
@@ -234,6 +234,19 @@
       "/uploads/mrs-005/28.jpg",
       "/uploads/mrs-005/29.jpg",
       "/uploads/mrs-005/30.jpg"
+    ],
+    "mobilia": "Semimobiliado",
+    "endereco": "Rua Pedro Eloy de Souza",
+    "numero": "522",
+    "mostrar_numero": true,
+    "comodidades": [
+      "Churrasqueira",
+      "Portão eletrônico",
+      "Sacada",
+      "Quintal",
+      "Área de serviço",
+      "Escritório",
+      "Armários embutidos"
     ]
   },
   {
