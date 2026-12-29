@@ -1,5 +1,5 @@
 {
-  "codigo": "MTS-1614L",
+  "codigo": "MA-1614",
   "mostrar": true,
   "destaque": false,
   "finalidade": "Aluguel",
@@ -19,9 +19,9 @@
   "area_terreno": 0,
   "descricao": "Sobrado de esquina para locação no Bairro Alto, em Curitiba, com 130,00 m² de área construída.\n\nO imóvel tem 3 quartos, sala de estar, sala de jantar, cozinha, banheiro social, lavabo, área de serviço, depósito e sacada, além de 3 vagas de garagem.\n\nFica em região residencial tranquila, com fácil acesso a comércios, escolas, serviços e às principais vias do bairro.\n\nEntre em contato com a Imobiliária Malaquias para mais informações e agende uma visita.",
   "fotos": [
+    "/uploads/mts-1614/03.jpg",
     "/uploads/mts-1614/01.jpg",
     "/uploads/mts-1614/02.jpg",
-    "/uploads/mts-1614/03.jpg",
     "/uploads/mts-1614/04.jpg",
     "/uploads/mts-1614/05.jpg",
     "/uploads/mts-1614/06.jpg",
