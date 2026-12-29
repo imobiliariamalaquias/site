@@ -70,10 +70,8 @@ p{margin:0 0 1em}
 .slides,.slide{position:absolute;inset:0}
 .slide{opacity:0;transition:opacity 1.4s ease}
 .slide.ativo{opacity:1}
-.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
-.slide.ativo img{animation:aproxima 9s ease-out forwards}
-@keyframes aproxima{from{transform:scale(1.02)}to{transform:scale(1.1)}}
-.heroi::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,27,46,.86) 0%,rgba(13,27,46,.55) 45%,rgba(13,27,46,.15) 100%),linear-gradient(0deg,rgba(13,27,46,.55),transparent 40%);pointer-events:none}
+.slide img{width:100%;height:100%;object-fit:cover}
+.heroi::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,27,46,.82) 0%,rgba(13,27,46,.45) 42%,rgba(13,27,46,0) 80%),linear-gradient(0deg,rgba(13,27,46,.4),transparent 35%);pointer-events:none}
 .heroi-sem-foto{position:absolute;inset:0;background:radial-gradient(1000px 500px at 80% 20%,rgba(28,65,118,.9),transparent 60%),var(--noite)}
 .heroi-conteudo{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding-bottom:110px}
 .heroi h1{font-size:clamp(34px,4vw,54px);max-width:17ch;color:#fff;margin-bottom:22px}
@@ -358,6 +356,7 @@ p{margin:0 0 1em}
   .icone-zap{display:none}
   .heroi{height:auto;min-height:0}
   .heroi-conteudo{padding:110px 0 150px}
+  .heroi::after{background:linear-gradient(90deg,rgba(13,27,46,.78),rgba(13,27,46,.38)),linear-gradient(0deg,rgba(13,27,46,.4),transparent 40%)}
   .pontos{bottom:118px}
   .busca{margin-top:-80px}
   .busca form{grid-template-columns:1fr}

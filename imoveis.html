@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/estilo.css">
+<link rel="stylesheet" href="assets/estilo.css?v=2">
 </head>
 <body data-pagina="imoveis">
 <header class="topo" id="topo"></header>
@@ -79,7 +79,7 @@
 
 <footer class="rodape" id="rodape"></footer>
 
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=2"></script>
 <script>
 (async () => {
   const form = document.getElementById("filtros");
@@ -125,14 +125,14 @@
         (!grupo || grupo.tipos.includes(i.tipo)) &&
         (!f.tipo || i.tipo === f.tipo) &&
         (!f.local || i.bairro === f.local || App.cidadeCurta(i.cidade) === f.local || i.cidade === f.local) &&
-        (!f.max || !App.n(i.preco) || App.n(i.preco) <= App.n(f.max)) &&
+        (!f.max || !App.valorBase(i) || App.valorBase(i) <= App.n(f.max)) &&
         (!f.quartos || App.n(i.quartos) >= App.n(f.quartos)) &&
         (!cod || App.slug(i.codigo).includes(cod))
       );
-      const preco = (i) => App.n(i.preco) || Infinity;
+      const preco = (i) => App.valorBase(i) || Infinity;
       const area = (i) => App.n(i.area_util) || App.n(i.area_terreno);
       if (ordem.value === "menor") r.sort((a, b) => preco(a) - preco(b));
-      else if (ordem.value === "maior") r.sort((a, b) => App.n(b.preco) - App.n(a.preco));
+      else if (ordem.value === "maior") r.sort((a, b) => App.valorBase(b) - App.valorBase(a));
       else if (ordem.value === "area") r.sort((a, b) => area(b) - area(a));
       else r.sort((a, b) => ((b.destaque ? 2 : 0) + (App.capa(b) ? 1 : 0)) - ((a.destaque ? 2 : 0) + (App.capa(a) ? 1 : 0)));
 

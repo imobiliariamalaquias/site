@@ -129,3 +129,6 @@ dialog .bts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-
   .salvar .bts,.salvar .bts .forte{flex:1}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Imóvel em que você estava mexendo */
+.item.recente{border-color:var(--noite,#0d1b2e);box-shadow:0 0 0 1px var(--noite,#0d1b2e)}

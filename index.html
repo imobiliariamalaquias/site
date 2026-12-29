@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/estilo.css">
+<link rel="stylesheet" href="assets/estilo.css?v=2">
 </head>
 <body data-pagina="inicio">
 <header class="topo" id="topo"></header>
@@ -152,7 +152,7 @@
 
 <footer class="rodape" id="rodape"></footer>
 
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=2"></script>
 <script>
 (async () => {
   const { esc, img } = App;
@@ -230,13 +230,16 @@
     const caixa = document.getElementById("slides");
     const pontos = document.getElementById("pontos");
     const legenda = document.getElementById("legenda");
-    const pequeno = App.celular();
-    caixa.innerHTML = slides.map((s, k) => `<div class="slide">${App.foto(s.foto, "", k ? 'loading="lazy" decoding="async"' : 'fetchpriority="high"', pequeno)}</div>`).join("");
+    caixa.innerHTML = slides.map(() => '<div class="slide"></div>').join("");
+    // Fotos em tamanho cheio (também no celular); cada uma só é baixada pouco antes de aparecer.
+    const carregar = (k) => { const e = els[k % slides.length]; if (!e.firstChild) e.innerHTML = App.foto(slides[k % slides.length].foto, "", 'decoding="async" fetchpriority="high"', false); };
     pontos.innerHTML = slides.length > 1 ? slides.map((_, k) => `<button type="button" aria-label="Foto ${k + 1}"></button>`).join("") : "";
     const els = caixa.querySelectorAll(".slide"), bts = pontos.querySelectorAll("button");
     let atual = -1, timer;
     function mostrar(k) {
       atual = (k + slides.length) % slides.length;
+      carregar(atual);
+      if (slides.length > 1) setTimeout(() => carregar(atual + 1), 2500);
       els.forEach((e, j) => e.classList.toggle("ativo", j === atual));
       bts.forEach((b, j) => { b.classList.remove("ativo"); if (j === atual) { void b.offsetWidth; b.classList.add("ativo"); } });
       const im = slides[atual].imovel;

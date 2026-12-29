@@ -63,28 +63,45 @@
   }
 
   // Grava um arquivo de texto (ou apaga, se texto for null) sem passar por cima de mudança feita em outro lugar.
+  // Sem fotos novas é um pedido só ao GitHub; com fotos, elas entram na mesma gravação da ficha.
   let fila = Promise.resolve();
   function gravar(...a) { const p = fila.then(() => gravarJa(...a)); fila = p.catch(() => {}); return p; }
-  async function gravarJa(caminho, texto, mensagem, shaDe) {
+  const pausa = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  const MUDOU = "Esta ficha foi alterada em outro aparelho enquanto estava aberta aqui. Recarregue a página e refaça a mudança.";
+  async function shaAtual(caminho, ref) {
+    try { return (await gh(`${R}/contents/${encodeURI(caminho)}?ref=${ref}`)).sha; } catch (e) { if (e.status === 404) return null; throw e; }
+  }
+  const textoBase64 = (t) => { let s = ""; for (const b of new TextEncoder().encode(t)) s += String.fromCharCode(b); return btoa(s); };
+  async function gravarJa(caminho, texto, mensagem, shaDe, novas = []) {
     for (let t = 0; ; t++) {
-      const base = (await gh(`${R}/git/ref/heads/${RAMO}`)).object.sha;
-      let atual = null;
-      try { atual = (await gh(`${R}/contents/${encodeURI(caminho)}?ref=${base}`)).sha; } catch (e) { if (e.status !== 404) throw e; }
-      if (atual !== shaDe()) throw new Falha("Esta ficha foi alterada em outro aparelho enquanto estava aberta aqui. Recarregue a página e refaça a mudança.", 409);
-      const pai = await gh(`${R}/git/commits/${base}`);
-      const item = { path: caminho, mode: "100644", type: "blob" };
-      if (texto === null) item.sha = null; else item.content = texto;
-      const arvore = await gh(`${R}/git/trees`, "POST", { base_tree: pai.tree.sha, tree: [item] });
-      const novo = await gh(`${R}/git/commits`, "POST", { message: mensagem, tree: arvore.sha, parents: [base] });
       try {
-        await gh(`${R}/git/refs/heads/${RAMO}`, "PATCH", { sha: novo.sha });
-        return texto === null ? null : shaDoTexto(texto);
+        if (novas.length) return await gravarComFotos(caminho, texto, mensagem, shaDe, novas);
+        const corpo = { message: mensagem, branch: RAMO }, sha = shaDe();
+        if (sha) corpo.sha = sha;
+        if (texto !== null) corpo.content = textoBase64(texto);
+        const r = await gh(`${R}/contents/${encodeURI(caminho)}`, texto === null ? "DELETE" : "PUT", corpo);
+        return texto === null ? null : r.content.sha;
       } catch (e) {
-        // A automação do site gravou no meio: tenta de novo em cima da versão nova.
-        if (![409, 422].includes(e.status) || t >= 3) throw e;
-        await new Promise((ok) => setTimeout(ok, 700 * (t + 1)));
+        if (![409, 422].includes(e.status) || e.definitivo) throw e;
+        // Ou a automação do site gravou no meio (tenta de novo), ou a ficha mudou em outro aparelho (avisa).
+        const atual = await shaAtual(caminho, RAMO);
+        if (atual === (texto === null ? null : await shaDoTexto(texto))) return atual; // já tinha sido gravado
+        if (atual !== shaDe()) throw new Falha(MUDOU, 409);
+        if (t >= 4) throw e;
+        await pausa(500 * (t + 1));
       }
     }
+  }
+  async function gravarComFotos(caminho, texto, mensagem, shaDe, novas) {
+    const base = (await gh(`${R}/git/ref/heads/${RAMO}`)).object.sha;
+    const [atual, pai] = await Promise.all([shaAtual(caminho, base), gh(`${R}/git/commits/${base}`)]);
+    if (atual !== shaDe()) { const f = new Falha(MUDOU, 409); f.definitivo = true; throw f; }
+    const tree = novas.map((f) => ({ path: f.destino, mode: "100644", type: "blob", sha: f.enviada }));
+    tree.push({ path: caminho, mode: "100644", type: "blob", content: texto });
+    const arv = await gh(`${R}/git/trees`, "POST", { base_tree: pai.tree.sha, tree });
+    const c = await gh(`${R}/git/commits`, "POST", { message: mensagem, tree: arv.sha, parents: [base] });
+    await gh(`${R}/git/refs/heads/${RAMO}`, "PATCH", { sha: c.sha });
+    return shaDoTexto(texto);
   }
 
   /* ---------- Dados ---------- */
@@ -106,8 +123,8 @@
   }
   const ordenar = () => imoveis.sort((a, b) => String(a.d.codigo).localeCompare(String(b.d.codigo), "pt-BR", { numeric: true }));
   const texto = (d) => JSON.stringify(d, null, 2) + "\n";
-  async function salvarRegistro(reg, d, msg) {
-    reg.sha = await gravar(reg.arq, texto(d), msg, () => reg.sha);
+  async function salvarRegistro(reg, d, msg, novas) {
+    reg.sha = await gravar(reg.arq, texto(d), msg, () => reg.sha, novas);
     reg.d = d;
   }
 
@@ -148,47 +165,44 @@
   }, true);
 
   // Diminui a foto antes de enviar (celular manda fotos de 5 MB ou mais)
-  async function preparar(arquivo) {
+  async function preparar(arquivo, lado = 1920, qualidade = .85) {
     if (!/^image\//.test(arquivo.type) && !/\.(jpe?g|png|webp|heic|heif)$/i.test(arquivo.name)) throw new Falha(`"${arquivo.name}" não é uma foto.`);
     const u = URL.createObjectURL(arquivo), im = new Image();
     try {
       im.src = u;
       try { await im.decode(); } catch (e) { throw new Falha(`Não consegui abrir "${arquivo.name}". Envie em JPG ou PNG.`); }
-      const k = Math.min(1, 1920 / Math.max(im.naturalWidth, im.naturalHeight));
+      const k = Math.min(1, lado / Math.max(im.naturalWidth, im.naturalHeight));
       const c = document.createElement("canvas");
       c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
-      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
-      const blob = await new Promise((ok) => c.toBlob(ok, "image/jpeg", .85));
+      const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+      const blob = await new Promise((ok) => c.toBlob(ok, "image/jpeg", qualidade));
       if (!blob) throw new Falha(`Não consegui preparar "${arquivo.name}".`);
       return blob;
     } finally { URL.revokeObjectURL(u); }
   }
   const base64 = (b) => new Promise((ok, no) => { const l = new FileReader(); l.onload = () => ok(l.result.split(",")[1]); l.onerror = no; l.readAsDataURL(b); });
 
-  // Envia as fotos novas; se cair no meio, as já enviadas não são mandadas de novo.
+  // As fotos começam a subir assim que são escolhidas (3 por vez), para o "Salvar" ser rápido.
+  // Só aparecem no site depois de salvar; se uma falhar, é mandada de novo na hora de salvar.
+  let livres = 3; const espera = [];
+  function subirFoto(f) {
+    if (f.enviada) return Promise.resolve();
+    if (!f.indo) f.indo = (async () => {
+      if (livres > 0) { livres--; await null; } else await new Promise((ok) => espera.push(ok));
+      try { f.enviada = (await gh(`${R}/git/blobs`, "POST", { content: await base64(f.blob), encoding: "base64" })).sha; }
+      finally { f.indo = null; const p = espera.shift(); if (p) p(); else livres++; }
+    })();
+    return f.indo;
+  }
   async function enviarFotos(lista, pasta, progresso) {
     const novas = lista.filter((f) => f.blob);
-    for (let k = 0; k < novas.length; k++) {
-      const f = novas[k]; progresso(`Enviando foto ${k + 1} de ${novas.length}…`);
-      if (f.enviada) continue;
-      f.enviada = (await gh(`${R}/git/blobs`, "POST", { content: await base64(f.blob), encoding: "base64" })).sha;
-      f.destino = `uploads/${pasta}/${Date.now().toString(36)}-${String(k + 1).padStart(2, "0")}.jpg`;
-    }
-    if (novas.length) await fila.then(() => gravarFotos(novas));
-    return lista.map((f) => f.path || "/" + f.destino);
+    const diz = () => { const k = novas.filter((f) => f.enviada).length; if (k < novas.length) progresso(`Enviando fotos: ${k} de ${novas.length}…`); };
+    diz();
+    await Promise.all(novas.map((f) => subirFoto(f).catch(() => subirFoto(f)).then(diz)));
+    novas.forEach((f, k) => { f.destino = `uploads/${pasta}/${Date.now().toString(36)}-${String(k + 1).padStart(2, "0")}.jpg`; });
+    return novas;
   }
-  async function gravarFotos(novas) {
-    const tree = novas.map((f) => ({ path: f.destino, mode: "100644", type: "blob", sha: f.enviada }));
-    for (let t = 0; ; t++) {
-      const base = (await gh(`${R}/git/ref/heads/${RAMO}`)).object.sha;
-      const pai = await gh(`${R}/git/commits/${base}`);
-      const arv = await gh(`${R}/git/trees`, "POST", { base_tree: pai.tree.sha, tree });
-      const c = await gh(`${R}/git/commits`, "POST", { message: `Painel: ${novas.length} foto(s) nova(s)`, tree: arv.sha, parents: [base] });
-      try { await gh(`${R}/git/refs/heads/${RAMO}`, "PATCH", { sha: c.sha }); break; }
-      catch (e) { if (![409, 422].includes(e.status) || t >= 3) throw e; await new Promise((ok) => setTimeout(ok, 700 * (t + 1))); }
-    }
-    novas.forEach((f) => { f.path = "/" + f.destino; delete f.blob; });
-  }
+  const caminhos = (lista) => lista.map((f) => f.path || "/" + f.destino);
 
   /* ---------- Entrar ---------- */
   function telaEntrar(erro) {
@@ -222,7 +236,25 @@
   }
 
   /* ---------- Lista ---------- */
-  let filtro = "todos", busca = "";
+  // Guarda filtro, busca e altura da página para voltar exatamente de onde parou.
+  let volta = { filtro: "todos", busca: "", y: 0, cod: "" };
+  try { volta = { ...volta, ...JSON.parse(sessionStorage.getItem("malaquias-lista") || "{}") }; } catch (e) { /* começa do zero */ }
+  let filtro = volta.filtro, busca = volta.busca;
+  try { history.scrollRestoration = "manual"; } catch (e) { /* navegador antigo */ }
+  function marcarPosicao() {
+    if (!$("#lista")) return;
+    Object.assign(volta, { filtro, busca, y: scrollY });
+    try { sessionStorage.setItem("malaquias-lista", JSON.stringify(volta)); } catch (e) { /* idem */ }
+  }
+  addEventListener("pagehide", marcarPosicao);
+  function voltarPosicao() {
+    scrollTo(0, volta.y);
+    const it = volta.cod && $(`[data-item="${CSS.escape(volta.cod)}"]`);
+    if (!it) return;
+    const r = it.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) it.scrollIntoView({ block: "center" });
+    it.classList.add("recente");
+  }
   const FILTROS = { todos: ["Todos", () => true], aluguel: ["Aluguel", (d) => d.finalidade === "Aluguel"], venda: ["Venda", (d) => d.finalidade === "Venda"], fora: ["Fora do site", (d) => d.mostrar === false] };
   const faltando = (d) => [[!(d.fotos || []).length, "fotos"], [!d.preco && !(d.finalidade === "Aluguel" && d.preco_desconto), "valor"], [!d.bairro, "bairro"], [!d.descricao, "descrição"]].filter((x) => x[0]).map((x) => x[1]);
   function precoTexto(d) {
@@ -243,7 +275,7 @@
     const l = imoveis.filter(({ d }) => FILTROS[filtro][1](d) && q.every((p) => semAcento([d.codigo, d.titulo, d.bairro, d.cidade, d.endereco, d.numero, d.tipo].join(" ")).includes(p)));
     $("#lista").innerHTML = l.length ? l.map(({ d }) => {
       const f = faltando(d), h = "#/imovel/" + encodeURIComponent(d.codigo);
-      return `<article class="item ${d.mostrar === false ? "fora" : ""}">
+      return `<article class="item ${d.mostrar === false ? "fora" : ""}" data-item="${esc(d.codigo)}">
         <a class="foto" href="${h}" tabindex="-1" aria-hidden="true">${(d.fotos || [])[0] ? imagem(d.fotos[0]) : "Sem foto"}</a>
         <a class="info" href="${h}"><span class="meta">${esc(d.codigo)} · ${esc(d.finalidade)} · ${esc(d.tipo)}</span><b>${esc(d.titulo)}</b>
           <span class="meta">${esc([d.bairro, d.cidade].filter(Boolean).join(", "))}</span><br><span class="valor">${esc(precoTexto(d))}</span>
@@ -298,6 +330,14 @@
     aberto.original = instantaneo();
     telaImovel(); scrollTo(0, 0);
   }
+  // Mesmo imóvel para venda e locação: abre uma ficha nova já preenchida, só faltando o valor.
+  function duplicar(reg) {
+    const aluga = reg.d.finalidade !== "Aluguel";
+    const d = { ...copia(PADRAO), ...copia(reg.d), finalidade: aluga ? "Aluguel" : "Venda", codigo: reg.d.codigo + (aluga ? "L" : "V"), destaque: false, mostrar: true, preco: 0, preco_desconto: 0, iptu: 0 };
+    aberto = { tipo: "imovel", reg: null, d, fotos: (d.fotos || []).map((p) => ({ path: p })), erros: {}, original: "" };
+    telaImovel(); scrollTo(0, 0);
+    avisar(`Cópia de ${reg.d.codigo} para ${aluga ? "locação" : "venda"}. Preencha o valor, confira a descrição e salve.`);
+  }
   function blocoFotos(titulo, max, ajuda) {
     return `<section class="bloco"><div class="linha-entre"><h2>${titulo}</h2><span class="ajuda" id="conta-fotos"></span></div>
       <div class="solta" id="solta"><button type="button" class="btn" id="escolher">Escolher fotos</button><input type="file" id="arquivos" accept="image/*" multiple hidden>
@@ -310,6 +350,7 @@
     app.innerHTML = `<a class="voltar" href="#/">← Voltar para a lista</a>
       <div class="linha-entre"><h1>${reg ? "Editar " + esc(reg.d.codigo) : "Cadastrar imóvel"}</h1>
       ${reg && reg.d.mostrar !== false ? `<a href="imovel.html?cod=${encodeURIComponent(reg.d.codigo)}" target="_blank" rel="noopener">Ver no site</a>` : ""}</div>
+      ${reg ? `<a class="btn" href="#/duplicar/${encodeURIComponent(reg.d.codigo)}">Anunciar também para ${reg.d.finalidade === "Aluguel" ? "venda" : "locação"}</a>` : ""}
 
       <section class="bloco"><h2>O imóvel</h2><div class="grade">
         <div class="inteiro ${erros.finalidade ? "erro" : ""}" role="group" aria-label="Finalidade" id="c-finalidade" tabindex="-1"><div class="opcoes grandes">
@@ -374,7 +415,8 @@
     const dona = aberto, max = Number($("#fotos").dataset.max), ruins = [];
     for (const a of [...arqs]) {
       if (dona.fotos.length >= max) { ruins.push(`O limite é de ${max} fotos.`); break; }
-      try { const blob = await preparar(a); dona.fotos.push({ blob, id: ++seq, url: URL.createObjectURL(blob) }); }
+      try { const blob = await (dona.tipo === "dados" ? preparar(a, 2560, .92) : preparar(a)), f = { blob, id: ++seq, url: URL.createObjectURL(blob) };
+        dona.fotos.push(f); subirFoto(f).catch(() => { /* tenta de novo ao salvar */ }); }
       catch (e) { ruins.push(e.message); }
       if (aberto !== dona) return;
       pintarFotos(); estado();
@@ -435,20 +477,21 @@
     const diz = (m) => { const e = $("#estado"); if (e) e.textContent = m; $("#salvar").textContent = m.length < 34 ? m : "Salvando…"; };
     try {
       if (a.tipo === "imovel") {
-        const cod = a.d.codigo, fotos = await enviarFotos(a.fotos, cod.toLowerCase(), diz);
+        const cod = a.d.codigo, novas = await enviarFotos(a.fotos, cod.toLowerCase(), diz), fotos = caminhos(a.fotos);
         diz("Salvando…");
         const antes = a.reg ? a.reg.d : null, d = antes ? copia(antes) : {};
         // Mantém a ficha enxuta: campo que não existia e continua no valor padrão não é criado.
         for (const [k, v] of Object.entries({ ...a.d, fotos })) if (!antes || k in antes || JSON.stringify(v) !== JSON.stringify(PADRAO[k])) d[k] = v;
         const reg = a.reg || { arq: `imoveis/${cod.toLowerCase()}.json`, sha: null };
-        await salvarRegistro(reg, d, `Painel: ${a.reg ? "altera" : "cadastra"} ${cod}`);
+        await salvarRegistro(reg, d, `Painel: ${a.reg ? "altera" : "cadastra"} ${cod}`, novas);
+        volta.cod = cod;
         if (!a.reg) imoveis.push(reg);
         ordenar();
         avisar(d.mostrar === false ? `${cod} salvo. Ele está fora do site.` : `${cod} salvo. Aparece no site em 1 a 2 minutos.`);
       } else {
-        const fotos_topo = await enviarFotos(a.fotos, "topo", diz);
+        const novas = await enviarFotos(a.fotos, "topo", diz), fotos_topo = caminhos(a.fotos);
         diz("Salvando…");
-        await salvarRegistro(config, { ...a.d, fotos_topo }, "Painel: altera dados da imobiliária");
+        await salvarRegistro(config, { ...a.d, fotos_topo }, "Painel: altera dados da imobiliária", novas);
         avisar("Dados salvos. O site atualiza em 1 a 2 minutos.");
       }
       aberto = null; app.inert = false;
@@ -483,7 +526,7 @@
         ${txt("endereco", "Endereço", { inteiro: true })}${txt("horario", "Horário de atendimento", { inteiro: true })}${txt("instagram", "Link do Instagram")}${txt("facebook", "Link do Facebook")}
       </div></section>
       <section class="bloco"><h2>Textos</h2><div class="grade">${txt("nome", "Nome da imobiliária")}${txt("creci", "CRECI")}${txt("slogan", "Frase curta do rodapé", { inteiro: true })}${area("chamada", "Frase da página inicial", { baixo: true })}${area("sobre", "Texto da página A Imobiliária")}</div></section>
-      ${blocoFotos("Fotos do topo da página inicial", 6, "Use fotos na horizontal.")}
+      ${blocoFotos("Fotos do topo da página inicial", 6, "Use fotos na horizontal e grandes (2560 px de largura ou mais). Foto recebida pelo WhatsApp perde qualidade.")}
       ${barraSalvar()}`;
     ligarFotos(); pintarFotos(); estado(); scrollTo(0, 0);
   }
@@ -527,6 +570,7 @@
   function rota() {
     if (!chave) return telaEntrar();
     if (!carregado) return iniciar();
+    marcarPosicao();
     ultimo = location.hash || "#/";
     $("#nav").hidden = false;
     document.querySelectorAll("[data-aba]").forEach((a) => a.classList.toggle("ativo", (a.dataset.aba === "dados") === (ultimo === "#/dados")));
@@ -535,9 +579,14 @@
     if (ultimo.startsWith("#/imovel/")) {
       let cod = ""; try { cod = decodeURIComponent(ultimo.slice(9)); } catch (e) { /* endereço quebrado */ }
       const reg = imoveis.find((i) => i.d.codigo === cod);
-      if (reg) return abrirImovel(reg);
+      if (reg) { volta.cod = cod; return abrirImovel(reg); }
     }
-    aberto = null; telaLista(); scrollTo(0, 0);
+    if (ultimo.startsWith("#/duplicar/")) {
+      let cod = ""; try { cod = decodeURIComponent(ultimo.slice(11)); } catch (e) { /* endereço quebrado */ }
+      const reg = imoveis.find((i) => i.d.codigo === cod);
+      if (reg) return duplicar(reg);
+    }
+    aberto = null; telaLista(); voltarPosicao();
   }
   addEventListener("hashchange", async () => {
     if ((location.hash || "#/") === ultimo) return;
