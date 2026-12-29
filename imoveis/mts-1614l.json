@@ -1,7 +1,7 @@
 {
   "codigo": "MA-1614",
   "mostrar": true,
-  "destaque": false,
+  "destaque": true,
   "finalidade": "Aluguel",
   "tipo": "Sobrado",
   "titulo": "Sobrado de esquina com 3 quartos – Bairro Alto",
