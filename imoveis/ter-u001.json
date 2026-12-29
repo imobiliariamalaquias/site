@@ -1,7 +1,7 @@
 {
   "codigo": "TER-U001",
   "mostrar": true,
-  "destaque": false,
+  "destaque": true,
   "finalidade": "Venda",
   "tipo": "Terreno",
   "titulo": "Grande terreno na Av. Rio Grande do Sul",
