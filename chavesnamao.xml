@@ -1485,29 +1485,6 @@ Entre em contato e agende sua visita. Venha conhecer este sobrado pessoalmente!<
       </fotos_imovel>
     </imovel>
     <imovel>
-      <referencia>MTT-008</referencia>
-      <codigo_cliente>MTT-008</codigo_cliente>
-      <link_cliente>https://www.imobiliariamalaquias.com.br/imovel.html?cod=MTT-008</link_cliente>
-      <titulo>Terreno de 396 m² – Roça Grande</titulo>
-      <transacao>V</transacao>
-      <finalidade>RE</finalidade>
-      <destaque>0</destaque>
-      <tipo>Terreno / Lote</tipo>
-      <valor>350000</valor>
-      <area_total>396</area_total>
-      <estado>PR</estado>
-      <cidade>Colombo</cidade>
-      <bairro>Roça Grande</bairro>
-      <descritivo>Terreno medindo 396m², sendo 12,00m de frente por 33,00m de fundos. Localizado na Rod. da Uva nº 647.
-
-Medidas do terreno: 12,00 x 33,00 m</descritivo>
-      <fotos_imovel>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mtt-008/01.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mtt-008/02.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mtt-008/03.jpg</url></foto>
-      </fotos_imovel>
-    </imovel>
-    <imovel>
       <referencia>MTT-0147</referencia>
       <codigo_cliente>MTT-0147</codigo_cliente>
       <link_cliente>https://www.imobiliariamalaquias.com.br/imovel.html?cod=MTT-0147</link_cliente>
@@ -1726,43 +1703,13 @@ Medidas do terreno: 20x50 m</descritivo>
       </fotos_imovel>
     </imovel>
     <imovel>
-      <referencia>TER-004</referencia>
-      <codigo_cliente>TER-004</codigo_cliente>
-      <link_cliente>https://www.imobiliariamalaquias.com.br/imovel.html?cod=TER-004</link_cliente>
-      <titulo>Terreno no alto com vista da Serra do Mar</titulo>
-      <transacao>V</transacao>
-      <finalidade>RE</finalidade>
-      <destaque>0</destaque>
-      <tipo>Terreno / Lote</tipo>
-      <valor>2000000</valor>
-      <area_total>1197.5</area_total>
-      <estado>PR</estado>
-      <cidade>Curitiba</cidade>
-      <bairro>Bairro Alto</bairro>
-      <endereco>Rua Pedro Eloy de Souza</endereco>
-      <descritivo>Terreno à Venda no Bairro Alto – Vista Panorâmica Incrível!
-Amplo terreno com 1.197,50 m², medindo 23,94 metros de frente por 50,00 metros de profundidade.
-Localizado em um dos pontos mais altos e valorizados do Bairro Alto, o terreno oferece uma vista espetacular para a Serra do Mar e para o centro de Curitiba – ideal para quem busca exclusividade, tranquilidade e um cenário privilegiado.
-Com ótimo aproveitamento e topografia favorável, é perfeito para construção residencial de alto padrão ou projetos diferenciados.
-? Área total: 1.197,50 m² ? Frente ampla: 23,94 metros ? Melhor localização do Bairro Alto ? Vista panorâmica única
-Oportunidade imperdível! Entre em contato para mais informações e agende uma visita.</descritivo>
-      <fotos_imovel>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/ter-004/01.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/ter-004/02.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/ter-004/03.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/ter-004/04.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/ter-004/05.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/ter-004/06.jpg</url></foto>
-      </fotos_imovel>
-    </imovel>
-    <imovel>
       <referencia>TER-U001</referencia>
       <codigo_cliente>TER-U001</codigo_cliente>
       <link_cliente>https://www.imobiliariamalaquias.com.br/imovel.html?cod=TER-U001</link_cliente>
       <titulo>Grande terreno na Av. Rio Grande do Sul</titulo>
       <transacao>V</transacao>
       <finalidade>RE</finalidade>
-      <destaque>0</destaque>
+      <destaque>1</destaque>
       <tipo>Terreno / Lote</tipo>
       <valor>8900000</valor>
       <area_total>8859.41</area_total>

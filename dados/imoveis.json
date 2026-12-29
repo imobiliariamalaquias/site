@@ -216,6 +216,36 @@
     ]
   },
   {
+    "codigo": "TER-U001",
+    "mostrar": true,
+    "destaque": true,
+    "finalidade": "Venda",
+    "tipo": "Terreno",
+    "titulo": "Grande terreno na Av. Rio Grande do Sul",
+    "bairro": "Jardim Europa",
+    "endereco": "Avenida Rio Grande do Sul",
+    "cidade": "Umuarama/PR",
+    "preco": 8900000,
+    "condominio": 0,
+    "iptu": 0,
+    "quartos": 0,
+    "suites": 0,
+    "banheiros": 0,
+    "vagas": 0,
+    "area_util": 0,
+    "area_terreno": 8859.41,
+    "descricao": "Grande oportunidade para investidores e empreendedores! Terreno de 8.859,41 m², situado em localização privilegiada, em uma das principais vias da região.\n\nCom 44,77 metros de frente, o imóvel garante excelente visibilidade e fácil acesso, perfeito para quem busca desenvolver projetos de grande impacto. Suas medidas laterais de 232,50 metros e 30,44 metros nos fundos oferecem um formato versátil, ideal para atender diferentes tipos de empreendimentos.\n\nSeja para implantação de condomínios residenciais, centros comerciais, galpões logísticos ou indústrias, este terreno reúne todos os atributos para um investimento seguro e de alta valorização.",
+    "fotos": [
+      "/uploads/ter-u001/01.jpg",
+      "/uploads/ter-u001/02.jpg",
+      "/uploads/ter-u001/03.jpg",
+      "/uploads/ter-u001/04.jpg",
+      "/uploads/ter-u001/05.jpg",
+      "/uploads/ter-u001/06.jpg",
+      "/uploads/ter-u001/07.jpg"
+    ]
+  },
+  {
     "codigo": "MDT-009",
     "mostrar": true,
     "destaque": false,
@@ -1369,31 +1399,6 @@
     ]
   },
   {
-    "codigo": "MTT-008",
-    "mostrar": true,
-    "destaque": false,
-    "finalidade": "Venda",
-    "tipo": "Terreno",
-    "titulo": "Terreno de 396 m² – Roça Grande",
-    "bairro": "Roça Grande",
-    "cidade": "Colombo/PR",
-    "preco": 350000,
-    "condominio": 0,
-    "iptu": 0,
-    "quartos": 0,
-    "suites": 0,
-    "banheiros": 0,
-    "vagas": 0,
-    "area_util": 0,
-    "area_terreno": 396,
-    "descricao": "Terreno medindo 396m², sendo 12,00m de frente por 33,00m de fundos. Localizado na Rod. da Uva nº 647.\n\nMedidas do terreno: 12,00 x 33,00 m",
-    "fotos": [
-      "/uploads/mtt-008/01.jpg",
-      "/uploads/mtt-008/02.jpg",
-      "/uploads/mtt-008/03.jpg"
-    ]
-  },
-  {
     "codigo": "MTT-0147",
     "mostrar": true,
     "destaque": false,
@@ -1594,65 +1599,6 @@
       "/uploads/mtt-2002/05.jpg",
       "/uploads/mtt-2002/06.jpg",
       "/uploads/mtt-2002/07.jpg"
-    ]
-  },
-  {
-    "codigo": "TER-004",
-    "mostrar": true,
-    "destaque": false,
-    "finalidade": "Venda",
-    "tipo": "Terreno",
-    "titulo": "Terreno no alto com vista da Serra do Mar",
-    "bairro": "Bairro Alto",
-    "endereco": "Rua Pedro Eloy de Souza",
-    "cidade": "Curitiba/PR",
-    "preco": 2000000,
-    "condominio": 0,
-    "iptu": 0,
-    "quartos": 0,
-    "suites": 0,
-    "banheiros": 0,
-    "vagas": 0,
-    "area_util": 0,
-    "area_terreno": 1197.5,
-    "descricao": "Terreno à Venda no Bairro Alto – Vista Panorâmica Incrível!\nAmplo terreno com 1.197,50 m², medindo 23,94 metros de frente por 50,00 metros de profundidade.\nLocalizado em um dos pontos mais altos e valorizados do Bairro Alto, o terreno oferece uma vista espetacular para a Serra do Mar e para o centro de Curitiba – ideal para quem busca exclusividade, tranquilidade e um cenário privilegiado.\nCom ótimo aproveitamento e topografia favorável, é perfeito para construção residencial de alto padrão ou projetos diferenciados.\n? Área total: 1.197,50 m² ? Frente ampla: 23,94 metros ? Melhor localização do Bairro Alto ? Vista panorâmica única\nOportunidade imperdível! Entre em contato para mais informações e agende uma visita.",
-    "fotos": [
-      "/uploads/ter-004/01.jpg",
-      "/uploads/ter-004/02.jpg",
-      "/uploads/ter-004/03.jpg",
-      "/uploads/ter-004/04.jpg",
-      "/uploads/ter-004/05.jpg",
-      "/uploads/ter-004/06.jpg"
-    ]
-  },
-  {
-    "codigo": "TER-U001",
-    "mostrar": true,
-    "destaque": false,
-    "finalidade": "Venda",
-    "tipo": "Terreno",
-    "titulo": "Grande terreno na Av. Rio Grande do Sul",
-    "bairro": "Jardim Europa",
-    "endereco": "Avenida Rio Grande do Sul",
-    "cidade": "Umuarama/PR",
-    "preco": 8900000,
-    "condominio": 0,
-    "iptu": 0,
-    "quartos": 0,
-    "suites": 0,
-    "banheiros": 0,
-    "vagas": 0,
-    "area_util": 0,
-    "area_terreno": 8859.41,
-    "descricao": "Grande oportunidade para investidores e empreendedores! Terreno de 8.859,41 m², situado em localização privilegiada, em uma das principais vias da região.\n\nCom 44,77 metros de frente, o imóvel garante excelente visibilidade e fácil acesso, perfeito para quem busca desenvolver projetos de grande impacto. Suas medidas laterais de 232,50 metros e 30,44 metros nos fundos oferecem um formato versátil, ideal para atender diferentes tipos de empreendimentos.\n\nSeja para implantação de condomínios residenciais, centros comerciais, galpões logísticos ou indústrias, este terreno reúne todos os atributos para um investimento seguro e de alta valorização.",
-    "fotos": [
-      "/uploads/ter-u001/01.jpg",
-      "/uploads/ter-u001/02.jpg",
-      "/uploads/ter-u001/03.jpg",
-      "/uploads/ter-u001/04.jpg",
-      "/uploads/ter-u001/05.jpg",
-      "/uploads/ter-u001/06.jpg",
-      "/uploads/ter-u001/07.jpg"
     ]
   }
 ]
