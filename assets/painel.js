@@ -314,10 +314,21 @@
       iniciar();
     };
   }
+  // Quem não é da equipe só vê "área restrita". A tela de liberar um aparelho novo (com a chave do GitHub)
+  // abre pelo endereço terminado em #/chave, que só a equipe conhece.
+  function telaRestrita() {
+    aberto = null; $("#nav").hidden = true;
+    app.innerHTML = `<section class="entrar bloco">
+      <h1>Área restrita</h1>
+      <p class="ajuda" style="margin-top:8px">Este painel é de uso exclusivo da equipe da Imobiliária Malaquias.</p>
+      <p style="margin-top:18px"><a class="btn forte" href="index.html" style="display:block;text-align:center;text-decoration:none">Voltar ao site</a></p>
+    </section>`;
+  }
   function telaInicial() {
     if (temCofre()) return telaSenha();
     if (legado) return telaSenhaNova();
-    return telaEntrar();
+    if (location.hash === "#/chave") return telaEntrar();
+    return telaRestrita();
   }
   // Tranca de novo (botão Bloquear ou 20 minutos sem mexer): a chave sai da memória e a senha é pedida outra vez.
   function bloquear() { if (!temCofre()) return; chave = ""; carregado = false; aberto = null; telaSenha(); }
