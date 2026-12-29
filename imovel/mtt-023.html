@@ -92,6 +92,9 @@
     if (i.pets && i.pets !== "Consultar") condicoes.push(["Animais", i.pets === "Aceita" ? "Aceita animais" : "Não aceita animais"]);
     const comodidades = lista2(i.comodidades);
     const video = /^https?:\/\//i.test(String(i.video || "").trim()) ? String(i.video).trim() : "";
+    if (!document.querySelector('link[rel="canonical"]')) {
+      const c = document.createElement("link"); c.rel = "canonical"; c.href = new URL(App.link(i), location.origin + "/").href; document.head.appendChild(c);
+    }
     const fim = App.encerrado(i), selo = App.selo(i);
     // Mapa pela rua e bairro, sempre sem o número da casa
     const rua = String(i.endereco || "").replace(/(,|\bn[º°.])\s*\d.*$/i, "").trim();

@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /painel.html
+
+Sitemap: https://www.imobiliariamalaquias.com.br/sitemap.xml

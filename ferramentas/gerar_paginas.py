@@ -79,3 +79,10 @@ for f in os.listdir("imovel"):
     if f.endswith(".html") and f not in feitas:
         os.remove("imovel/" + f)
 print(f"Páginas de imóveis: {len(feitas)}")
+
+# Lista de páginas para o Google (sitemap.xml)
+fixas = ["", "imoveis.html", "imoveis.html?finalidade=venda", "imoveis.html?finalidade=aluguel", "anuncie.html", "avise.html", "empresa.html", "contato.html"]
+urls = [f"{BASE}/{p}" for p in fixas] + [f"{BASE}/imovel/{f}" for f in sorted(feitas)]
+with open("sitemap.xml", "w", encoding="utf-8") as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "".join(f"  <url><loc>{escape(u)}</loc></url>\n" for u in urls) + "</urlset>\n")
