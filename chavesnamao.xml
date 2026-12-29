@@ -1498,9 +1498,9 @@ Entre em contato e agende sua visita. Venha conhecer este sobrado pessoalmente!<
       </fotos_imovel>
     </imovel>
     <imovel>
-      <referencia>MTS-1614L</referencia>
-      <codigo_cliente>MTS-1614L</codigo_cliente>
-      <link_cliente>https://www.imobiliariamalaquias.com.br/imovel.html?cod=MTS-1614L</link_cliente>
+      <referencia>MA-1614</referencia>
+      <codigo_cliente>MA-1614</codigo_cliente>
+      <link_cliente>https://www.imobiliariamalaquias.com.br/imovel.html?cod=MA-1614</link_cliente>
       <titulo>Sobrado de esquina com 3 quartos – Bairro Alto</titulo>
       <transacao>L</transacao>
       <finalidade>RE</finalidade>
@@ -1525,9 +1525,9 @@ Fica em região residencial tranquila, com fácil acesso a comércios, escolas, 
 Entre em contato com a Imobiliária Malaquias para mais informações e agende uma visita.</descritivo>
       <periodo_locacao>1</periodo_locacao>
       <fotos_imovel>
+        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mts-1614/03.jpg</url></foto>
         <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mts-1614/01.jpg</url></foto>
         <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mts-1614/02.jpg</url></foto>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mts-1614/03.jpg</url></foto>
         <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mts-1614/04.jpg</url></foto>
         <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mts-1614/05.jpg</url></foto>
         <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mts-1614/06.jpg</url></foto>
