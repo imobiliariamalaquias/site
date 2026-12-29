@@ -7,7 +7,7 @@
   "titulo": "Terreno no Bairro Alto",
   "bairro": "Bairro Alto",
   "cidade": "Curitiba/PR",
-  "preco": 1300000,
+  "preco": 750000,
   "condominio": 0,
   "iptu": 0,
   "quartos": 0,
@@ -15,10 +15,14 @@
   "banheiros": 0,
   "vagas": 0,
   "area_util": 0,
-  "area_terreno": 1000,
+  "area_terreno": 500,
   "fotos": [
-    "/uploads/mrt-022/01.jpg",
+    "/uploads/mrt-022/my8x6ygr-01.jpg",
     "/uploads/mrt-022/02.jpg"
   ],
-  "descricao": "Terreno à venda no Bairro Alto, em Curitiba, com 1.000 m² de área total.\nLocalizado na Rua Alberico Flores Bueno, com uso residencial.\n\nValor de venda: R$ 1.300.000,00.\n\nEntre em contato com a Imobiliária Malaquias para mais informações e agende uma visita."
+  "descricao": "Terreno à venda no Bairro Alto, em Curitiba, com 500,00 m² de área total.\n\nLocalizado na Rua Alberico Flores Bueno, o terreno está limpo e pronto para construção, com uso residencial ou comercial.\n\nValor de venda: R$ 750.000,00\n\nEntre em contato com a Imobiliária Malaquias para mais informações e agende uma visita.",
+  "financiamento": true,
+  "permuta": true,
+  "endereco": "Rua Alberico Flores Bueno",
+  "numero": "2184"
 }
