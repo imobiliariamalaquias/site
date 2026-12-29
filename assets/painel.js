@@ -14,7 +14,7 @@
   const GARANTIAS = ["Caução", "Fiador", "Seguro fiança", "Título de capitalização", "Sem garantia"];
   const COMODIDADES = ["Churrasqueira", "Piscina", "Salão de festas", "Academia", "Playground", "Elevador", "Portaria 24h", "Interfone", "Portão eletrônico", "Sacada", "Ático", "Quintal", "Edícula", "Área de serviço", "Armários embutidos", "Ar-condicionado", "Aquecimento a gás", "Lareira", "Escritório", "Despensa", "Vaga coberta", "Câmeras de segurança"];
   const DOCS = ["Escriturado e averbado", "Escritura com área não averbada", "Contrato de compra e venda", "Em inventário", "Consultar"];
-  const PADRAO = { codigo: "", selo: "", mostrar: true, destaque: false, finalidade: "", tipo: "", titulo: "", bairro: "", cidade: "Curitiba/PR", preco: 0, preco_desconto: 0, condominio: 0, iptu: 0, seguro_incendio: 0, outras_taxas: 0, outras_taxas_desc: "", incluso: [], garantias: [], mobilia: "Sem mobília", pets: "Consultar", disponivel: "", financiamento: false, fgts: false, permuta: false, documentacao: "", quartos: 0, suites: 0, banheiros: 0, vagas: 0, area_util: 0, area_terreno: 0, andar: 0, endereco: "", numero: "", mostrar_numero: false, comodidades: [], descricao: "", video: "", fotos: [] };
+  const PADRAO = { codigo: "", selo: "", mostrar: true, destaque: false, finalidade: "", tipo: "", titulo: "", bairro: "", cidade: "Curitiba/PR", preco: 0, preco_desconto: 0, condominio: 0, iptu: 0, seguro_incendio: 0, outras_taxas: 0, outras_taxas_desc: "", incluso: [], garantias: [], mobilia: "Sem mobília", pets: "Consultar", disponivel: "", financiamento: false, fgts: false, permuta: false, documentacao: "", quartos: 0, suites: 0, banheiros: 0, vagas: 0, area_util: 0, area_terreno: 0, andar: 0, endereco: "", numero: "", mostrar_numero: false, mapa: "Aproximada", comodidades: [], descricao: "", video: "", fotos: [] };
 
   const $ = (s, r = document) => r.querySelector(s);
   const app = $("#app");
@@ -376,6 +376,7 @@
       <section class="bloco"><h2>Localização</h2><div class="grade">
         ${txt("endereco", "Rua", { ex: "Rua Pedro Eloy de Souza" })}${txt("numero", "Número", { ex: "123" })}${txt("bairro", "Bairro", { lista: bairros })}${txt("cidade", "Cidade", { lista: cidades })}
         <div class="inteiro">${liga("mostrar_numero", "Mostrar o número no anúncio")}</div>
+        ${sel("mapa", "Mapa do Google no anúncio", ["Aproximada", "Exata"], { ajuda: "Aproximada: mostra só a região da rua e do bairro. Exata: aponta o número do imóvel (precisa do campo Número preenchido; o número aparece no mapa mesmo com “Mostrar o número” desligado)." })}
       </div></section>
 
       <section class="bloco"><h2>Tamanho e cômodos</h2><div class="grade">

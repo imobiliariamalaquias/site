@@ -16,7 +16,7 @@
   "vagas": 0,
   "area_util": 0,
   "area_terreno": 760,
-  "descricao": "Terreno com ótima localização de esquina, situado na R. Alberico Flores Bueno nº 1319, medindo 20x38, totalizando em 760,00 m².\n\nMedidas do terreno: 20x38 m",
+  "descricao": "Terreno com ótima localização de esquina, medindo 20x38, totalizando em 760,00 m².\n\nMedidas do terreno: 20x38 m",
   "fotos": [
     "/uploads/mrt-016/01.jpg",
     "/uploads/mrt-016/02.jpg",
@@ -26,5 +26,9 @@
     "/uploads/mrt-016/06.jpg",
     "/uploads/mrt-016/07.jpg",
     "/uploads/mrt-016/08.jpg"
-  ]
+  ],
+  "endereco": "Rua Alberico Flores Bueno",
+  "numero": "1319",
+  "mostrar_numero": true,
+  "mapa": "Aproximada"
 }

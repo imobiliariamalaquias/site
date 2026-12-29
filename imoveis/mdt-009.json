@@ -16,7 +16,7 @@
   "vagas": 0,
   "area_util": 0,
   "area_terreno": 360,
-  "descricao": "Terreno com excelente localização, todo murado, situado na R. Erasmo Maeder, 416, medindo 10,00x36,00, com área total de 360m².",
+  "descricao": "Terreno com excelente localização, todo murado, medindo 10,00x36,00, com área total de 360m².",
   "fotos": [
     "/uploads/mdt-009/03.jpg",
     "/uploads/mdt-009/01.jpg",
@@ -25,5 +25,9 @@
     "/uploads/mdt-009/05.jpg",
     "/uploads/mdt-009/06.jpg",
     "/uploads/mdt-009/07.jpg"
-  ]
+  ],
+  "endereco": "Rua Erasmo Maeder",
+  "numero": "416",
+  "mostrar_numero": true,
+  "mapa": "Aproximada"
 }
