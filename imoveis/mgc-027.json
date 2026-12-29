@@ -4,7 +4,7 @@
   "destaque": false,
   "finalidade": "Venda",
   "tipo": "Casa",
-  "titulo": "Casa – Rebouças",
+  "titulo": "Terreno med. 481 m² - Rebouças",
   "bairro": "Rebouças",
   "cidade": "Curitiba/PR",
   "preco": 520000,
@@ -16,7 +16,7 @@
   "vagas": 0,
   "area_util": 0,
   "area_terreno": 0,
-  "descricao": "casa 01, em alvenaria medindo 66,00m², contendo 02 quartos sala, cozinha, banheiro, lavanderia e garagem coberta .\ncasa 02, mista medindo 32,00m².\nterreno medindo 11,00x 43,80m.",
+  "descricao": "Título: Terreno de 481,80 m² com duas casas\n\nDescrição:\n\nTerreno amplo, medindo 11,00 m x 43,80 m, com área total de 481,80 m². Boa opção para quem procura espaço para construir, reformar ou investir.\n\nO imóvel conta com duas casas antigas:\n\nCasa 01: alvenaria, 66,00 m², com 02 quartos, sala, cozinha, banheiro, lavanderia e garagem coberta\nCasa 02: mista, 32,00 m²\n\nEntre em contato com a Imobiliária Malaquias e agende sua visita!",
   "fotos": [
     "/uploads/mgc-027/02.jpg",
     "/uploads/mgc-027/04.jpg",
@@ -25,5 +25,7 @@
     "/uploads/mgc-027/05.jpg",
     "/uploads/mgc-027/06.jpg",
     "/uploads/mgc-027/07.jpg"
-  ]
+  ],
+  "endereco": "Rua Felipe camarão 578",
+  "numero": "578"
 }
