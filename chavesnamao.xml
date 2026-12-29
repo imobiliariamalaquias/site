@@ -102,6 +102,8 @@ terreno medindo 11,00x 43,80m.</descritivo>
       <destaque>0</destaque>
       <tipo>Casa / Sobrado</tipo>
       <valor>267000</valor>
+      <area_total>202</area_total>
+      <area_util>70</area_util>
       <quartos>3</quartos>
       <garagem>2</garagem>
       <banheiro>1</banheiro>
@@ -141,6 +143,8 @@ contendo, 03 quartos, sala, cozinha, 01 banheiro social, area de serviço, garag
       <destaque>0</destaque>
       <tipo>Casa / Sobrado</tipo>
       <valor>472000</valor>
+      <area_total>107</area_total>
+      <area_util>107</area_util>
       <quartos>3</quartos>
       <suites>1</suites>
       <garagem>2</garagem>
@@ -328,6 +332,8 @@ Agende uma visita e conheça este excelente imóvel, que reúne conforto, sofist
       <destaque>0</destaque>
       <tipo>Casa / Sobrado</tipo>
       <valor>780000</valor>
+      <area_total>120</area_total>
+      <area_util>210</area_util>
       <quartos>3</quartos>
       <suites>1</suites>
       <garagem>3</garagem>
@@ -444,6 +450,8 @@ Condições: Aceita imóvel menor valor na cidade de Curitiba, Colombo e Pinhais
       <destaque>0</destaque>
       <tipo>Casa / Sobrado</tipo>
       <valor>793000</valor>
+      <area_total>324</area_total>
+      <area_util>160</area_util>
       <estado>PR</estado>
       <cidade>Pinhais</cidade>
       <bairro>Jardim Cláudia</bairro>
@@ -1422,6 +1430,8 @@ Entre em contato para mais informações e agende sua visita.</descritivo>
       <destaque>0</destaque>
       <tipo>Casa / Sobrado</tipo>
       <valor>600000</valor>
+      <area_total>130</area_total>
+      <area_util>130</area_util>
       <quartos>3</quartos>
       <garagem>3</garagem>
       <banheiro>2</banheiro>
