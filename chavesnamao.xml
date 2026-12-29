@@ -218,15 +218,15 @@ contendo, 03 quartos, sala, cozinha, 01 banheiro social, area de serviço, garag
       </fotos_imovel>
     </imovel>
     <imovel>
-      <referencia>MGS-002</referencia>
-      <codigo_cliente>MGS-002</codigo_cliente>
-      <link_cliente>https://www.imobiliariamalaquias.com.br/imovel.html?cod=MGS-002</link_cliente>
+      <referencia>MA-002</referencia>
+      <codigo_cliente>MA-002</codigo_cliente>
+      <link_cliente>https://www.imobiliariamalaquias.com.br/imovel.html?cod=MA-002</link_cliente>
       <titulo>Sobrado quadriplex novo com vista panorâmica</titulo>
       <transacao>L</transacao>
       <finalidade>RE</finalidade>
       <destaque>1</destaque>
       <tipo>Casa / Sobrado</tipo>
-      <valor>5500</valor>
+      <valor>6200</valor>
       <area_total>120.4</area_total>
       <area_util>220</area_util>
       <quartos>3</quartos>
@@ -291,8 +291,8 @@ Terreno com 120,40 m².
 Agende uma visita e conheça este excelente imóvel, que reúne conforto, sofisticação e uma localização privilegiada em um dos bairros que mais crescem em Curitiba.</descritivo>
       <periodo_locacao>1</periodo_locacao>
       <fotos_imovel>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgs-002/01.jpg</url></foto>
         <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgs-002/02.jpg</url></foto>
+        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgs-002/01.jpg</url></foto>
         <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgs-002/03.jpg</url></foto>
         <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgs-002/04.jpg</url></foto>
         <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgs-002/05.jpg</url></foto>
