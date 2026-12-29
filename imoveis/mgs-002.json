@@ -26,7 +26,7 @@
   "area_terreno": 120.4,
   "andar": 0,
   "endereco": "Rua Pedro Eloy de Souza",
-  "descricao": "Sobrado Quadriplex de Alto Padrão para locação – Bairro Alto – Curitiba/PR\nExcelente sobrado quadriplex novo, com 220,00 m² de área construída, acabamento de alto padrão e uma vista panorâmica privilegiada para a cidade de Curitiba e para a Serra do Mar.\nDistribuição dos ambientes:\n\n1º Pavimento\n\nAmpla sala de estar;\n\nLavabo;\n\nCozinha integrada à sala de jantar;\n\nEscritório;\n\nDespensa.\n\n2º Pavimento\n\n03 dormitórios com sacadas;\n\n01 suíte com closet;\n\nBanheiro social.\n\n3º Pavimento\n\nEspaço gourmet com churrasqueira;\n\nSala de convivência;\n\nLavabo;\n\nLavanderia;\n\nÁrea coberta.\n\n4º Pavimento\n\nAmplo terraço com vista panorâmica permanente para a cidade de Curitiba e para a Serra do Mar, ideal para momentos de lazer e contemplação.\n\nDiferenciais\n\nSobrado novo;\n\nAlto padrão de construção;\n\nVista privilegiada;\n\n03 vagas de garagem;\n\nTerreno com 120,40 m².\n\nAgende uma visita e conheça este excelente imóvel, que reúne conforto, sofisticação e uma localização privilegiada em um dos bairros que mais crescem em Curitiba.",
+  "descricao": "Sobrado quadriplex novo para locação no Bairro Alto | 220 m² e vista panorâmica\n\nSobrado novo, de alto padrão, com terraço panorâmico e vista para Curitiba e para a Serra do Mar.\n\n1º pavimento: sala de estar, cozinha integrada à sala de jantar, escritório, lavabo e despensa\n2º pavimento: 3 dormitórios com sacada, sendo 1 suíte com closet, e banheiro social\n3º pavimento: espaço gourmet com churrasqueira, sala de convivência, lavabo, lavanderia e área coberta\n4º pavimento: amplo terraço com vista panorâmica\n\n220 m² construídos | Terreno de 120,40 m² | 3 vagas\n\nAgende sua visita com a Imobiliária Malaquias.",
   "fotos": [
     "/uploads/mgs-002/02.jpg",
     "/uploads/mgs-002/01.jpg",
@@ -71,5 +71,7 @@
     "Vaga coberta"
   ],
   "numero": "552",
-  "mostrar_numero": true
+  "mostrar_numero": true,
+  "selo": "Novo",
+  "selo_desde": "2026-12-29"
 }
