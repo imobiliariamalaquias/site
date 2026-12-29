@@ -247,6 +247,10 @@
     try { sessionStorage.setItem("malaquias-lista", JSON.stringify(volta)); } catch (e) { /* idem */ }
   }
   addEventListener("pagehide", marcarPosicao);
+  // Botão "Topo", no canto direito: aparece depois de rolar um pouco
+  const irTopo = $("#ir-topo");
+  irTopo.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+  addEventListener("scroll", () => { irTopo.hidden = scrollY < 400; }, { passive: true });
   function voltarPosicao() {
     scrollTo(0, volta.y);
     const it = volta.cod && $(`[data-item="${CSS.escape(volta.cod)}"]`);

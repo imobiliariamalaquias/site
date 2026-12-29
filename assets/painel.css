@@ -132,3 +132,8 @@ dialog .bts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-
 
 /* Imóvel em que você estava mexendo */
 .item.recente{border-color:var(--noite,#0d1b2e);box-shadow:0 0 0 1px var(--noite,#0d1b2e)}
+
+/* Botão "Topo" */
+.ir-topo{position:fixed;right:20px;bottom:24px;z-index:6;background:var(--noite);color:#fff;border:2px solid #fff;border-radius:999px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(13,27,46,.3)}
+.ir-topo[hidden]{display:none}
+body:has(.salvar) .ir-topo{bottom:96px}
