@@ -15,7 +15,8 @@
       <estado>PR</estado>
       <cidade>Curitiba</cidade>
       <bairro>Bairro Alto</bairro>
-      <descritivo>Terreno com excelente localização, todo murado, situado na R. Erasmo Maeder, 416, medindo 10,00x36,00, com área total de 360m².</descritivo>
+      <endereco>Rua Erasmo Maeder</endereco>
+      <descritivo>Terreno com excelente localização, todo murado, medindo 10,00x36,00, com área total de 360m².</descritivo>
       <fotos_imovel>
         <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mdt-009/03.jpg</url></foto>
         <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mdt-009/01.jpg</url></foto>
@@ -542,7 +543,8 @@ Terreno medindo 12x27 totalizando em 324m².</descritivo>
       <estado>PR</estado>
       <cidade>Piraquara</cidade>
       <bairro>Recreio da Serra</bairro>
-      <descritivo>Chacára situada na R. Estéfano Uberna, 1012 com áera total de 28.000,00m². Possui casa com 03 quartos, sala, cozinha, 02 banheiros, quioski c/ churrasqueira e garagem coberta.</descritivo>
+      <endereco>Rua Estéfano Uberna</endereco>
+      <descritivo>Chácara com área total de 28.000,00m². Possui casa com 03 quartos, sala, cozinha, 02 banheiros, quioski c/ churrasqueira e garagem coberta.</descritivo>
       <fotos_imovel>
         <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mrch-005/01.jpg</url></foto>
         <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mrch-005/02.jpg</url></foto>
@@ -823,7 +825,8 @@ Terreno medindo 08,00x13,00metros.</descritivo>
       <estado>PR</estado>
       <cidade>Curitiba</cidade>
       <bairro>Santa Cândida</bairro>
-      <descritivo>Terrenos planos com ótima localização, medindo 06x16 m, com area total de 96,00 m², próximo à Policia Federal, situado na R. Franco Giglio, quase esquina com a R. Clara Nunes, nº 67, no Bairro Santa Cândida - Curitiba/PR.
+      <endereco>Rua Franco Giglio</endereco>
+      <descritivo>Terrenos planos com ótima localização, medindo 06x16 m, com area total de 96,00 m², próximo à Policia Federal, quase esquina com a Rua Clara Nunes, no Bairro Santa Cândida - Curitiba/PR.
 Local conta com 02 terrenos ainda disponiveis.
 
 Ótima oportunidade de investimento. Podendo construir até 02 sobrados independentes de frente para rua em cada terreno.
@@ -874,7 +877,8 @@ Medidas do terreno: 10x50 m</descritivo>
       <estado>PR</estado>
       <cidade>Curitiba</cidade>
       <bairro>Bairro Alto</bairro>
-      <descritivo>Terreno com ótima localização de esquina, situado na R. Alberico Flores Bueno nº 1319, medindo 20x38, totalizando em 760,00 m².
+      <endereco>Rua Alberico Flores Bueno</endereco>
+      <descritivo>Terreno com ótima localização de esquina, medindo 20x38, totalizando em 760,00 m².
 
 Medidas do terreno: 20x38 m</descritivo>
       <fotos_imovel>

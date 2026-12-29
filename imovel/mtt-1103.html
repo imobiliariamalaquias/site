@@ -96,9 +96,10 @@
       const c = document.createElement("link"); c.rel = "canonical"; c.href = new URL(App.link(i), location.origin + "/").href; document.head.appendChild(c);
     }
     const fim = App.encerrado(i), selo = App.selo(i);
-    // Mapa pela rua e bairro, sempre sem o número da casa
+    // Mapa: aproximado (rua e bairro, sem o número) ou exato (com o número), conforme o painel
     const rua = String(i.endereco || "").replace(/(,|\bn[º°.])\s*\d.*$/i, "").trim();
-    const lugar = [rua, i.bairro, String(i.cidade || "").replace("/", " - ")].filter(Boolean).join(", ");
+    const exata = i.mapa === "Exata" && !!String(i.numero || "").trim() && !!rua;
+    const lugar = [rua, exata ? String(i.numero).trim() : "", i.bairro, String(i.cidade || "").replace("/", " - ")].filter(Boolean).join(", ");
     const url = new URL(App.link(i), location.origin + "/").href;
     const convite = `${i.titulo}${fim ? "" : " | " + App.precoHTML(i).replace(/ ?<[^>]+>/g, "")}`;
     const msg = fim ? `Olá! Vi que o imóvel ${i.codigo} (${i.titulo}) já foi ${i.selo.toLowerCase()}. Vocês têm algum parecido?` : `Olá! Tenho interesse no imóvel ${i.codigo} (${i.titulo}). Pode me passar mais informações?`;
@@ -137,7 +138,7 @@
             ${condicoes.length ? `<h2>${aluguel ? "Condições da locação" : "Condições da venda"}</h2><dl class="condicoes">${condicoes.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>` : ""}
             ${comodidades.length ? `<h2>Comodidades</h2><ul class="comodidades">${comodidades.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
             ${i.descricao ? `<h2>Sobre o imóvel</h2><p class="descricao">${esc(i.descricao)}</p>` : ""}
-            ${lugar ? `<h2 class="mapa-titulo">Localização</h2><p class="mapa-nota">Localização aproximada.${i.mostrar_numero && i.numero ? "" : " O endereço completo é informado na visita."}</p><iframe class="mapa-imovel" title="Mapa da região do imóvel" loading="lazy" src="https://www.google.com/maps?q=${encodeURIComponent(lugar)}&amp;z=15&amp;output=embed"></iframe>` : ""}
+            ${lugar ? `<h2 class="mapa-titulo">Localização</h2><p class="mapa-nota">${exata ? "Localização exata." : "Localização aproximada." + (i.mostrar_numero && i.numero ? "" : " O endereço completo é informado na visita.")}</p><iframe class="mapa-imovel" title="Mapa da região do imóvel" loading="lazy" src="https://www.google.com/maps?q=${encodeURIComponent(lugar)}&amp;z=${exata ? 17 : 15}&amp;output=embed"></iframe>` : ""}
           </div>
           <aside class="lateral">
             <span class="rotulo">${aluguel ? "Aluguel" : "Venda"} · Código ${esc(i.codigo)}</span>

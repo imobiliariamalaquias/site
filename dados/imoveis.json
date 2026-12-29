@@ -378,7 +378,7 @@
     "vagas": 0,
     "area_util": 0,
     "area_terreno": 360,
-    "descricao": "Terreno com excelente localização, todo murado, situado na R. Erasmo Maeder, 416, medindo 10,00x36,00, com área total de 360m².",
+    "descricao": "Terreno com excelente localização, todo murado, medindo 10,00x36,00, com área total de 360m².",
     "fotos": [
       "/uploads/mdt-009/03.jpg",
       "/uploads/mdt-009/01.jpg",
@@ -387,7 +387,11 @@
       "/uploads/mdt-009/05.jpg",
       "/uploads/mdt-009/06.jpg",
       "/uploads/mdt-009/07.jpg"
-    ]
+    ],
+    "endereco": "Rua Erasmo Maeder",
+    "numero": "416",
+    "mostrar_numero": true,
+    "mapa": "Aproximada"
   },
   {
     "codigo": "MGC-027",
@@ -779,7 +783,7 @@
     "vagas": 1,
     "area_util": 0,
     "area_terreno": 28000,
-    "descricao": "Chacára situada na R. Estéfano Uberna, 1012 com áera total de 28.000,00m². Possui casa com 03 quartos, sala, cozinha, 02 banheiros, quioski c/ churrasqueira e garagem coberta.",
+    "descricao": "Chácara com área total de 28.000,00m². Possui casa com 03 quartos, sala, cozinha, 02 banheiros, quioski c/ churrasqueira e garagem coberta.",
     "fotos": [
       "/uploads/mrch-005/01.jpg",
       "/uploads/mrch-005/02.jpg",
@@ -811,7 +815,11 @@
       "/uploads/mrch-005/28.jpg",
       "/uploads/mrch-005/29.jpg",
       "/uploads/mrch-005/30.jpg"
-    ]
+    ],
+    "endereco": "Rua Estéfano Uberna",
+    "numero": "1012",
+    "mostrar_numero": true,
+    "mapa": "Aproximada"
   },
   {
     "codigo": "MRS-018",
@@ -978,12 +986,16 @@
     "vagas": 0,
     "area_util": 0,
     "area_terreno": 96,
-    "descricao": "Terrenos planos com ótima localização, medindo 06x16 m, com area total de 96,00 m², próximo à Policia Federal, situado na R. Franco Giglio, quase esquina com a R. Clara Nunes, nº 67, no Bairro Santa Cândida - Curitiba/PR.\nLocal conta com 02 terrenos ainda disponiveis.\n\nÓtima oportunidade de investimento. Podendo construir até 02 sobrados independentes de frente para rua em cada terreno.\n\nAceita financiamento bancário.\n\nMedidas do terreno: 06x16 m",
+    "descricao": "Terrenos planos com ótima localização, medindo 06x16 m, com area total de 96,00 m², próximo à Policia Federal, quase esquina com a Rua Clara Nunes, no Bairro Santa Cândida - Curitiba/PR.\nLocal conta com 02 terrenos ainda disponiveis.\n\nÓtima oportunidade de investimento. Podendo construir até 02 sobrados independentes de frente para rua em cada terreno.\n\nAceita financiamento bancário.\n\nMedidas do terreno: 06x16 m",
     "fotos": [
       "/uploads/mrt-002/01.jpg",
       "/uploads/mrt-002/02.jpg",
       "/uploads/mrt-002/03.jpg"
-    ]
+    ],
+    "endereco": "Rua Franco Giglio",
+    "numero": "67",
+    "mostrar_numero": true,
+    "mapa": "Aproximada"
   },
   {
     "codigo": "MRT-011",
@@ -1028,7 +1040,7 @@
     "vagas": 0,
     "area_util": 0,
     "area_terreno": 760,
-    "descricao": "Terreno com ótima localização de esquina, situado na R. Alberico Flores Bueno nº 1319, medindo 20x38, totalizando em 760,00 m².\n\nMedidas do terreno: 20x38 m",
+    "descricao": "Terreno com ótima localização de esquina, medindo 20x38, totalizando em 760,00 m².\n\nMedidas do terreno: 20x38 m",
     "fotos": [
       "/uploads/mrt-016/01.jpg",
       "/uploads/mrt-016/02.jpg",
@@ -1038,7 +1050,11 @@
       "/uploads/mrt-016/06.jpg",
       "/uploads/mrt-016/07.jpg",
       "/uploads/mrt-016/08.jpg"
-    ]
+    ],
+    "endereco": "Rua Alberico Flores Bueno",
+    "numero": "1319",
+    "mostrar_numero": true,
+    "mapa": "Aproximada"
   },
   {
     "codigo": "MRT-022",
