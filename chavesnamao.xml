@@ -188,8 +188,8 @@ contendo, 03 quartos, sala, cozinha, 01 banheiro social, area de serviço, garag
       <endereco>Rua Guiné</endereco>
       <descritivo>Casa de alvenaria , med. 145,00 m², sala com 02 ambientes, contendo 03 quartos, sendo uma suite e um banheiro social, cozinha, area de serviço, garagem coberta para 02 veiculos, + edicula mista med. 35,00m², terreno medindo 12 x36 metros, area total de 432,00m².</descritivo>
       <fotos_imovel>
-        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-034/01.jpg</url></foto>
         <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-034/02.jpg</url></foto>
+        <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-034/01.jpg</url></foto>
         <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-034/03.jpg</url></foto>
         <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-034/04.jpg</url></foto>
         <foto><url>https://www.imobiliariamalaquias.com.br/uploads/mgc-034/05.jpg</url></foto>
@@ -1007,7 +1007,7 @@ Sistema de capitação solar moderna de última geração por hidrogênio.</desc
       <titulo>Apartamento com 3 quartos e 1 suíte – Cabral</titulo>
       <transacao>V</transacao>
       <finalidade>RE</finalidade>
-      <destaque>0</destaque>
+      <destaque>1</destaque>
       <tipo>Apartamento</tipo>
       <valor>600000</valor>
       <valor_condominio>850</valor_condominio>
